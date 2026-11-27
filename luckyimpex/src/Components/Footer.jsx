@@ -157,6 +157,9 @@ const Footer = () => {
                         <Link to="/service">Brand Warranty & Repair Service</Link>
                         <Link to="/contact">Help Desk & Complaints</Link>
                         <Link to="/review">Customer Reviews & Ratings</Link>
+                        <Link to="/terms-and-conditions">Terms and Conditions</Link>
+                        <Link to="/cookies-policy">Cookies Policy</Link>
+                        <Link to="/legal-policy">Legal Policy</Link>
                     </div>
                 </div>
 
@@ -177,6 +180,9 @@ const Footer = () => {
                         <Link to="/delivery-policy">Delivery Information</Link>
                         <Link to="/return-policy">Return Policy</Link>
                         <Link to="/warranty-policy">Warranty Information</Link>
+                        <Link to="/terms-and-conditions">Terms and Conditions</Link>
+                        <Link to="/cookies-policy">Cookies Policy</Link>
+                        <Link to="/legal-policy">Legal Policy</Link>
                         <Link to="/store">Madhesh Province Distribution Hub</Link>
                         <a href="tel:+9779802594022">Speak with B2B Sales Manager</a>
                     </div>

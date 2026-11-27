@@ -31,6 +31,9 @@ const ForgotPassword = lazy(() => import("./Pages/Forgot-password/ForgotPassword
 const ResetPassword = lazy(() => import("./Pages/Forgot-password/resetPass"));
 const Wholesale = lazy(() => import("./Pages/Info/Wholesale"));
 const Policy = lazy(() => import("./Pages/Info/Policy"));
+const CookiesPolicy = lazy(() => import("./Pages/Info/CookiesPolicy"));
+const TermsAndConditions = lazy(() => import("./Pages/Info/TermsAndConditions"));
+const LegalPolicy = lazy(() => import("./Pages/Info/LegalPolicy"));
 const MobileLanding=lazy(()=> import("./Mobile/MobileLanding"))
 const MobileProducts=lazy(()=> import("./Mobile/Mobileshop"))
 
@@ -138,6 +141,9 @@ function App() {
                     <Route path="/delivery-policy" element={<Policy kind="delivery" />} />
                     <Route path="/return-policy" element={<Policy kind="return" />} />
                     <Route path="/warranty-policy" element={<Policy kind="warranty" />} />
+                    <Route path="/cookies-policy" element={<CookiesPolicy />} />
+                    <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+                    <Route path="/legal-policy" element={<LegalPolicy />} />
                     <Route path="/about" element={<LegacyAboutRedirect />} />
                     <Route path="/store" element={<StoreComponent />} />
                     <Route path="/review" element={<CustomerReviewPage/>}/>

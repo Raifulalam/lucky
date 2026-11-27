@@ -28,6 +28,9 @@ const STATIC_PAGES = [
   { path: "/delivery-policy", priority: "0.5", changefreq: "yearly" },
   { path: "/return-policy", priority: "0.5", changefreq: "yearly" },
   { path: "/warranty-policy", priority: "0.5", changefreq: "yearly" },
+  { path: "/cookies-policy", priority: "0.5", changefreq: "yearly" },
+  { path: "/terms-and-conditions", priority: "0.5", changefreq: "yearly" },
+  { path: "/legal-policy", priority: "0.5", changefreq: "yearly" },
 ];
 
 function sitemapEntry(url, lastmod, priority, changefreq) {

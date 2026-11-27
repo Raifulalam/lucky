@@ -101,19 +101,19 @@
 }
 
 .category-card-item:hover {
-    transform: translateY(-4px);
+    transform: none;
     border-color: var(--color-accent);
-    box-shadow: var(--card-shadow-hover);
+    box-shadow: var(--card-shadow);
 }
 
 .category-card-item.card-hot {
     border-color: var(--color-primary-200);
-    background: linear-gradient(180deg, var(--color-primary-50) 0%, var(--color-surface) 100%);
+    background: var(--color-primary-50);
 }
 
 .category-card-item.card-wholesale-special {
     border-color: var(--color-slate-300);
-    background: linear-gradient(180deg, #f8faff 0%, var(--color-surface) 100%);
+    background: #f8faff;
 }
 
 /* Image */
@@ -133,7 +133,7 @@
 }
 
 .category-card-item:hover .cat-card-img {
-    transform: scale(1.08);
+    transform: none;
 }
 
 .cat-tag-pill {

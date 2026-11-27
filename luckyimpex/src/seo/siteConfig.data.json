@@ -56,7 +56,10 @@
     "/mobile-products",
     "/delivery-policy",
     "/return-policy",
-    "/warranty-policy"
+    "/warranty-policy",
+    "/cookies-policy",
+    "/terms-and-conditions",
+    "/legal-policy"
   ],
   "categories": [
     "AirConditioners",

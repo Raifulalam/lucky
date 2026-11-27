@@ -48,10 +48,10 @@
   font-size: var(--font-size-lg);
   text-decoration: none;
   flex-shrink: 0;
-  transition: transform var(--transition-base);
+  transition: none;
 }
 .sh-logo:hover {
-  transform: scale(1.02);
+  transform: none;
 }
 .sh-logo img {
   width: 36px;

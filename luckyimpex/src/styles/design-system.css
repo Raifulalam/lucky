@@ -59,25 +59,25 @@
     --space-24: 6rem;     /* 96px */
 
     /* ================= BORDER RADIUS ================= */
-    --radius-sm: 6px;
-    --radius-md: 8px;
-    --radius-lg: 12px;
-    --radius-xl: 16px;
-    --radius-2xl: 20px;
-    --radius-3xl: 24px;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 10px;
+    --radius-2xl: 12px;
+    --radius-3xl: 14px;
     --radius-full: 9999px;
 
     /* Shadows - Clean Crisp Elevation */
-    --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
-    --shadow-base: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -1px rgba(15, 23, 42, 0.04);
-    --shadow-md: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -2px rgba(15, 23, 42, 0.03);
-    --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.02);
-    --shadow-xl: 0 25px 50px -12px rgba(15, 23, 42, 0.15);
-    --shadow-2xl: 0 32px 64px -12px rgba(15, 23, 42, 0.2);
-    --shadow-accent: 0 12px 24px -4px rgba(37, 99, 235, 0.22);
-    --shadow-neon-blue: 0 0 20px rgba(59, 130, 246, 0.25);
-    --shadow-neon-green: 0 0 20px rgba(16, 185, 129, 0.25);
-    --shadow-neon-amber: 0 0 20px rgba(245, 158, 11, 0.25);
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-base: 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 6px 0 rgba(0, 0, 0, 0.07);
+    --shadow-lg: 0 6px 8px 0 rgba(0, 0, 0, 0.08);
+    --shadow-xl: 0 8px 12px 0 rgba(0, 0, 0, 0.1);
+    --shadow-2xl: 0 12px 16px 0 rgba(0, 0, 0, 0.12);
+    --shadow-accent: 0 4px 8px 0 rgba(37, 99, 235, 0.15);
+    --shadow-neon-blue: none;
+    --shadow-neon-green: none;
+    --shadow-neon-amber: none;
 
     /* Focus shadows for accessibility */
     --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.4);
@@ -178,12 +178,12 @@
     --color-danger: var(--color-red-600);
 
     /* ================= CARD SYSTEM ================= */
-    --card-border-radius: var(--radius-2xl);
+    --card-border-radius: var(--radius-lg);
     --card-padding: var(--space-5);
     --card-border: 1px solid var(--color-border);
-    --card-shadow: var(--shadow-md);
-    --card-shadow-hover: var(--shadow-lg);
-    --card-transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    --card-shadow: var(--shadow-sm);
+    --card-shadow-hover: var(--shadow-md);
+    --card-transition: all 0.2s ease;
 
     /* ================= CONTAINER WIDTHS ================= */
     --container-sm: 640px;
@@ -199,17 +199,19 @@
     --transition-slower: 500ms ease;
 
     /* ================= BUTTON SYSTEM ================= */
-    --btn-primary-bg: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-primary-700) 100%);
-    --btn-primary-hover: linear-gradient(135deg, var(--color-primary-700) 0%, var(--color-primary-800) 100%);
-    --btn-primary-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
-    --btn-primary-shadow-hover: 0 6px 16px rgba(37, 99, 235, 0.35);
+    --btn-primary-bg: var(--color-primary-600);
+    --btn-primary-hover: var(--color-primary-700);
+    --btn-primary-shadow: none;
+    --btn-primary-shadow-hover: none;
 
-    --btn-secondary-bg: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-    --btn-secondary-border: #d3dbe6;
-    --btn-secondary-hover-border: #b8c4d4;
+    --btn-secondary-bg: #ffffff;
+    --btn-secondary-border: #e2e8f0;
+    --btn-secondary-hover-border: #cbd5e1;
 
-    --btn-success-bg: linear-gradient(135deg, var(--color-emerald-600) 0%, var(--color-emerald-700) 100%);
-    --btn-danger-bg: linear-gradient(135deg, var(--color-red-600) 0%, var(--color-red-700) 100%);
+    --btn-success-bg: var(--color-emerald-600);
+    --btn-success-hover: var(--color-emerald-700);
+    --btn-danger-bg: var(--color-red-600);
+    --btn-danger-hover: var(--color-red-700);
 
     /* ================= Z-INDEX SCALE ================= */
     --z-dropdown: 1000;
@@ -250,8 +252,8 @@
 
 .card:hover {
     border-color: var(--color-accent);
-    box-shadow: var(--card-shadow-hover);
-    transform: translateY(-4px);
+    box-shadow: var(--card-shadow);
+    transform: none;
 }
 
 /* ================= BUTTON UTILITIES ================= */
@@ -277,17 +279,17 @@
 .btn-primary {
     background: var(--btn-primary-bg);
     color: white;
-    box-shadow: var(--btn-primary-shadow);
+    box-shadow: none;
 }
 
 .btn-primary:hover {
     background: var(--btn-primary-hover);
-    box-shadow: var(--btn-primary-shadow-hover);
-    transform: translateY(-2px);
+    box-shadow: none;
+    transform: none;
 }
 
 .btn-primary:active {
-    transform: translateY(0);
+    transform: none;
 }
 
 .btn-primary:disabled {
@@ -301,12 +303,12 @@
     background: var(--btn-secondary-bg);
     color: var(--color-text-primary);
     border: 1px solid var(--btn-secondary-border);
-    box-shadow: var(--shadow-sm);
+    box-shadow: none;
 }
 
 .btn-secondary:hover {
     border-color: var(--btn-secondary-hover-border);
-    transform: translateY(-1px);
+    transform: none;
 }
 
 .btn-success {
@@ -314,9 +316,17 @@
     color: white;
 }
 
+.btn-success:hover {
+    background: var(--btn-success-hover);
+}
+
 .btn-danger {
     background: var(--btn-danger-bg);
     color: white;
+}
+
+.btn-danger:hover {
+    background: var(--btn-danger-hover);
 }
 
 .btn-sm {

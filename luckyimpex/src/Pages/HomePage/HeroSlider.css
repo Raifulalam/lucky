@@ -54,17 +54,11 @@
 .hero-overlay-gradient {
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg,
-            rgba(15, 23, 42, 0.94) 0%,
-            rgba(15, 23, 42, 0.82) 46%,
-            rgba(15, 23, 42, 0.42) 100%);
+    background: rgba(15, 23, 42, 0.85);
 }
 
 .wholesale-theme .hero-overlay-gradient {
-    background: linear-gradient(90deg,
-            rgba(10, 17, 34, 0.96) 0%,
-            rgba(15, 23, 42, 0.85) 50%,
-            rgba(15, 23, 42, 0.5) 100%);
+    background: rgba(10, 17, 34, 0.9);
 }
 
 /* Mobile Quick Mode Strip (visible on mobile / tablet) */
@@ -367,10 +361,7 @@
     }
 
     .hero-overlay-gradient {
-        background: linear-gradient(180deg,
-                rgba(15, 23, 42, 0.7) 0%,
-                rgba(15, 23, 42, 0.92) 50%,
-                rgba(15, 23, 42, 0.98) 100%);
+        background: rgba(15, 23, 42, 0.85);
     }
 }
 
@@ -395,17 +386,11 @@
     }
 
     .hero-overlay-gradient {
-        background: linear-gradient(90deg,
-                rgba(15, 23, 42, 0.94) 0%,
-                rgba(15, 23, 42, 0.82) 46%,
-                rgba(15, 23, 42, 0.42) 100%);
+        background: rgba(15, 23, 42, 0.85);
     }
 
     .wholesale-theme .hero-overlay-gradient {
-        background: linear-gradient(90deg,
-                rgba(10, 17, 34, 0.96) 0%,
-                rgba(15, 23, 42, 0.85) 50%,
-                rgba(15, 23, 42, 0.5) 100%);
+        background: rgba(10, 17, 34, 0.9);
     }
 }
 

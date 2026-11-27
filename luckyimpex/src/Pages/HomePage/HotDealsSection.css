@@ -4,7 +4,7 @@
 
 .hot-deals-section {
     padding: var(--space-10) var(--space-4);
-    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    background: #fef3c7;
     border-top: 1px solid var(--color-border);
     border-bottom: 1px solid var(--color-border);
 }
@@ -24,7 +24,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    background: #f97316;
     color: white;
     padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-full);
@@ -33,7 +33,7 @@
     text-transform: uppercase;
     letter-spacing: var(--letter-spacing-wider);
     margin-bottom: var(--space-4);
-    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+    box-shadow: none;
 }
 
 .deals-title {

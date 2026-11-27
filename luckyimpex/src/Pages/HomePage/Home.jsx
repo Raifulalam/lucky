@@ -5,6 +5,9 @@ import PageSeo from "../../Components/PageSeo";
 import MobileActionBar from "../../Components/MobileActionBar";
 import { WholesaleProvider } from "../../Components/WholesaleContext";
 import { SITE_CONFIG } from "../../seo/siteConfig";
+import { buildAggregateRatingSchema } from "../../seo/schemas";
+import { BASE_URL } from "../../api/api";
+import { useEffect, useState } from "react";
 
 import HeroSlider from "./HeroSlider";
 import KeyHighlights from "./KeyHighlights";
@@ -24,19 +27,26 @@ import WhyChooseUs from "./WhyChooseUs";
 import "./Home.css";
 
 const HomeContent = () => {
-    // const [showPromo, setShowPromo] = useState(false);
+    const [reviews, setReviews] = useState([]);
 
-    // useEffect(() => {
-    //     // Show promo modal once per session
-    //     const alreadyShown = sessionStorage.getItem("promoShown");
-    //     if (!alreadyShown) {
-    //         const timer = setTimeout(() => {
-    //             setShowPromo(true);
-    //             sessionStorage.setItem("promoShown", "true");
-    //         }, 3500);
-    //         return () => clearTimeout(timer);
-    //     }
-    // }, []);
+    // Fetch reviews for aggregate rating schema
+    useEffect(() => {
+        const fetchReviews = async () => {
+            try {
+                const response = await fetch(`${BASE_URL}/review`);
+                const data = await response.json();
+                if (response.ok && data.success) {
+                    setReviews(data.reviews || []);
+                }
+            } catch (error) {
+                console.error("Failed to fetch reviews for homepage:", error);
+            }
+        };
+        fetchReviews();
+    }, []);
+
+    // Generate aggregate rating schema
+    const aggregateRatingSchema = reviews.length > 0 ? buildAggregateRatingSchema(reviews) : null;
 
     return (
         <div className="home-page">
@@ -47,6 +57,7 @@ const HomeContent = () => {
                 canonicalPath="/"
                 localBusiness
                 faq={SITE_CONFIG.faqs}
+                schemas={aggregateRatingSchema ? [aggregateRatingSchema] : []}
             />
 
             {/* Promotional Ad Modal */}
