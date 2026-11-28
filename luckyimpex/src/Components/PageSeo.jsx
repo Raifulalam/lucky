@@ -10,7 +10,8 @@ import {
   buildReviewSchema,
   buildWebsiteSchema,
 } from "../seo/schemas";
-import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_LOGO, SITE_NAME, absoluteUrl } from "../seo/siteConfig";
+import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_LOGO, SITE_NAME, SITE_URL } from "../seo/siteConfig";
+import { normalizeCanonical } from "../seo/canonical";
 
 const escapeJsonLd = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
 
@@ -39,10 +40,7 @@ const PageSeo = ({
   const resolvedCanonical = useMemo(() => {
     const pathname = canonicalPath || `${location.pathname}${location.search || ""}`;
     const value = canonicalUrl || pathname;
-    let url = value.startsWith("http") ? value : absoluteUrl(value);
-    // Ensure non-www canonical URL
-    url = url.replace(/^https?:\/\/www\./i, 'https://');
-    return url;
+    return normalizeCanonical(value, SITE_URL);
   }, [canonicalPath, canonicalUrl, location.pathname, location.search]);
 
   const pageTitle = useMemo(() => {
@@ -59,7 +57,7 @@ const PageSeo = ({
 
   const resolvedDescription = description || SITE_DESCRIPTION;
   const resolvedKeywords = keywords || SITE_KEYWORDS;
-  const resolvedImage = image ? (image.startsWith("http") ? image : absoluteUrl(image)) : SITE_LOGO;
+  const resolvedImage = image ? (image.startsWith("http") ? image : `${SITE_URL}${image.startsWith("/") ? "" : "/"}${image}`) : SITE_LOGO;
   const resolvedOgType = ogType || (product ? "product" : "website");
   const robotsContent = robots || (noIndex ? "noindex,nofollow" : "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1");
 

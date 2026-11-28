@@ -7,6 +7,7 @@ const path = require("path");
 
 const { fetchCatalog, loadCachedCatalog } = require("./lib/catalog");
 const siteConfig = require("../src/seo/siteConfig.data.json");
+const { normalizeCanonical } = require("../src/seo/canonical");
 
 const SITE_URL = (process.env.REACT_APP_SITE_URL || siteConfig.siteUrl).replace(/\/+$/, "");
 const PUBLIC_DIR = path.resolve(__dirname, "..", "public");
@@ -35,7 +36,7 @@ const STATIC_PAGES = [
 
 function sitemapEntry(url, lastmod, priority, changefreq) {
   return `  <url>
-    <loc>${url}</loc>
+    <loc>${normalizeCanonical(url, SITE_URL)}</loc>
     <lastmod>${lastmod}</lastmod>
     <priority>${priority}</priority>
     <changefreq>${changefreq}</changefreq>
@@ -56,7 +57,7 @@ async function main() {
 
   // Add static pages
   for (const page of STATIC_PAGES) {
-    entries.push(sitemapEntry(`${SITE_URL}${page.path}`, today, page.priority, page.changefreq));
+    entries.push(sitemapEntry(page.path, today, page.priority, page.changefreq));
   }
 
   if (products && products.length) {
@@ -70,7 +71,7 @@ async function main() {
     for (const p of validProducts) {
       // Product pages
       const lastmod = p.updatedAt ? formatDate(new Date(p.updatedAt)) : today;
-      entries.push(sitemapEntry(`${SITE_URL}/product/${p.slug}`, lastmod, "0.8", "weekly"));
+      entries.push(sitemapEntry(`/product/${p.slug}`, lastmod, "0.8", "weekly"));
 
       // Categories
       if (p.category && SAFE_SEGMENT.test(p.category)) {
@@ -85,12 +86,12 @@ async function main() {
 
     // Add category pages
     for (const category of categories) {
-      entries.push(sitemapEntry(`${SITE_URL}/products/${category}`, today, "0.7", "weekly"));
+      entries.push(sitemapEntry(`/products/${category}`, today, "0.7", "weekly"));
     }
 
     // Add brand pages
     for (const brand of brands) {
-      entries.push(sitemapEntry(`${SITE_URL}/products/brand/${brand}`, today, "0.7", "weekly"));
+      entries.push(sitemapEntry(`/products/brand/${brand}`, today, "0.7", "weekly"));
     }
 
     console.log(`[sitemap] Added ${validProducts.length} products, ${categories.size} categories, ${brands.size} brands. Skipped ${skipped} invalid products.`);

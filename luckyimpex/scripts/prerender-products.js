@@ -16,6 +16,7 @@ const path = require("path");
 const siteConfig = require("../src/seo/siteConfig.data.json");
 const { fetchCatalog, loadCachedCatalog } = require("./lib/catalog");
 const T = require("./lib/seoText");
+const { normalizeCanonical, DEFAULT_ORIGIN } = require("../src/seo/canonical");
 
 const SITE_URL = (process.env.REACT_APP_SITE_URL || siteConfig.siteUrl).replace(/\/+$/, "");
 const BUILD_DIR = path.resolve(__dirname, "..", "build");
@@ -24,12 +25,12 @@ const SAFE_SEGMENT = /^[A-Za-z0-9-]+$/;
 const fmtNpr = (n) => `NPR ${Number(n).toLocaleString("en-IN")}`;
 
 function applyHead(template, { title, description, canonicalPath, image, jsonLdBlocks, type = "website" }) {
-  const url = `${SITE_URL}${canonicalPath}`;
+  const url = normalizeCanonical(canonicalPath, SITE_URL);
   const e = T.escapeHtml;
   let html = template
     .replace(/<title>[\s\S]*?<\/title>/i, `<title>${e(title)}</title>`)
     .replace(/<meta\s+name="description"[^>]*>/i, `<meta name="description" content="${e(description)}"/>`)
-    .replace(/<link\s+rel="canonical"[^>]*>/i, `<link rel="canonical" href="${e(url)}"/>`)
+    .replace(/<link\s+rel="canonical"[^>]*>/i, `<link rel="canonical" href="${e(url)}" data-rh="true"/>`)
     .replace(/<meta\s+(?:property|name)="og:[^"]*"[^>]*>/gi, "")
     .replace(/<meta\s+name="twitter:[^"]*"[^>]*>/gi, "");
 
