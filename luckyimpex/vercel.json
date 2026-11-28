@@ -18,6 +18,11 @@
       ],
       "destination": "https://luckyimpex4u.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/products/products",
+      "destination": "/products",
+      "permanent": true
     }
   ],
   "headers": [
