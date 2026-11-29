@@ -86,10 +86,16 @@ const BrandSearch = () => {
     const placeholderImage = "/lucky-logo.png";
     const normalizedBrand = decodeURIComponent(brand || "").replace(/-/g, " ");
     const brandLogo = `/${normalizedBrand.toLowerCase()}.png`;
-    const pageTitle = normalizedBrand ? `${normalizedBrand} Products` : "Brand Products";
+    
+    // Enhanced SEO for brand pages
+    const pageTitle = normalizedBrand 
+        ? `${normalizedBrand} Products Price in Nepal | Lucky Impex Birgunj`
+        : "Brand Products Price in Nepal | Lucky Impex";
+    
     const pageDescription = normalizedBrand
-        ? `Browse ${normalizedBrand} products, pricing, and offers at Lucky Impex.`
-        : "Browse brand collections, pricing, and offers at Lucky Impex.";
+        ? `Shop ${normalizedBrand} electronics and home appliances in Birgunj, Nepal. Authorized dealer with official warranty, EMI options, and 0% down payment. Best prices on ${normalizedBrand} products.`
+        : "Shop branded electronics and home appliances in Birgunj, Nepal. Authorized dealer with official warranty, EMI options, and 0% down payment.";
+    
     const breadcrumbs = useMemo(
         () => [
             { label: "Home", to: "/" },
@@ -340,13 +346,11 @@ const BrandSearch = () => {
                             />
                             <div>
                                 <span className="brand-kicker">{normalizedBrand} Collection</span>
-                                <h1>Shop {normalizedBrand} with a cleaner, faster collection experience.</h1>
+                                <h1>{normalizedBrand} Products in Birgunj, Nepal</h1>
                             </div>
                         </div>
                         <p className="brand-hero-description">
-                            Browse current {normalizedBrand} inventory, compare prices against MRP,
-                            and move into product details or checkout without switching between
-                            unrelated categories.
+                            Shop authentic {normalizedBrand} products at Lucky Impex, Birgunj. Official warranty, EMI options, and 0% down payment available. Best prices in Nepal with doorstep delivery.
                         </p>
                         <div className="brand-hero-metrics">
                             <div><ShoppingBag size={18} /> {filteredProducts.length} products</div>
