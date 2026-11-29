@@ -29,7 +29,7 @@
     "webpack": "^5.97.1"
   },
   "scripts": {
-    "prebuild": "node scripts/generate-seo-assets.js",
+    "prebuild": "node scripts/generate-seo-assets.js && node scripts/generate-redirect-map.js",
     "start": "react-scripts start",
     "build": "react-scripts build",
     "postbuild": "node scripts/generate-sitemap.js && node scripts/prerender-products.js && node scripts/post-build-check.js",

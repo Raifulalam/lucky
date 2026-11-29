@@ -499,7 +499,7 @@ const BrandSearch = () => {
                                     >
                                         <div
                                             className="product-image-container"
-                                            onClick={() => handleDetails(product.slug || product._id)}
+                                            onClick={() => handleDetails(product.slug)}
                                         >
                                             <img
                                                 className="product-image"
@@ -525,7 +525,7 @@ const BrandSearch = () => {
                                                 <span className="meta-badge muted">{product.category || "General"}</span>
                                             </div>
 
-                                            <div className="product-name" onClick={() => handleDetails(product.slug || product._id)}>
+                                            <div className="product-name" onClick={() => handleDetails(product.slug)}>
                                                 {product.name}
                                             </div>
 
@@ -568,7 +568,7 @@ const BrandSearch = () => {
                                                 </div>
                                             ) : (
                                                 <div className="product-actions customer-actions">
-                                                    <button className="details-btn" onClick={() => handleDetails(product.slug || product._id)}>
+                                                    <button className="details-btn" onClick={() => handleDetails(product.slug)}>
                                                         View Details
                                                     </button>
                                                     <button

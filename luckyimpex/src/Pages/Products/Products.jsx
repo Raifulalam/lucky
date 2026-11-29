@@ -839,6 +839,7 @@ const addProductToQueries = useCallback(
     };
 
     const handleDetails = (productId) => {
+        if (!productId) return;
         navigate(`/product/${productId}`);
     };
 
@@ -1250,7 +1251,7 @@ if (isError) {
                                             width="300"
                                             height="300"
                                             loading="lazy"
-                                            onClick={() => handleDetails(product.slug || product._id)}
+                                            onClick={() => handleDetails(product.slug)}
                                             onError={(e) => {
                                                 e.currentTarget.onerror = null;
                                                 e.currentTarget.src = placeholderImage;
@@ -1290,7 +1291,7 @@ if (isError) {
 
                                         <div
                                             className="product-name"
-                                            onClick={() => handleDetails(product.slug || product._id)}
+                                            onClick={() => handleDetails(product.slug)}
                                         >
                                             {product.name}
                                         </div>
@@ -1349,7 +1350,7 @@ if (isError) {
                                             <div className="product-actions customer-actions">
                                                 <button
                                                     className="details-btn action-btn"
-                                                    onClick={() => handleDetails(product.slug || product._id)}
+                                                    onClick={() => handleDetails(product.slug)}
                                                     aria-label="Know more"
                                                 >
                                                     <Eye size={16} className="details-btn-icon" />

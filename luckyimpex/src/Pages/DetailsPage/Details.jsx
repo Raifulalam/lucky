@@ -49,6 +49,13 @@ const ProductDetails = () => {
         staleTime: 5 * 60 * 1000,
     });
 
+    // Redirect from MongoDB ID to slug if accessed via ID
+    useEffect(() => {
+        if (productData?.slug && /^[0-9a-fA-F]{24}$/.test(id)) {
+            navigate(`/product/${productData.slug}`, { replace: true });
+        }
+    }, [productData, id, navigate]);
+
     const savings = useMemo(() => {
         if (!productData?.mrp || !productData?.price) return null;
         const amount = Number(productData.mrp) - Number(productData.price);
@@ -120,12 +127,15 @@ const ProductDetails = () => {
         { label: productData?.name || "Product" },
     ];
 
+    // Ensure canonical always uses slug, never ID
+    const canonicalSlug = productData?.slug || id;
+
     return (
         <div className="details-page">
             <PageSeo
                 title={productData?.name || "Product Details"}
                 description={`Buy ${productData?.name || "this product"} from Lucky Impex.`}
-                canonicalPath={`/product/${productData?.slug || id}`}
+                canonicalPath={`/product/${canonicalSlug}`}
                 image={imageUrl}
                 product={productData}
                 breadcrumbs={breadcrumbs}
