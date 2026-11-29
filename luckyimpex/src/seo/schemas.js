@@ -147,7 +147,7 @@ export const buildProductSchema = (product, options = {}) => {
   const currency = options.currency || "NPR";
   const productUrl = normalizeCanonical(`/product/${slug}`, SITE_URL);
 
-  return {
+  const schema = {
     "@context": "https://schema.org",
     "@type": "Product",
     "@id": productUrl,
@@ -176,6 +176,23 @@ export const buildProductSchema = (product, options = {}) => {
       },
     },
   };
+
+  // Only add aggregateRating if real reviews exist
+  if (options.reviews && Array.isArray(options.reviews) && options.reviews.length > 0) {
+    const reviewsWithRatings = options.reviews.filter(r => r.rating);
+    if (reviewsWithRatings.length > 0) {
+      const avgRating = reviewsWithRatings.reduce((sum, r) => sum + Number(r.rating || 0), 0) / reviewsWithRatings.length;
+      schema.aggregateRating = {
+        "@type": "AggregateRating",
+        ratingValue: parseFloat(avgRating.toFixed(1)),
+        reviewCount: reviewsWithRatings.length,
+        bestRating: 5,
+        worstRating: 1,
+      };
+    }
+  }
+
+  return schema;
 };
 
 export const buildReviewSchema = (reviews = [], itemName = SITE_NAME) => {

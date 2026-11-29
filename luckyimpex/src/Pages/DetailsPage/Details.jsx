@@ -16,6 +16,72 @@ import { trackAddToCart, trackViewItem } from "../../Components/GoogleAnalytics"
 import { toTitleCase } from "../../seo/siteConfig";
 import "./Details.css";
 
+// Helper to generate SEO-optimized product title
+const generateProductTitle = (product) => {
+    if (!product) return "Product Details | Lucky Impex";
+
+    const brand = product.brand || "";
+    const capacity = product.capacity || "";
+    const category = product.category || "";
+    const model = product.model || "";
+    const name = product.name || "";
+
+    // Build title parts in priority order
+    const parts = [];
+    if (brand) parts.push(brand);
+    if (capacity) parts.push(capacity);
+    if (category) parts.push(category);
+    if (model && !name.toLowerCase().includes(model.toLowerCase())) parts.push(model);
+
+    let base = parts.length > 0 ? parts.join(" ") : name;
+    const suffix = " Price in Nepal | Lucky Impex";
+
+    // Trim to ~60 characters, keeping brand and model if possible
+    const maxLength = 60 - suffix.length;
+    if (base.length <= maxLength) {
+        return `${base}${suffix}`;
+    }
+
+    // If too long, truncate but keep brand and model
+    const brandAndModel = [brand, model].filter(Boolean).join(" ");
+    if (brandAndModel && brandAndModel.length <= maxLength) {
+        return `${brandAndModel}${suffix}`;
+    }
+
+    return `${base.slice(0, maxLength - 3)}...${suffix}`;
+};
+
+// Helper to generate SEO-optimized product description
+const generateProductDescription = (product) => {
+    if (!product) return "Buy from Lucky Impex, Birgunj.";
+
+    const brand = product.brand || "";
+    const model = product.model || "";
+    const category = product.category || "";
+    const price = product.price ? `Rs ${Number(product.price).toLocaleString()}` : "";
+    const inStock = Number(product.stock || 0) > 0;
+
+    let desc = [];
+    if (brand) desc.push(brand);
+    if (model) desc.push(model);
+    if (category) desc.push(category);
+
+    const opening = desc.length > 0 ? desc.join(" ") : product.name;
+    let description = `${opening}.`;
+
+    if (price) description += ` Price: ${price}.`;
+    if (inStock) description += " Available in Birgunj.";
+
+    description += " EMI/0% down payment available.";
+
+    // Trim to ~155 characters
+    if (description.length > 155) {
+        description = description.slice(0, 152) + "...";
+    }
+
+    return description;
+};
+
 const formatCurrency = (value) => `Rs ${Number(value || 0).toFixed(0)}`;
 const getProductImage = (product) => product?.images?.[0] || product?.image || "/lucky-logo.png";
 
@@ -133,8 +199,8 @@ const ProductDetails = () => {
     return (
         <div className="details-page">
             <PageSeo
-                title={productData?.name || "Product Details"}
-                description={`Buy ${productData?.name || "this product"} from Lucky Impex.`}
+                title={generateProductTitle(productData)}
+                description={generateProductDescription(productData)}
                 canonicalPath={`/product/${canonicalSlug}`}
                 image={imageUrl}
                 product={productData}
@@ -180,7 +246,7 @@ const ProductDetails = () => {
 
                     <div className="details-product-info-container">
                         <span className="details-kicker">{productData.brand || "Lucky Impex"}</span>
-                        <h1>{productData.name}</h1>
+                        <h1>{productData.brand && productData.model ? `${productData.brand} ${productData.model}` : productData.name}</h1>
                         <p className="details-subcopy">
                             {productData.description || "Product information available from Lucky Impex."}
                         </p>
