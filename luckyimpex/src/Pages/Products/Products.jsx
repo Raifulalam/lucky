@@ -23,7 +23,7 @@ import ProductQuickViewModal from "./ProductQuickViewModal";
 import { Eye, Search, X, SlidersHorizontal, Check, ShoppingCart } from "lucide-react";
 import { Link } from "react-router-dom";
 import { trackAddToCart, trackSearch } from "../../Components/GoogleAnalytics";
-import PromotionalBanner from "../HomePage/PromotionalBanner";
+
 
 const HERO_IMAGES = [backimg, back01, back02, back03, luckyImage];
 
@@ -1229,14 +1229,6 @@ if (isError) {
                 <div className="product-grid">
                     {sortedProducts.length > 0 ? (
                         itemsWithBanners.map((item, index) => {
-                            if (item.type === 'banner') {
-                                return (
-                                    <PromotionalBanner
-                                        key={`banner-${item.data.id}`}
-                                        banner={item.data}
-                                    />
-                                );
-                            }
 
                             const product = item.data;
                             const savings = getSavings(product.mrp, product.price);

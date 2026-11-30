@@ -15,7 +15,7 @@ import { Link } from "react-router-dom";
 import { useWholesale } from "../../Components/WholesaleContext";
 import { useCartDispatch } from "../../Components/CreateReducer";
 import { getData } from "../../api/api";
-import PromotionalBanner from "./PromotionalBanner";
+
 import "./ProductListingSection.css";
 
 const PROMOTIONAL_BANNERS = [
@@ -249,14 +249,6 @@ const ProductListingSection = () => {
                 {/* Hybrid Products Grid / Horizontal Scroll Track with Banners */}
                 <div className="products-scroll-track" ref={scrollContainerRef}>
                     {itemsWithBanners.map((item, index) => {
-                        if (item.type === 'banner') {
-                            return (
-                                <PromotionalBanner
-                                    key={`banner-${item.data.id}`}
-                                    banner={item.data}
-                                />
-                            );
-                        }
 
                         const product = item.data;
                         return (
