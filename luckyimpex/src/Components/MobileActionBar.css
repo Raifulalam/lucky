@@ -39,7 +39,7 @@
     justify-content: center;
     min-height: 48px;
     text-decoration: none;
-    color: #475569;
+    color: #6D5A48;
     border-radius: 12px;
     padding: 4px;
     transition: all 0.18s ease;
@@ -64,7 +64,7 @@
 
 .bar-action-item:active {
     transform: scale(0.95);
-    background: #f1f5f9;
+    background: #FDF2E6;
 }
 
 /* WhatsApp Accent */
@@ -74,7 +74,7 @@
 
 /* Cart & Badge */
 .bar-cart {
-    color: #0f172a;
+    color: #3A332E;
 }
 
 .bar-cart-badge {

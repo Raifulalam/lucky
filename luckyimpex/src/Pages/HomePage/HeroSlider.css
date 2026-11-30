@@ -9,7 +9,7 @@
     min-height: 80vh;
     display: flex;
     align-items: center;
-    background: #0f172a;
+    background: #3A332E;
     color: #ffffff;
     user-select: none;
     border-radius: 0 0 28px 28px;
@@ -100,9 +100,9 @@
 }
 
 .mode-quick-btn.active {
-    background: #f97316;
+    background: #C85A32;
     color: #ffffff;
-    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.4);
+    box-shadow: 0 2px 8px rgba(200, 90, 50, 0.4);
 }
 
 /* Content Container */
@@ -207,20 +207,20 @@
     height: 52px;
     padding: 0 28px;
     border-radius: 14px;
-    background: #f97316;
+    background: #C85A32;
     color: #ffffff;
     border: none;
     font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 8px 24px rgba(249, 115, 22, 0.38);
+    box-shadow: 0 8px 24px rgba(200, 90, 50, 0.38);
     transition: all 0.24s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .hero-btn-primary:hover {
-    background: #ea580c;
+    background: #A64A2A;
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(249, 115, 22, 0.48);
+    box-shadow: 0 12px 28px rgba(200, 90, 50, 0.48);
 }
 
 .hero-btn-secondary {
@@ -292,8 +292,8 @@
 }
 
 .hero-nav-arrow:hover {
-    background: #f97316;
-    border-color: #f97316;
+    background: #C85A32;
+    border-color: #C85A32;
     transform: translateY(-50%) scale(1.08);
 }
 
@@ -329,8 +329,8 @@
 
 .hero-dot-btn.active {
     width: 32px;
-    background: #f97316;
-    box-shadow: 0 0 10px rgba(249, 115, 22, 0.6);
+    background: #C85A32;
+    box-shadow: 0 0 10px rgba(200, 90, 50, 0.6);
 }
 
 /* Responsive */

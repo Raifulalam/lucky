@@ -20,11 +20,6 @@ Disallow: /feedback
 Disallow: /complaints
 Disallow: /orders
 
-# Filter, sort, and search result URLs (duplicate content)
-Disallow: /products?*
-Disallow: /products/page/*
-Disallow: /mobiles?*
-Disallow: /mobiles/page/*
-
 # Sitemap
 Sitemap: https://luckyimpex4u.com/sitemap.xml
+Sitemap: https://luckyimpex4u.com/sitemap-index.xml

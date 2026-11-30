@@ -261,9 +261,10 @@ const LuckyImpexServicePage = () => {
                 SEO
             ========================= */}
             <PageSeo
-                title="Service Center | Lucky Impex Birgunj"
-                description="Lucky Impex service center in Birgunj. Call for appliance repair, warranty support for LG, Samsung, Whirlpool, Haier. Register complaints online."
+                title="Service Center | Lucky Impex Birgunj Nepal"
+                description="Lucky Impex service center in Birgunj, Nepal. Repair and warranty support for LG, Samsung, Whirlpool, Haier appliances. Call for service inquiries."
                 canonicalPath="/service"
+                localBusiness
                 breadcrumbs={[
                     {
                         label: "Home",

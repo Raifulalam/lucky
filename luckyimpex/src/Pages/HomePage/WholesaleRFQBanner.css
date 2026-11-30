@@ -10,7 +10,7 @@
 .wholesale-rfq-inner {
     width: min(1380px, 100%);
     margin: 0 auto;
-    background: #0f172a;
+    background: #3A332E;
     border-radius: 12px;
     border: 1px solid rgba(249, 115, 22, 0.25);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
@@ -46,8 +46,8 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(249, 115, 22, 0.2);
-    border: 1px solid rgba(249, 115, 22, 0.5);
+    background: rgba(200, 90, 50, 0.2);
+    border: 1px solid rgba(200, 90, 50, 0.5);
     color: #fed7aa;
     font-size: 0.78rem;
     font-weight: 700;
@@ -96,9 +96,9 @@
     width: 36px;
     height: 36px;
     border-radius: 10px;
-    background: rgba(249, 115, 22, 0.15);
-    border: 1px solid rgba(249, 115, 22, 0.35);
-    color: #f97316;
+    background: rgba(200, 90, 50, 0.15);
+    border: 1px solid rgba(200, 90, 50, 0.35);
+    color: #C85A32;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -127,7 +127,7 @@
     background: #ffffff;
     border-radius: 22px;
     padding: 32px 28px;
-    color: #0f172a;
+    color: #3A332E;
     box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
 }
 
@@ -138,8 +138,8 @@
 .form-header-badge {
     display: inline-block;
     background: #fff7ed;
-    color: #ea580c;
-    border: 1px solid rgba(249, 115, 22, 0.25);
+    color: #C85A32;
+    border: 1px solid rgba(200, 90, 50, 0.25);
     font-size: 0.72rem;
     font-weight: 800;
     text-transform: uppercase;
@@ -151,13 +151,13 @@
 .form-card-title {
     font-size: 1.35rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #3A332E;
     margin: 0 0 6px 0;
 }
 
 .form-card-sub {
     font-size: 0.82rem;
-    color: #64748b;
+    color: #8A735E;
     margin: 0;
     line-height: 1.4;
 }
@@ -185,19 +185,19 @@
     height: 48px;
     border-radius: 12px;
     border: 1.5px solid #cbd5e1;
-    background: #f8fafc;
+    background: #FFF8F0;
     padding: 0 14px;
     font-size: 0.92rem;
-    color: #0f172a;
+    color: #3A332E;
     outline: none;
     transition: all 0.2s ease;
 }
 
 .field-input:focus,
 .field-select:focus {
-    border-color: #f97316;
+    border-color: #C85A32;
     background: #ffffff;
-    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+    box-shadow: 0 0 0 3px rgba(200, 90, 50, 0.15);
 }
 
 .rfq-submit-button {
@@ -207,21 +207,21 @@
     gap: 10px;
     height: 52px;
     border-radius: 14px;
-    background: #f97316;
+    background: #C85A32;
     color: #ffffff;
     border: none;
     font-size: 0.96rem;
     font-weight: 800;
     cursor: pointer;
-    box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
+    box-shadow: 0 6px 20px rgba(200, 90, 50, 0.4);
     transition: all 0.22s ease;
     margin-top: 6px;
 }
 
 .rfq-submit-button:hover:not(:disabled) {
-    background: #ea580c;
+    background: #A64A2A;
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(249, 115, 22, 0.5);
+    box-shadow: 0 10px 24px rgba(200, 90, 50, 0.5);
 }
 
 .form-disclaimer {
@@ -248,13 +248,13 @@
 .rfq-success-message h4 {
     font-size: 1.25rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #3A332E;
     margin: 0;
 }
 
 .rfq-success-message p {
     font-size: 0.88rem;
-    color: #475569;
+    color: #6D5A48;
     line-height: 1.55;
     margin: 0;
 }
@@ -262,8 +262,8 @@
 .reset-rfq-btn {
     margin-top: 10px;
     border: 1.5px solid #cbd5e1;
-    background: #f8fafc;
-    color: #0f172a;
+    background: #FFF8F0;
+    color: #3A332E;
     padding: 10px 20px;
     border-radius: 12px;
     font-weight: 700;
