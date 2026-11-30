@@ -1,6 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import { ArrowRight, Percent, Zap, Truck } from "lucide-react";
+
 import "./PromotionalBanner.css";
 
 const PromotionalBanner = ({ banner }) => {
