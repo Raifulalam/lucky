@@ -56,14 +56,7 @@
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* Content Side */
-.promo-content-side {
-    padding: var(--space-6);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.95);
-}
+
 
 .promo-header {
     margin-bottom: var(--space-4);
@@ -227,9 +220,7 @@
         height: 180px;
     }
 
-    .promo-content-side {
-        padding: var(--space-5);
-    }
+    
 
     .promo-title {
         font-size: var(--font-size-xl);
@@ -257,9 +248,7 @@
         height: 150px;
     }
 
-    .promo-content-side {
-        padding: var(--space-4);
-    }
+    
 
     .promo-title {
         font-size: var(--font-size-lg);
