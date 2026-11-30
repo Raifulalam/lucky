@@ -1,8 +1,28 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "rewrites": [
     {
       "source": "/((?!.*\\.[a-zA-Z0-9]+$).*)",
       "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.luckyimpex4u.com"
+        }
+      ],
+      "destination": "https://luckyimpex4u.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/products/products",
+      "destination": "/products",
+      "permanent": true
     }
   ],
   "headers": [

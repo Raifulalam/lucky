@@ -110,7 +110,7 @@
 .sh-search button {
   border: 0;
   border-radius: var(--radius-md);
-  background: var(--color-primary-600);
+  background: #C85A32;
   color: #fff;
   padding: var(--space-2) var(--space-4);
   font-weight: var(--font-weight-semibold);
@@ -118,7 +118,7 @@
   transition: all var(--transition-base);
 }
 .sh-search button:hover {
-  background: var(--color-primary-700);
+  background: #A64A2A;
   transform: translateY(-1px);
 }
 .sh-search:focus-within {
@@ -287,7 +287,7 @@
 .sh-menu a svg,
 .sh-menu button svg {
   flex-shrink: 0;
-  color: var(--color-primary-600);
+  color: #C85A32;
 }
 .sh-menu__title {
   margin: var(--space-4) var(--space-2) var(--space-1);

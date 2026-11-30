@@ -10,6 +10,7 @@ import CookieConsentBanner from "./Components/CookieConsentBanner";
 import ProtectedRoute from './Components/ProtectedRoutes';
 import ErrorBoundary from "./Components/ErrorBoundary";
 import GoogleAnalytics from "./Components/GoogleAnalytics";
+import siteConfig from "./seo/siteConfig.data.json";
 
 /* PAGES (Lazy Loaded) */
 const LoginComponent = lazy(() => import("./Pages/LoginPage/LoginPage"));
@@ -62,6 +63,20 @@ const LegacyAboutRedirect = () => <Navigate to="/store" replace />;
 const LegacyProductDetailsRedirect = () => {
   const { id } = useParams();
   return <Navigate to={`/product/${id}`} replace />;
+};
+
+const ProductsProductsRedirect = () => <Navigate to="/products" replace />;
+
+const CategoryValidator = ({ children }) => {
+  const { category } = useParams();
+  const validCategories = new Set(siteConfig.categories || []);
+
+  // If category is provided but not in the valid list, redirect to /products
+  if (category && !validCategories.has(category)) {
+    return <Navigate to="/products" replace />;
+  }
+
+  return children;
 };
 
 /**
@@ -129,11 +144,12 @@ function App() {
                     <Route path="/signup" element={<SignUpcomponent />} />
                     <Route path="/service" element={<LuckyImpexServicePage />} />
                     <Route path="/products" element={<Products />} />
-                    <Route path="/products/:category" element={<Products />} />
+                    <Route path="/products/:category" element={<CategoryValidator><Products /></CategoryValidator>} />
                     <Route path="/products/brand/:brand" element={<BrandSearch />} />
                     <Route path="/product/:id" element={<ProductDetails />} />
                     <Route path="/old-product/:slug" element={<OldSlugRedirect />} />
                     <Route path="/productdetails/:id" element={<LegacyProductDetailsRedirect />} />
+                    <Route path="/products/products" element={<ProductsProductsRedirect />} />
                     <Route path="/contact" element={<ContactComponent />} />
                     <Route path="/wholesale" element={<Wholesale />} />
                     <Route path="/forgot-password" element={<ForgotPassword />} />

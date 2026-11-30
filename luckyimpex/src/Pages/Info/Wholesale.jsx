@@ -15,7 +15,7 @@ const Wholesale = () => (
     <>
         <PageSeo
             title="Wholesale Electronics & Home Appliances in Birgunj, Nepal | Lucky Impex"
-            description="Request a wholesale quotation from Lucky Impex, Birgunj for home appliances and electronics. Tell us the models and quantities and we will reply with rates."
+            description="Request a wholesale quotation from Lucky Impex, Birgunj, Nepal for home appliances and electronics. Tell us the models and quantities and we will reply with competitive rates."
             canonicalPath="/wholesale"
             localBusiness
             breadcrumbs={[{ label: "Home", to: "/" }, { label: "Wholesale", to: "/wholesale" }]}

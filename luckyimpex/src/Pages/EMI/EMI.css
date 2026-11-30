@@ -97,7 +97,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 24px 30px;
-    background: #f8fafc;
+    background: #FFF8F0;
     border-bottom: 1px solid #e2e8f0;
     flex-wrap: wrap;
     gap: 16px;
@@ -110,7 +110,7 @@
 }
 
 .calc-icon {
-    color: #0f5bd8;
+    color: #C85A32;
     background: #eef4ff;
     padding: 10px;
     border-radius: 12px;
@@ -122,13 +122,13 @@
 .calc-title-group h3 {
     font-size: 1.25rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #3A332E;
     margin-bottom: 2px;
 }
 
 .calc-title-group span {
     font-size: 0.88rem;
-    color: #64748b;
+    color: #8A735E;
 }
 
 .mode-toggle-pills {
@@ -146,14 +146,14 @@
     border-radius: 9px;
     border: none;
     background: transparent;
-    color: #64748b;
+    color: #8A735E;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .mode-pill.active {
     background: #ffffff;
-    color: #0f5bd8;
+    color: #C85A32;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
@@ -177,7 +177,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: #64748b;
+    color: #8A735E;
     margin-bottom: 12px;
 }
 
@@ -198,10 +198,10 @@
     padding: 8px 14px;
     border-radius: 10px;
     border: 1px solid #e2e8f0;
-    background: #f8fafc;
+    background: #FFF8F0;
     font-size: 0.86rem;
     font-weight: 600;
-    color: #475569;
+    color: #6D5A48;
     white-space: nowrap;
     cursor: pointer;
     transition: all 0.2s;
@@ -209,7 +209,7 @@
 
 .cat-btn:hover {
     background: #eef4ff;
-    color: #0f5bd8;
+    color: #C85A32;
     border-color: #cbd5e1;
 }
 
@@ -225,7 +225,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    background: #f8fafc;
+    background: #FFF8F0;
     border: 1px solid #cbd5e1;
     border-radius: 12px;
     padding: 10px 14px;
@@ -271,7 +271,7 @@
 }
 
 .shelf-product-card:hover {
-    border-color: #93c5fd;
+    border-color: #C85A32;
     box-shadow: 0 4px 12px rgba(15, 91, 216, 0.08);
 }
 
@@ -284,7 +284,7 @@
     width: 50px;
     height: 50px;
     border-radius: 8px;
-    background: #f8fafc;
+    background: #FFF8F0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -301,7 +301,7 @@
 .shelf-info h4 {
     font-size: 0.84rem;
     font-weight: 600;
-    color: #0f172a;
+    color: #3A332E;
     line-height: 1.3;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -322,14 +322,14 @@
     padding: 2px 6px;
     border-radius: 4px;
     background: #e2e8f0;
-    color: #475569;
+    color: #6D5A48;
     font-weight: 600;
 }
 
 .price-tag {
     font-size: 0.8rem;
     font-weight: 700;
-    color: #0f5bd8;
+    color: #C85A32;
 }
 
 .selected-badge {
@@ -379,7 +379,7 @@
 .empty-catalog-msg {
     padding: 24px;
     text-align: center;
-    color: #64748b;
+    color: #8A735E;
     font-size: 0.9rem;
 }
 
@@ -391,7 +391,7 @@
 .amount-input-box {
     display: flex;
     align-items: center;
-    background: #f8fafc;
+    background: #FFF8F0;
     border: 1.5px solid #cbd5e1;
     border-radius: 12px;
     padding: 0 16px;
@@ -400,7 +400,7 @@
 .currency-prefix {
     font-size: 1.1rem;
     font-weight: 700;
-    color: #64748b;
+    color: #8A735E;
     margin-right: 12px;
 }
 
@@ -411,7 +411,7 @@
     padding: 14px 0;
     font-size: 1.3rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #3A332E;
     outline: none;
 }
 
@@ -444,7 +444,7 @@
 .slider-highlight {
     font-size: 0.92rem;
     font-weight: 700;
-    color: #0f5bd8;
+    color: #C85A32;
     background: #eef4ff;
     padding: 3px 10px;
     border-radius: 8px;
@@ -471,14 +471,14 @@
     background: #ffffff;
     font-size: 0.82rem;
     font-weight: 600;
-    color: #475569;
+    color: #6D5A48;
     cursor: pointer;
     transition: all 0.15s;
 }
 
 .dp-pill:hover {
-    border-color: #93c5fd;
-    color: #0f5bd8;
+    border-color: #C85A32;
+    color: #C85A32;
 }
 
 .dp-pill.active {
@@ -571,15 +571,15 @@
     background: #ffffff;
     font-size: 0.85rem;
     font-weight: 600;
-    color: #475569;
+    color: #6D5A48;
     cursor: pointer;
     transition: all 0.15s;
     text-align: center;
 }
 
 .tenure-btn:hover {
-    border-color: #93c5fd;
-    color: #0f5bd8;
+    border-color: #C85A32;
+    color: #C85A32;
 }
 
 .tenure-btn.active {
@@ -611,7 +611,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.6px;
-    color: #64748b;
+    color: #8A735E;
     margin-bottom: 8px;
 }
 
@@ -625,25 +625,25 @@
 .npr-sign {
     font-size: 1.2rem;
     font-weight: 700;
-    color: #0f5bd8;
+    color: #C85A32;
 }
 
 .huge-number {
     font-size: 2.8rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #3A332E;
     line-height: 1;
 }
 
 .per-month {
     font-size: 0.95rem;
     font-weight: 600;
-    color: #64748b;
+    color: #8A735E;
 }
 
 .emi-clarity-note {
     font-size: 0.84rem;
-    color: #64748b;
+    color: #8A735E;
     margin-top: 10px;
 }
 
@@ -658,18 +658,18 @@
     display: flex;
     justify-content: space-between;
     font-size: 0.9rem;
-    color: #475569;
+    color: #6D5A48;
 }
 
 .b-row strong {
-    color: #0f172a;
+    color: #3A332E;
 }
 
 .b-row.highlight {
     padding: 8px 10px;
     background: #eef4ff;
     border-radius: 8px;
-    color: #0f5bd8;
+    color: #C85A32;
     font-weight: 600;
 }
 
@@ -677,7 +677,7 @@
     padding-top: 10px;
     border-top: 1px solid #e2e8f0;
     font-size: 1rem;
-    color: #0f172a;
+    color: #3A332E;
 }
 
 .text-green {
@@ -685,7 +685,7 @@
 }
 
 .text-blue {
-    color: #0f5bd8;
+    color: #C85A32;
 }
 
 .text-orange {
@@ -700,7 +700,7 @@
     display: block;
     font-size: 0.82rem;
     font-weight: 600;
-    color: #475569;
+    color: #6D5A48;
     margin-bottom: 6px;
 }
 
@@ -742,14 +742,14 @@
     display: block;
     text-align: center;
     font-size: 0.78rem;
-    color: #64748b;
+    color: #8A735E;
     margin-top: 10px;
 }
 
 /* Amortization drawer */
 .amortization-drawer {
     border-top: 1px solid #e2e8f0;
-    background: #f8fafc;
+    background: #FFF8F0;
 }
 
 .toggle-amortization-btn {
@@ -762,12 +762,12 @@
     border: none;
     font-size: 0.92rem;
     font-weight: 600;
-    color: #475569;
+    color: #6D5A48;
     cursor: pointer;
 }
 
 .toggle-amortization-btn:hover {
-    color: #0f5bd8;
+    color: #C85A32;
 }
 
 .table-responsive {
@@ -786,7 +786,7 @@
 }
 
 .styled-amort-table th {
-    background: #0f172a;
+    background: #3A332E;
     color: #ffffff;
     padding: 10px 14px;
     text-align: left;
@@ -799,7 +799,7 @@
 }
 
 .styled-amort-table tr:hover {
-    background: #f8fafc;
+    background: #FFF8F0;
 }
 
 /* ─── Application & Document Form Section ─────────────────────────────────── */
@@ -817,7 +817,7 @@
 .step-badge {
     display: inline-block;
     background: #eef4ff;
-    color: #0f5bd8;
+    color: #C85A32;
     font-size: 0.82rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -830,13 +830,13 @@
 .section-title-wrap h2 {
     font-size: 2rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #3A332E;
     margin-bottom: 8px;
 }
 
 .section-title-wrap p {
     font-size: 1rem;
-    color: #64748b;
+    color: #8A735E;
     max-width: 660px;
     margin: 0 auto;
 }
@@ -864,7 +864,7 @@
 .plan-detail span {
     display: block;
     font-size: 0.78rem;
-    color: #64748b;
+    color: #8A735E;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     font-weight: 600;
@@ -873,7 +873,7 @@
 
 .plan-detail strong {
     font-size: 0.98rem;
-    color: #0f172a;
+    color: #3A332E;
 }
 
 /* Form Subcards */
@@ -917,13 +917,13 @@
 .card-header-with-icon h3 {
     font-size: 1.25rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #3A332E;
     margin-bottom: 2px;
 }
 
 .card-header-with-icon p {
     font-size: 0.86rem;
-    color: #64748b;
+    color: #8A735E;
     margin: 0;
 }
 
@@ -955,9 +955,9 @@
     padding: 12px 14px;
     border-radius: 10px;
     border: 1.5px solid #cbd5e1;
-    background: #f8fafc;
+    background: #FFF8F0;
     font-size: 0.94rem;
-    color: #0f172a;
+    color: #3A332E;
     outline: none;
     transition: all 0.2s;
 }
@@ -971,7 +971,7 @@
 
 /* Document Uploads */
 .docs-upload-group {
-    background: #f8fafc;
+    background: #FFF8F0;
     border-radius: 16px;
     border: 1px solid #e2e8f0;
     padding: 22px;
@@ -983,7 +983,7 @@
     gap: 8px;
     font-size: 0.98rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #3A332E;
     margin-bottom: 18px;
 }
 
@@ -1002,7 +1002,7 @@
 .doc-label {
     font-size: 0.82rem;
     font-weight: 600;
-    color: #475569;
+    color: #6D5A48;
 }
 
 .doc-dropzone {
@@ -1030,14 +1030,14 @@
 }
 
 .upload-ico {
-    color: #64748b;
+    color: #8A735E;
     margin-bottom: 6px;
 }
 
 .doc-dropzone span {
     font-size: 0.86rem;
     font-weight: 600;
-    color: #0f5bd8;
+    color: #C85A32;
 }
 
 .doc-dropzone small {
@@ -1070,7 +1070,7 @@
     display: flex;
     justify-content: space-between;
     font-size: 0.76rem;
-    color: #64748b;
+    color: #8A735E;
 }
 
 .remove-doc-btn {
@@ -1181,7 +1181,7 @@
 
 .privacy-badge {
     font-size: 0.8rem;
-    color: #64748b;
+    color: #8A735E;
     text-align: center;
     margin: 0;
 }
@@ -1218,7 +1218,7 @@
 
 .success-sub {
     font-size: 1.05rem;
-    color: #475569;
+    color: #6D5A48;
     max-width: 580px;
     margin: 0 auto 26px;
 }
@@ -1228,7 +1228,7 @@
     flex-direction: column;
     align-items: center;
     gap: 6px;
-    background: #f8fafc;
+    background: #FFF8F0;
     border: 1.5px dashed #0f5bd8;
     border-radius: 14px;
     padding: 14px 28px;
@@ -1240,7 +1240,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: #64748b;
+    color: #8A735E;
 }
 
 .ref-code-row {
@@ -1252,7 +1252,7 @@
 .ref-code {
     font-size: 1.5rem;
     font-weight: 800;
-    color: #0f5bd8;
+    color: #C85A32;
     font-family: monospace;
     letter-spacing: 1px;
 }
@@ -1263,7 +1263,7 @@
     gap: 4px;
     background: #eef4ff;
     border: 1px solid #bfdbfe;
-    color: #0f5bd8;
+    color: #C85A32;
     font-size: 0.8rem;
     font-weight: 600;
     padding: 4px 10px;
@@ -1275,7 +1275,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 14px;
-    background: #f8fafc;
+    background: #FFF8F0;
     border-radius: 14px;
     padding: 18px;
     max-width: 720px;
@@ -1286,13 +1286,13 @@
 .summary-item span {
     display: block;
     font-size: 0.78rem;
-    color: #64748b;
+    color: #8A735E;
     margin-bottom: 2px;
 }
 
 .summary-item strong {
     font-size: 0.95rem;
-    color: #0f172a;
+    color: #3A332E;
 }
 
 .next-steps-guide {
@@ -1344,7 +1344,7 @@
 .reset-btn {
     background: #ffffff;
     border: 1.5px solid #cbd5e1;
-    color: #475569;
+    color: #6D5A48;
     padding: 14px 20px;
     border-radius: 12px;
     font-size: 0.92rem;
@@ -1369,7 +1369,7 @@
 .checklist-card h3 {
     font-size: 1.3rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #3A332E;
     margin-bottom: 22px;
     text-align: center;
 }
@@ -1387,7 +1387,7 @@
 }
 
 .check-col {
-    background: #f8fafc;
+    background: #FFF8F0;
     border-radius: 14px;
     padding: 20px;
     border: 1px solid #e2e8f0;
@@ -1396,7 +1396,7 @@
 .check-col h4 {
     font-size: 1.05rem;
     font-weight: 700;
-    color: #0f5bd8;
+    color: #C85A32;
     margin-bottom: 14px;
     padding-bottom: 8px;
     border-bottom: 1px solid #e2e8f0;
@@ -1434,7 +1434,7 @@
 .emi-faq-section h3 {
     font-size: 1.4rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #3A332E;
     margin-bottom: 22px;
     text-align: center;
 }
@@ -1456,13 +1456,13 @@
 .faq-card h4 {
     font-size: 0.98rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #3A332E;
     margin-bottom: 10px;
 }
 
 .faq-card p {
     font-size: 0.88rem;
-    color: #64748b;
+    color: #8A735E;
     line-height: 1.55;
     margin: 0;
 }

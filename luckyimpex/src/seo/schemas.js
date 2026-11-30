@@ -1,4 +1,5 @@
-import { absoluteUrl, SITE_CONFIG, SITE_LOGO, SITE_NAME, SITE_URL, toSlug } from "./siteConfig";
+import { SITE_CONFIG, SITE_LOGO, SITE_NAME, SITE_URL, toSlug } from "./siteConfig";
+import { normalizeCanonical } from "./canonical";
 
 const availabilityMap = {
   inStock: "https://schema.org/InStock",
@@ -15,7 +16,7 @@ export const buildOrganizationSchema = () => ({
   "@id": createId("organization"),
   name: SITE_NAME,
   alternateName: ["luckyimpex4u", "Lucky Impex Birgunj", "Lucky Impex Nepal"],
-  url: SITE_URL,
+  url: normalizeCanonical(SITE_URL),
   logo: SITE_LOGO,
   image: SITE_LOGO,
   description: SITE_CONFIG.description,
@@ -38,7 +39,7 @@ export const buildWebsiteSchema = () => ({
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": createId("website"),
-  url: SITE_URL,
+  url: normalizeCanonical(SITE_URL),
   name: SITE_NAME,
   alternateName: ["luckyimpex4u", "Lucky Impex Birgunj", "Lucky Impex Nepal"],
   description: SITE_CONFIG.description,
@@ -47,7 +48,7 @@ export const buildWebsiteSchema = () => ({
   },
   potentialAction: {
     "@type": "SearchAction",
-    target: `${SITE_URL}/products?search={search_term_string}`,
+    target: `${normalizeCanonical("/products", SITE_URL)}?search={search_term_string}`,
     "query-input": "required name=search_term_string",
   },
 });
@@ -58,7 +59,7 @@ export const buildLocalBusinessSchema = () => ({
   "@id": createId("localbusiness"),
   name: SITE_NAME,
   alternateName: ["luckyimpex4u", "Lucky Impex Birgunj", "Lucky Impex Nepal"],
-  url: SITE_URL,
+  url: normalizeCanonical(SITE_URL),
   image: [SITE_LOGO],
   logo: SITE_LOGO,
   description: SITE_CONFIG.description,
@@ -114,7 +115,7 @@ export const buildBreadcrumbSchema = (items = []) => {
       "@type": "ListItem",
       position: index + 1,
       name: item.label,
-      item: item.to ? absoluteUrl(item.to) : undefined,
+      item: item.to ? normalizeCanonical(item.to, SITE_URL) : undefined,
     })),
   };
 };
@@ -144,14 +145,15 @@ export const buildProductSchema = (product, options = {}) => {
   const isInStock = Number(product.stock || 0) > 0;
   const price = Number(product.price || product.bestBuyPrice || 0);
   const currency = options.currency || "NPR";
+  const productUrl = normalizeCanonical(`/product/${slug}`, SITE_URL);
 
-  return {
+  const schema = {
     "@context": "https://schema.org",
     "@type": "Product",
-    "@id": absoluteUrl(`/product/${slug}`),
+    "@id": productUrl,
     name: product.name,
     description: product.description || SITE_CONFIG.description,
-    image: [absoluteUrl(image)],
+    image: [image.startsWith("http") ? image : normalizeCanonical(image, SITE_URL)],
     sku: product.sku || product.model || String(product._id || slug),
     mpn: product.model || undefined,
     brand: product.brand
@@ -161,19 +163,36 @@ export const buildProductSchema = (product, options = {}) => {
         }
       : undefined,
     category: product.category,
-    url: absoluteUrl(`/product/${slug}`),
+    url: productUrl,
     offers: {
       "@type": "Offer",
       priceCurrency: currency,
       price: price || undefined,
       availability: isInStock ? availabilityMap.inStock : availabilityMap.outOfStock,
       itemCondition: "https://schema.org/NewCondition",
-      url: absoluteUrl(`/product/${slug}`),
+      url: productUrl,
       seller: {
         "@id": createId("organization"),
       },
     },
   };
+
+  // Only add aggregateRating if real reviews exist
+  if (options.reviews && Array.isArray(options.reviews) && options.reviews.length > 0) {
+    const reviewsWithRatings = options.reviews.filter(r => r.rating);
+    if (reviewsWithRatings.length > 0) {
+      const avgRating = reviewsWithRatings.reduce((sum, r) => sum + Number(r.rating || 0), 0) / reviewsWithRatings.length;
+      schema.aggregateRating = {
+        "@type": "AggregateRating",
+        ratingValue: parseFloat(avgRating.toFixed(1)),
+        reviewCount: reviewsWithRatings.length,
+        bestRating: 5,
+        worstRating: 1,
+      };
+    }
+  }
+
+  return schema;
 };
 
 export const buildReviewSchema = (reviews = [], itemName = SITE_NAME) => {
@@ -186,7 +205,7 @@ export const buildReviewSchema = (reviews = [], itemName = SITE_NAME) => {
     itemReviewed: {
       "@type": "LocalBusiness",
       name: itemName,
-      url: SITE_URL,
+      url: normalizeCanonical(SITE_URL),
     },
     author: {
       "@type": "Person",
@@ -231,7 +250,7 @@ export const buildAggregateRatingSchema = (reviews = [], avgRating = null) => {
     "@type": "ElectronicsStore",
     "@id": createId("localbusiness"),
     name: SITE_NAME,
-    url: SITE_URL,
+    url: normalizeCanonical(SITE_URL),
     image: SITE_LOGO,
     telephone: SITE_CONFIG.phone,
     address: {
@@ -283,7 +302,7 @@ export const buildEmiServiceSchema = () => ({
   name: "Lucky Impex 0% Interest EMI Facility (किस्ताबन्दी सुविधा)",
   alternateName: "0% Interest EMI with 40% Down Payment Birgunj Nepal",
   description: "0% interest rate EMI facility with 40% down payment on electronics, home appliances, LED TVs, refrigerators, air conditioners, and smartphones at Lucky Impex, Birgunj, Nepal.",
-  url: `${SITE_URL}/emi`,
+  url: normalizeCanonical("/emi", SITE_URL),
   provider: {
     "@type": "ElectronicsStore",
     "@id": createId("localbusiness"),

@@ -3,7 +3,7 @@
 ========================================================= */
 
 .footer-hybrid {
-    background: #0f172a;
+    background: #3A332E;
     color: #cbd5e1;
     font-family: inherit;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -310,11 +310,11 @@
 }
 
 .pay-tag.purple {
-    color: #7c3aed;
+    color: #C85A32;
 }
 
 .pay-tag.blue {
-    color: #1d4ed8;
+    color: #C85A32;
 }
 
 .pay-tag.red {
@@ -322,18 +322,18 @@
 }
 
 .pay-tag.dark {
-    color: #0f172a;
+    color: #3A332E;
 }
 
 .pay-tag.gray {
-    color: #475569;
+    color: #6D5A48;
 }
 
 /* Bottom Bar */
 .footer-bottom-bar {
     padding: 20px 16px;
     font-size: 0.78rem;
-    color: #64748b;
+    color: #8A735E;
 }
 
 .bottom-bar-inner {

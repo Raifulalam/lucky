@@ -21,8 +21,8 @@
 
     padding: 80px 5%;
 
-    background: #f8fafc;
-    color: #0f172a;
+    background: #FFF8F0;
+    color: #3A332E;
 
     overflow: hidden;
 }
@@ -49,7 +49,7 @@
 .contact-header h1 {
     margin: 0 0 20px;
 
-    color: #0f172a;
+    color: #3A332E;
 
     font-size: clamp(30px, 4vw, 48px);
     font-weight: 850;
@@ -62,7 +62,7 @@
 
     margin: 0 auto;
 
-    color: #64748b;
+    color: #8A735E;
 
     font-size: 16px;
     line-height: 1.8;
@@ -96,7 +96,7 @@
 .contact-left {
     padding: 38px;
 
-    background: #0f172a;
+    background: #3A332E;
 
     border: 1px solid #1e293b;
     border-radius: 22px;
@@ -283,7 +283,7 @@
 }
 
 .form-group label {
-    color: #0f172a;
+    color: #3A332E;
 
     font-size: 13px;
     font-weight: 800;
@@ -304,8 +304,8 @@
 
     padding: 14px 16px;
 
-    background: #f8fafc;
-    color: #0f172a;
+    background: #FFF8F0;
+    color: #3A332E;
 
     border: 1px solid #cbd5e1;
     border-radius: 10px;
@@ -371,7 +371,7 @@
 }
 
 .form-group select option {
-    color: #0f172a;
+    color: #3A332E;
     background: #ffffff;
 }
 
@@ -491,7 +491,7 @@
 .social-media h3 {
     margin: 0;
 
-    color: #0f172a;
+    color: #3A332E;
 
     font-size: 22px;
     font-weight: 800;
@@ -513,7 +513,7 @@
     width: 48px;
     height: 48px;
 
-    color: #0f172a;
+    color: #3A332E;
     background: #ffffff;
 
     border: 1px solid #e2e8f0;

@@ -2,73 +2,91 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://luckyimpex4u.com/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>1.0</priority>
     <changefreq>daily</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.9</priority>
     <changefreq>daily</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/mobiles</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.8</priority>
     <changefreq>daily</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/service</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/wholesale</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/store</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/contact</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.6</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/emi</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.6</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/exchange</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.6</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/delivery-policy</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.5</priority>
     <changefreq>yearly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/return-policy</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.5</priority>
     <changefreq>yearly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/warranty-policy</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.5</priority>
+    <changefreq>yearly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/cookies-policy</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.5</priority>
+    <changefreq>yearly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/terms-and-conditions</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.5</priority>
+    <changefreq>yearly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/legal-policy</loc>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.5</priority>
     <changefreq>yearly</changefreq>
   </url>
@@ -2461,19 +2479,127 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://luckyimpex4u.com/product/samsung-single-door-refrigerator-192l-rr20c20c2gs-im</loc>
+    <loc>https://luckyimpex4u.com/product/lg-double-door-refrigerator-glb433pzi</loc>
     <lastmod>2026-08-21</lastmod>
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://luckyimpex4u.com/product/samsung-single-door-refrigerator-192l-rr20c20c2rh-im</loc>
+    <loc>https://luckyimpex4u.com/product/lg-190-liter-single-door-refrigerator-glb205ashb-ashq</loc>
+    <lastmod>2026-08-18</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/lg-double-door-refrigerator-glb292rvbn-ascq</loc>
+    <lastmod>2026-08-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/lg-285-double-door-refrigerator-glm312rlml-apzq</loc>
+    <lastmod>2026-08-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/bajaj-dx-4-neo-dry-iron-1000-watt-440325</loc>
+    <lastmod>2026-09-04</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/bajaj-dx-7-neo-dry-iron-1000-watt-440304</loc>
+    <lastmod>2026-09-04</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/lg-190-liter-single-door-refrigerator-glb205abhb-abhq</loc>
+    <lastmod>2026-08-18</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/samsung-single-door-refrigerator-192l-rr20c2z226r</loc>
+    <lastmod>2026-09-01</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/samsung-single-door-refrigerator-192l-rr20c2z226u-im</loc>
+    <lastmod>2026-08-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/lg-190-liter-single-door-refrigerator-glb205argb-argq</loc>
+    <lastmod>2026-08-18</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/lg-double-door-refrigerator-glm332rpzi</loc>
+    <lastmod>2026-08-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/lg-double-door-refrigerator-gl-k292sltl</loc>
+    <lastmod>2026-08-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/samsung-single-door-refrigerator-with-digital-inverter-compressor-192l-rr20t282zu8-im</loc>
+    <lastmod>2026-08-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/lg-double-door-refrigerator-glb503pzi-dpzq</loc>
+    <lastmod>2026-08-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/lg-double-door-refrigerator-glt400cesi-aesq</loc>
+    <lastmod>2026-08-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/samsung-single-door-refrigerator-with-digital-inverter-compressor-192l-rr20t282zr8-im</loc>
+    <lastmod>2026-08-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/lg-694-liter-side-by-side-refrigerator-gsb6554ds</loc>
+    <lastmod>2026-08-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/lg-185-liter-single-door-refrigerator-glb203alcc-alcq</loc>
+    <lastmod>2026-08-18</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/lg-double-door-refrigerator-gtm5097pz</loc>
     <lastmod>2026-08-21</lastmod>
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/product/samsung-single-door-refrigerator-192l-rr20c2412s8-im</loc>
+    <lastmod>2026-08-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/lg-double-door-refrigerator-glm320bpzi-apzq</loc>
     <lastmod>2026-08-21</lastmod>
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
@@ -2491,62 +2617,8 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://luckyimpex4u.com/product/samsung-single-door-refrigerator-192l-rr20c2z226r</loc>
-    <lastmod>2026-09-01</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/samsung-single-door-refrigerator-192l-rr20c2z226u-im</loc>
-    <lastmod>2026-08-21</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/samsung-single-door-refrigerator-with-digital-inverter-technology-192l-rr20m282zs8-im</loc>
-    <lastmod>2026-08-21</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/samsung-single-door-refrigerator-with-digital-inverter-compressor-192l-rr20t282zr8-im</loc>
-    <lastmod>2026-08-21</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/samsung-single-door-refrigerator-with-digital-inverter-compressor-192l-rr20t282zu8-im</loc>
-    <lastmod>2026-08-21</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
     <loc>https://luckyimpex4u.com/product/samsung-single-door-refrigerator-with-digital-inverter-technology-230l-rr24a272zcu-im</loc>
     <lastmod>2026-08-21</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/lg-double-door-refrigerator-glb433pzi</loc>
-    <lastmod>2026-08-21</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/lg-double-door-refrigerator-gtm5097pz</loc>
-    <lastmod>2026-08-21</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/lg-double-door-refrigerator-glm433pzi</loc>
-    <lastmod>2026-08-21</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/lg-190-liter-single-door-refrigerator-gld205asbb-asbq</loc>
-    <lastmod>2026-08-18</lastmod>
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
   </url>
@@ -2557,67 +2629,13 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://luckyimpex4u.com/product/lg-694-liter-side-by-side-refrigerator-gsb6554ds</loc>
+    <loc>https://luckyimpex4u.com/product/lg-double-door-refrigerator-glm433pzi</loc>
     <lastmod>2026-08-21</lastmod>
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://luckyimpex4u.com/product/lg-double-door-refrigerator-glb292rvbn-abcq</loc>
-    <lastmod>2026-08-21</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/lg-double-door-refrigerator-glb503pzi-dpzq</loc>
-    <lastmod>2026-08-21</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/lg-190-liter-single-door-refrigerator-glb205abhb-abhq</loc>
-    <lastmod>2026-08-18</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/lg-190-liter-single-door-refrigerator-glb205argb-argq</loc>
-    <lastmod>2026-08-18</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/lg-190-liter-single-door-refrigerator-glb205ashb-ashq</loc>
-    <lastmod>2026-08-18</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/lg-285-double-door-refrigerator-glm312rlml-apzq</loc>
-    <lastmod>2026-08-21</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/lg-double-door-refrigerator-glm320bpzi-apzq</loc>
-    <lastmod>2026-08-21</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/lg-double-door-refrigerator-glb322rvbn</loc>
-    <lastmod>2026-08-21</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/lg-double-door-refrigerator-glt400cesi-aesq</loc>
-    <lastmod>2026-08-21</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/lg-double-door-refrigerator-glm332rpzi</loc>
+    <loc>https://luckyimpex4u.com/product/samsung-single-door-refrigerator-192l-rr20c20c2rh-im</loc>
     <lastmod>2026-08-21</lastmod>
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
@@ -2635,42 +2653,6 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://luckyimpex4u.com/product/lg-185-liter-single-door-refrigerator-glb203alcc-alcq</loc>
-    <lastmod>2026-08-18</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/lg-double-door-refrigerator-glb292rvbn-ascq</loc>
-    <lastmod>2026-08-21</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/lg-double-door-refrigerator-gl-k292sltl</loc>
-    <lastmod>2026-08-21</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/bajaj-new-popular-750-dry-iron-440301</loc>
-    <lastmod>2026-09-04</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/bajaj-dx-4-neo-dry-iron-1000-watt-440325</loc>
-    <lastmod>2026-09-04</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/bajaj-dx-7-neo-dry-iron-1000-watt-440304</loc>
-    <lastmod>2026-09-04</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
     <loc>https://luckyimpex4u.com/product/bajaj-splendora-dry-iron-1100-watt-440314</loc>
     <lastmod>2026-09-04</lastmod>
     <priority>0.8</priority>
@@ -2683,8 +2665,38 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://luckyimpex4u.com/product/cg-192-liter-single-door-refrigerator-cgmrs2122rn</loc>
+    <loc>https://luckyimpex4u.com/product/samsung-single-door-refrigerator-192l-rr20c20c2gs-im</loc>
     <lastmod>2026-08-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/lg-double-door-refrigerator-glb292rvbn-abcq</loc>
+    <lastmod>2026-08-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/lg-double-door-refrigerator-glb322rvbn</loc>
+    <lastmod>2026-08-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/samsung-single-door-refrigerator-with-digital-inverter-technology-192l-rr20m282zs8-im</loc>
+    <lastmod>2026-08-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/lg-190-liter-single-door-refrigerator-gld205asbb-asbq</loc>
+    <lastmod>2026-08-18</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/bajaj-new-popular-750-dry-iron-440301</loc>
+    <lastmod>2026-09-04</lastmod>
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
   </url>
@@ -2695,49 +2707,7 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://luckyimpex4u.com/product/cg-205-liter-single-door-refrigerator-cgmrs225mr</loc>
-    <lastmod>2026-08-21</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
     <loc>https://luckyimpex4u.com/product/cg-520-liter-multi-door-refrigerator-cgmmd540p5</loc>
-    <lastmod>2026-08-21</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/cg-60-liter-single-door-refrigerator-cgs6013bw</loc>
-    <lastmod>2026-08-21</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/cg-100liter-single-door-refrigerator-cgs1101orwn</loc>
-    <lastmod>2026-08-21</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/cg-135-liter-single-door-refrigerator-cgs135n5-s</loc>
-    <lastmod>2026-08-21</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/cg-170-liter-single-door-refrigerator-cgs190bs02</loc>
-    <lastmod>2026-08-21</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/cg-192-liter-single-door-refrigerator-cgs202me</loc>
-    <lastmod>2026-08-21</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/product/cg-190-liter-single-door-refrigerator-cgs205dg01</loc>
     <lastmod>2026-08-21</lastmod>
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
@@ -2755,7 +2725,25 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://luckyimpex4u.com/product/cg-60-liter-single-door-refrigerator-cgs6013bw</loc>
+    <lastmod>2026-08-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://luckyimpex4u.com/product/cg-175-liter-single-door-refrigerator-cgs190hb01</loc>
+    <lastmod>2026-08-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/cg-205-liter-single-door-refrigerator-cgmrs225mr</loc>
+    <lastmod>2026-08-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/cg-192-liter-single-door-refrigerator-cgs202me</loc>
     <lastmod>2026-08-21</lastmod>
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
@@ -2767,8 +2755,32 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://luckyimpex4u.com/product/lg-190-liter-single-door-refrigerator-gld205arkb-arkq</loc>
-    <lastmod>2026-08-18</lastmod>
+    <loc>https://luckyimpex4u.com/product/cg-192-liter-single-door-refrigerator-cgmrs2122rn</loc>
+    <lastmod>2026-08-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/cg-190-liter-single-door-refrigerator-cgs205dg01</loc>
+    <lastmod>2026-08-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/cg-135-liter-single-door-refrigerator-cgs135n5-s</loc>
+    <lastmod>2026-08-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/cg-170-liter-single-door-refrigerator-cgs190bs02</loc>
+    <lastmod>2026-08-21</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/product/cg-100liter-single-door-refrigerator-cgs1101orwn</loc>
+    <lastmod>2026-08-21</lastmod>
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
   </url>
@@ -2785,206 +2797,212 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://luckyimpex4u.com/product/lg-190-liter-single-door-refrigerator-gld205arkb-arkq</loc>
+    <lastmod>2026-08-18</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://luckyimpex4u.com/products/AirCare</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/Refrigerators</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/LEDTelevisions</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/KitchenAppliances</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/DishWasher</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/HomeTheater</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/Chimney</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/HomeAppliances</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/ChestFreezer</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/WashingMachines</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/SPEAKER</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/AirConditioners</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/washingmachines</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/AR12AXHZAWKN</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/Student</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/brand/CG</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/brand/AURA</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/brand/HISENSE</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/brand/Whirlpool</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/brand/SAMSUNG</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/brand/LG</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/brand/SENSEI</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/brand/TCL</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/brand/VIDEOCON</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/brand/DAIKIN</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/brand/SKYWORTH</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/brand/HAIER</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/brand/VOLTAS</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/brand/MIDEA</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/brand/VERTIES</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/brand/GODREJ</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/brand/Bramd</loc>
-    <lastmod>2026-11-20</lastmod>
-    <priority>0.7</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://luckyimpex4u.com/products/brand/Samsung</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://luckyimpex4u.com/products/brand/Bajaj</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://luckyimpex4u.com/products/brand/Samsung</loc>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>

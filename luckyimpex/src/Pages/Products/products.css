@@ -96,7 +96,7 @@ p {
 
 .search-icon {
     flex-shrink: 0;
-    color: #64748b;
+    color: #8A735E;
     margin-left: 12px;
 }
 
@@ -125,7 +125,7 @@ p {
     height: 32px;
     border-radius: 999px;
     background: #eef2f7;
-    color: #475569;
+    color: #6D5A48;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -329,7 +329,7 @@ p {
     font-weight: 800;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #64748b;
+    color: #8A735E;
 }
 
 .price-inputs {
@@ -469,7 +469,7 @@ p {
 
 .badge-status-item.muted {
     background: #eef2f7;
-    color: #64748b;
+    color: #8A735E;
 }
 
 .product-grid,
@@ -517,7 +517,7 @@ p {
     position: relative;
     overflow: hidden;
     border-radius: 12px 12px 0 0;
-    background: #f8fafc;
+    background: #FFF8F0;
     height: 200px;
     display: flex;
     align-items: center;
@@ -616,8 +616,8 @@ p {
 .meta-badge {
     padding: 3px 8px;
     font-size: 0.65rem;
-    background: #f1f5f9;
-    color: #64748b;
+    background: #FDF2E6;
+    color: #8A735E;
     font-weight: 600;
     border-radius: 4px;
     text-transform: uppercase;
@@ -629,7 +629,7 @@ p {
 }
 
 .meta-badge.muted {
-    background: #f8fafc;
+    background: #FFF8F0;
     color: #94a3b8;
 }
 
@@ -641,7 +641,7 @@ p {
 }
 
 .product-spec-list {
-    color: #64748b;
+    color: #8A735E;
     font-size: 0.75rem;
     font-weight: 500;
 }
@@ -649,7 +649,7 @@ p {
 .product-size,
 .product-model {
     padding: 3px 6px;
-    background: #f8fafc;
+    background: #FFF8F0;
     border-radius: 4px;
     border: 1px solid #e2e8f0;
 }
@@ -663,7 +663,7 @@ p {
 
 .stock {
     margin: 0;
-    color: #64748b;
+    color: #8A735E;
     font-size: 0.75rem;
     font-weight: 500;
 }
@@ -696,13 +696,13 @@ p {
 
 .product-model {
     font-size: 0.9rem;
-    color: #475569;
+    color: #6D5A48;
 }
 
 .product-price,
 .details-current-price,
 .quick-view-price {
-    color: #0f172a;
+    color: #3A332E;
     font-size: 1.05rem;
     font-weight: 700;
 }
@@ -1185,7 +1185,7 @@ p {
     width: 40px;
     height: 40px;
     border-radius: 999px;
-    background: #f1f5f9;
+    background: #FDF2E6;
     color: #1e293b;
     display: inline-flex;
     align-items: center;
@@ -1232,7 +1232,7 @@ p {
     gap: 8px;
     padding: 9px 12px;
     border-radius: 999px;
-    background: #f8fafc;
+    background: #FFF8F0;
     color: #344256;
     border: 1px solid #e5ebf2;
     font-size: 0.9rem;
@@ -1297,7 +1297,7 @@ p {
     padding: 14px;
     border: 1px solid #e5ebf2;
     border-radius: 16px;
-    background: #f8fafc;
+    background: #FFF8F0;
 }
 
 .quick-view-spec-card span,
@@ -1310,7 +1310,7 @@ p {
 
 .quick-view-desc p,
 .details-description-card p {
-    color: #475569;
+    color: #6D5A48;
     font-size: 0.94rem;
 }
 
@@ -1370,7 +1370,7 @@ p {
 .details-price-panel {
     padding: 18px;
     border-radius: 20px;
-    background: #f8fafc;
+    background: #FFF8F0;
     border: 1px solid #e5ebf2;
 }
 
@@ -1382,7 +1382,7 @@ p {
     margin-top: 8px;
     padding: 18px;
     border-radius: 20px;
-    background: #f8fafc;
+    background: #FFF8F0;
     border: 1px solid #e5ebf2;
 }
 

@@ -130,8 +130,8 @@ const StoreComponent = () => {
     return (
         <div className="store-page">
             <PageSeo
-                title="About & Stores | Lucky Impex"
-                description="Learn about Lucky Impex, explore branch locations, and connect with our store team for electronics and appliance shopping support."
+                title="Store Location | Lucky Impex Birgunj Nepal"
+                description="Visit Lucky Impex stores in Birgunj, Nepal. View our flagship store at Ghantaghar Link Road. Authorized dealer for LG, Samsung, Whirlpool, Haier with official warranty, EMI, and doorstep delivery."
                 canonicalPath="/store"
                 localBusiness
                 breadcrumbs={[

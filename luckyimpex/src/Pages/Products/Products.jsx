@@ -716,11 +716,12 @@ const addProductToQueries = useCallback(
     const itemsWithBanners = getProductsWithBanners();
 
     const pageTitle = selectedCategory
-        ? `${formatCategoryLabel(selectedCategory)} Price in Nepal | Lucky Impex`
+        ? `${formatCategoryLabel(selectedCategory)} Price in Nepal | Lucky Impex Birgunj`
         : "Electronics & Appliances | Lucky Impex Birgunj";
+    
     const pageDescription = selectedCategory
-        ? `Compare ${formatCategoryLabel(selectedCategory).toLowerCase()} prices in Nepal at Lucky Impex Birgunj. Best prices with warranty & EMI.`
-        : "Shop genuine electronics & home appliances at Lucky Impex Birgunj. AC, fridge, washing machine, TV & more with warranty.";
+        ? `Shop ${formatCategoryLabel(selectedCategory).toLowerCase()} in Birgunj, Nepal at Lucky Impex. Best prices with official warranty, EMI, and 0% down payment options. Authorized dealer for top brands.`
+        : "Shop genuine electronics & home appliances at Lucky Impex Birgunj, Nepal. AC, fridge, washing machine, TV & more with official warranty, EMI, and 0% down payment.";
     const canonicalPath = selectedCategory ? `/products/${selectedCategory}` : "/products";
     const breadcrumbs = useMemo(() => {
         const items = [
@@ -839,6 +840,7 @@ const addProductToQueries = useCallback(
     };
 
     const handleDetails = (productId) => {
+        if (!productId) return;
         navigate(`/product/${productId}`);
     };
 
@@ -1017,7 +1019,12 @@ if (isError) {
                 <div className="slider-wrapper">
                     <div className="slider-overlay">
                         <div className="hero-search-block">
-                            <h1 className="hero-search-title">Discover Premium Appliances</h1>
+                            <h1 className="hero-search-title">
+                                {selectedCategory 
+                                    ? `${formatCategoryLabel(selectedCategory)} in Birgunj, Nepal`
+                                    : "Discover Premium Appliances"
+                                }
+                            </h1>
                             <p className="hero-search-subtitle">Search authorized electronics at best buy prices</p>
                             <div className="search-bar-wrapper">
                                 <Search className="search-icon" size={20} />
@@ -1250,7 +1257,7 @@ if (isError) {
                                             width="300"
                                             height="300"
                                             loading="lazy"
-                                            onClick={() => handleDetails(product.slug || product._id)}
+                                            onClick={() => handleDetails(product.slug)}
                                             onError={(e) => {
                                                 e.currentTarget.onerror = null;
                                                 e.currentTarget.src = placeholderImage;
@@ -1290,7 +1297,7 @@ if (isError) {
 
                                         <div
                                             className="product-name"
-                                            onClick={() => handleDetails(product.slug || product._id)}
+                                            onClick={() => handleDetails(product.slug)}
                                         >
                                             {product.name}
                                         </div>
@@ -1349,7 +1356,7 @@ if (isError) {
                                             <div className="product-actions customer-actions">
                                                 <button
                                                     className="details-btn action-btn"
-                                                    onClick={() => handleDetails(product.slug || product._id)}
+                                                    onClick={() => handleDetails(product.slug)}
                                                     aria-label="Know more"
                                                 >
                                                     <Eye size={16} className="details-btn-icon" />

@@ -1,5 +1,7 @@
 /** Pure helpers shared by the sitemap + prerender scripts (unit-tested in seoText.test.js). */
 
+const { normalizeCanonical } = require("../../src/seo/canonical");
+
 const SAFE_SLUG = /^[a-z0-9][a-z0-9-]{0,159}$/;
 
 const escapeHtml = (v) =>
@@ -53,7 +55,7 @@ const toAbsolute = (siteUrl, value) => {
 };
 
 const productJsonLd = (product, siteUrl) => {
-  const url = `${siteUrl}/product/${product.slug}`;
+  const url = normalizeCanonical(`/product/${product.slug}`, siteUrl);
   const images = (product.images || []).filter(Boolean).map((i) => toAbsolute(siteUrl, i));
   const price = Number(product.price);
   const node = {
@@ -90,7 +92,7 @@ const breadcrumbJsonLd = (siteUrl, trail) => ({
     "@type": "ListItem",
     position: i + 1,
     name: t.name,
-    item: `${siteUrl}${t.path}`,
+    item: normalizeCanonical(t.path, siteUrl),
   })),
 });
 
