@@ -110,7 +110,7 @@
 }
 
 .calc-icon {
-    color: #0f5bd8;
+    color: #C85A32;
     background: #eef4ff;
     padding: 10px;
     border-radius: 12px;
@@ -153,7 +153,7 @@
 
 .mode-pill.active {
     background: #ffffff;
-    color: #0f5bd8;
+    color: #C85A32;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
@@ -209,7 +209,7 @@
 
 .cat-btn:hover {
     background: #eef4ff;
-    color: #0f5bd8;
+    color: #C85A32;
     border-color: #cbd5e1;
 }
 
@@ -271,7 +271,7 @@
 }
 
 .shelf-product-card:hover {
-    border-color: #93c5fd;
+    border-color: #C85A32;
     box-shadow: 0 4px 12px rgba(15, 91, 216, 0.08);
 }
 
@@ -329,7 +329,7 @@
 .price-tag {
     font-size: 0.8rem;
     font-weight: 700;
-    color: #0f5bd8;
+    color: #C85A32;
 }
 
 .selected-badge {
@@ -444,7 +444,7 @@
 .slider-highlight {
     font-size: 0.92rem;
     font-weight: 700;
-    color: #0f5bd8;
+    color: #C85A32;
     background: #eef4ff;
     padding: 3px 10px;
     border-radius: 8px;
@@ -477,8 +477,8 @@
 }
 
 .dp-pill:hover {
-    border-color: #93c5fd;
-    color: #0f5bd8;
+    border-color: #C85A32;
+    color: #C85A32;
 }
 
 .dp-pill.active {
@@ -578,8 +578,8 @@
 }
 
 .tenure-btn:hover {
-    border-color: #93c5fd;
-    color: #0f5bd8;
+    border-color: #C85A32;
+    color: #C85A32;
 }
 
 .tenure-btn.active {
@@ -625,7 +625,7 @@
 .npr-sign {
     font-size: 1.2rem;
     font-weight: 700;
-    color: #0f5bd8;
+    color: #C85A32;
 }
 
 .huge-number {
@@ -669,7 +669,7 @@
     padding: 8px 10px;
     background: #eef4ff;
     border-radius: 8px;
-    color: #0f5bd8;
+    color: #C85A32;
     font-weight: 600;
 }
 
@@ -685,7 +685,7 @@
 }
 
 .text-blue {
-    color: #0f5bd8;
+    color: #C85A32;
 }
 
 .text-orange {
@@ -767,7 +767,7 @@
 }
 
 .toggle-amortization-btn:hover {
-    color: #0f5bd8;
+    color: #C85A32;
 }
 
 .table-responsive {
@@ -817,7 +817,7 @@
 .step-badge {
     display: inline-block;
     background: #eef4ff;
-    color: #0f5bd8;
+    color: #C85A32;
     font-size: 0.82rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -1037,7 +1037,7 @@
 .doc-dropzone span {
     font-size: 0.86rem;
     font-weight: 600;
-    color: #0f5bd8;
+    color: #C85A32;
 }
 
 .doc-dropzone small {
@@ -1252,7 +1252,7 @@
 .ref-code {
     font-size: 1.5rem;
     font-weight: 800;
-    color: #0f5bd8;
+    color: #C85A32;
     font-family: monospace;
     letter-spacing: 1px;
 }
@@ -1263,7 +1263,7 @@
     gap: 4px;
     background: #eef4ff;
     border: 1px solid #bfdbfe;
-    color: #0f5bd8;
+    color: #C85A32;
     font-size: 0.8rem;
     font-weight: 600;
     padding: 4px 10px;
@@ -1396,7 +1396,7 @@
 .check-col h4 {
     font-size: 1.05rem;
     font-weight: 700;
-    color: #0f5bd8;
+    color: #C85A32;
     margin-bottom: 14px;
     padding-bottom: 8px;
     border-bottom: 1px solid #e2e8f0;

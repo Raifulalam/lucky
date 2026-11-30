@@ -35,22 +35,6 @@ const PROMOTIONAL_BANNERS = [
             { icon: "zap", text: "Easy EMI Options" },
         ],
     },
-    {
-        id: "promo-2",
-        title: "Professional Installation",
-        description: "Expert installation service for all appliances. Our technicians ensure proper setup and optimal performance.",
-        badge: "SERVICE",
-        category: "After-Sales",
-        image: "/guest2.jpg",
-        ctaText: "Learn More",
-        ctaLink: "/service",
-        theme: "theme-orange",
-        offers: [
-            { icon: "truck", text: "Free Installation" },
-            { icon: "zap", text: "Expert Technicians" },
-            { icon: "percent", text: "Warranty Support" },
-        ],
-    },
 ];
 
 const ProductListingSection = () => {
