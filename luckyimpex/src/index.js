@@ -18,6 +18,10 @@ const queryClient = new QueryClient({
 });
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
+const initialLoader = document.getElementById('root-loading');
+if (initialLoader && initialLoader.parentNode) {
+  initialLoader.parentNode.removeChild(initialLoader);
+}
 
 // Render without StrictMode in development to avoid double renders
 if (process.env.NODE_ENV === 'development') {

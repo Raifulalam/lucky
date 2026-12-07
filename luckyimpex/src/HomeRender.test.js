@@ -1,29 +1,41 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { render, screen, waitFor } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { NotificationProvider } from "./Components/NotificationContext";
-import { UserProvider } from "./Components/UserContext";
-import { CartProvider } from "./Components/CreateReducer";
-import Home from "./Pages/HomePage/Home";
+import App from "./App";
 
-test("Home renders without crashing", () => {
+jest.mock("react-leaflet", () => ({
+  MapContainer: ({ children }) => <div>{children}</div>,
+  TileLayer: () => null,
+  Marker: ({ children }) => <div>{children}</div>,
+  Popup: ({ children }) => <div>{children}</div>,
+}));
+jest.mock("leaflet", () => {
+  function MockIcon() {}
+  return {
+    __esModule: true,
+    default: {
+      Icon: MockIcon,
+      icon: () => ({}),
+      divIcon: () => ({}),
+    },
+    Icon: MockIcon,
+    icon: () => ({}),
+    divIcon: () => ({}),
+  };
+});
+jest.mock("leaflet/dist/leaflet.css", () => ({}));
+
+test("App renders Home route without crashing", async () => {
   const qc = new QueryClient();
   render(
     <QueryClientProvider client={qc}>
       <HelmetProvider>
-        <NotificationProvider>
-          <UserProvider>
-            <CartProvider>
-              <MemoryRouter initialEntries={["/"]}>
-                <Home />
-              </MemoryRouter>
-            </CartProvider>
-          </UserProvider>
-        </NotificationProvider>
+        <App />
       </HelmetProvider>
     </QueryClientProvider>
   );
-  expect(screen.getByText(/Lucky Impex/i)).toBeTruthy();
+  await waitFor(() => {
+    expect(screen.getAllByText(/Lucky Impex/i).length).toBeGreaterThan(0);
+  }, { timeout: 10000 });
 });

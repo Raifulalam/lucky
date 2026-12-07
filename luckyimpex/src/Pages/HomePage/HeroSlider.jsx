@@ -321,7 +321,7 @@ const HeroSlider = ({ reviews = [] }) => {
                                     alt={`${activeSlide.headlineLine1} ${activeSlide.headlineLine2}`}
                                     width="640"
                                     height="680"
-                                    fetchPriority="high"
+                                    fetchpriority="high"
                                     loading="eager"
                                     onError={(e) => {
                                         e.currentTarget.onerror = null;
