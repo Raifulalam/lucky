@@ -4,7 +4,7 @@
 
 .hot-deals-section {
     padding: var(--space-10) var(--space-4);
-    background: #fef3c7;
+    background: #f5f3ff;
     border-top: 1px solid var(--color-border);
     border-bottom: 1px solid var(--color-border);
 }
@@ -24,7 +24,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    background: #C85A32;
+    background: #6d28d9;
     color: white;
     padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-full);
@@ -55,7 +55,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    color: #ea580c;
+    color: #6d28d9;
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-bold);
     text-decoration: none;

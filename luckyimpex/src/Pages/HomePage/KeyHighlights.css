@@ -4,7 +4,7 @@
 
 .key-highlights-section {
     padding: var(--space-10) var(--space-4);
-    background: #FFF8F0;
+    background: #faf9fe;
 }
 
 .key-highlights-inner {
@@ -20,7 +20,7 @@
 
 .section-badge {
     display: inline-block;
-    background: #C85A32;
+    background: #6d28d9;
     color: white;
     padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-full);
@@ -107,7 +107,7 @@
     align-items: center;
     gap: var(--space-4);
     padding: var(--space-5);
-    background: #C85A32;
+    background: linear-gradient(135deg, #6d28d9 0%, #5b21b6 100%);
     color: white;
     border-radius: var(--radius-xl);
 }

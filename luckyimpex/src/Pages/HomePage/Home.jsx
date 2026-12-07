@@ -71,7 +71,7 @@ const HomeContent = () => {
 
             <main className="home-main">
                 {/* 2. DYNAMIC DUAL-TRACK HERO SECTION */}
-                <HeroSlider />
+                <HeroSlider reviews={reviews} />
 
                 {/* 2.5 KEY HIGHLIGHTS - Information after carousel */}
                 <KeyHighlights />
