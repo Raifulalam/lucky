@@ -48,7 +48,7 @@ const Reviews = () => {
 
             if (response.ok && data.success) {
 
-                setReviews(data.reviews || []);
+                setReviews(Array.isArray(data.reviews) ? data.reviews.filter(Boolean) : []);
 
             } else {
 

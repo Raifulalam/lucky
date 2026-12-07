@@ -280,14 +280,14 @@
 
 .health-icon.blue {
     color: var(--color-primary-400);
-    background: rgba(59, 130, 246, 0.2);
+    background: rgba(39, 39, 34, 0.1);
     border: 1px solid var(--color-primary-500);
 }
 
 .health-icon.purple {
-    color: #a78bfa;
-    background: rgba(124, 58, 237, 0.2);
-    border: 1px solid #7c3aed;
+    color: #5f5e57;
+    background: rgba(39, 39, 34, 0.1);
+    border: 1px solid #c4c2b9;
 }
 
 .health-content {

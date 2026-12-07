@@ -36,7 +36,8 @@ const OrderComponent = () => {
         setError("");
         try {
             const data = await authRequest("/orders/orders");
-            setOrders(Array.isArray(data?.data) ? data.data : Array.isArray(data) ? data : []);
+            const nextOrders = Array.isArray(data?.data) ? data.data : Array.isArray(data) ? data : [];
+            setOrders(nextOrders.filter((order) => order && typeof order === "object"));
         } catch (err) {
             setError(err.message || "Failed to load orders.");
         } finally {

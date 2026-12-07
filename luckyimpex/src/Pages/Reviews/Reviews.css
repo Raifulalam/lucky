@@ -32,7 +32,7 @@
     font-weight: 700;
     letter-spacing: 1.5px;
 
-    color: #6d28d9;
+    color: #34332f;
 }
 
 .reviews-hero h1 {
@@ -241,7 +241,7 @@
 
     background: #e8eefc;
 
-    color: #6d28d9;
+    color: #34332f;
 
     font-size: 18px;
     font-weight: 700;
@@ -413,7 +413,7 @@
 
 .form-group input:focus,
 .form-group textarea:focus {
-    border-color: #2563eb;
+    border-color: #34332f;
 
     box-shadow:
         0 0 0 3px rgba(

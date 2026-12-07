@@ -55,7 +55,7 @@ const OrderPage = () => {
                     : Array.isArray(data)
                         ? data
                         : [];
-                setOrders(nextOrders);
+                setOrders(nextOrders.filter((order) => order && typeof order === "object"));
             } catch (err) {
                 setError(err.message);
             } finally {

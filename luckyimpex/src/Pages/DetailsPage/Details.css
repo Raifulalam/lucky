@@ -1,7 +1,5 @@
 .details-page {
-    background:
-        radial-gradient(circle at top right, rgba(109, 40, 217, 0.06), transparent 28%),
-        linear-gradient(180deg, #faf9fe 0%, #ffffff 42%, #ffffff 100%);
+    background: #f7f6f1;
 }
 
 .product-detail-container {
@@ -18,7 +16,7 @@
     padding: 0;
     border: none;
     background: transparent;
-    color: #6d28d9;
+    color: #34332f;
     cursor: pointer;
     font-weight: 700;
 }
@@ -92,7 +90,7 @@
 }
 
 .details-support-strip svg {
-    color: #6d28d9;
+    color: #34332f;
 }
 
 .details-product-info-container {
@@ -107,8 +105,8 @@
     width: fit-content;
     padding: 7px 12px;
     border-radius: 999px;
-    color: #6d28d9;
-    background: #f5f3ff;
+    color: #34332f;
+    background: #eeede6;
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -234,9 +232,9 @@
 
 .details-primary-btn {
     border: none;
-    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+    background: #34332f;
     color: #fff;
-    box-shadow: 0 14px 30px rgba(109, 40, 217, 0.24);
+    box-shadow: 0 4px 10px rgba(39, 39, 34, 0.12);
 }
 
 .details-primary-btn:disabled {

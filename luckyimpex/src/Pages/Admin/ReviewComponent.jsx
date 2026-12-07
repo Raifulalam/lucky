@@ -6,6 +6,11 @@ import { authRequest } from "../../api/api";
 const ReviewPage = () => {
     const { orderId } = useParams(); // Get the orderId from the URL
     const [orderDetails, setOrderDetails] = useState(null); // State to store the order details
+    const orderItems = Array.isArray(orderDetails?.items)
+        ? orderDetails.items.filter((item) => item && typeof item === "object")
+        : [];
+    const orderTotal = Number(orderDetails?.totalPrice) || 0;
+    const orderTax = Number(orderDetails?.tax) || 0;
 
     // Fetch order details on component mount
     useEffect(() => {
@@ -83,7 +88,7 @@ const ReviewPage = () => {
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            {orderDetails.items.map((item, index) => (
+                                            {orderItems.map((item, index) => (
                                                 <tr key={index}>
                                                     <td>{item.name}</td>
                                                     <td>₹{item.price}</td>
@@ -99,15 +104,15 @@ const ReviewPage = () => {
                             {/* Total Price and Tax */}
                             <tr>
                                 <td><strong>Total Price Before VAT:</strong></td>
-                                <td>₹{(orderDetails.totalPrice - orderDetails.tax).toFixed(0)}</td>
+                                <td>₹{(orderTotal - orderTax).toFixed(0)}</td>
                             </tr>
                             <tr>
                                 <td><strong>VAT Amount:</strong></td>
-                                <td>₹{orderDetails.tax.toFixed(0)}</td>
+                                <td>₹{orderTax.toFixed(0)}</td>
                             </tr>
                             <tr>
                                 <td><strong>Payable Amount:</strong></td>
-                                <td>₹{orderDetails.totalPrice.toFixed(0)}</td>
+                                <td>₹{orderTotal.toFixed(0)}</td>
                             </tr>
 
                             {/* Shipping Info */}

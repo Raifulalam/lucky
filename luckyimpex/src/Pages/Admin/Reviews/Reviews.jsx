@@ -50,7 +50,9 @@ const Reviews = () => {
                 );
             }
 
-            setReviews(data.reviews || []);
+            setReviews(Array.isArray(data?.reviews)
+                ? data.reviews.filter((review) => review && typeof review === "object")
+                : []);
         } catch (err) {
             console.error("Fetch reviews error:", err);
             setError(err.message || "Unable to load reviews.");

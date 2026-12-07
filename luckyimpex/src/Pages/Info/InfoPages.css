@@ -62,7 +62,7 @@
     display: inline-block;
     padding: 10px 20px;
     border-radius: 6px;
-    background: #6d28d9;
+    background: #34332f;
     color: #ffffff;
     font-weight: 500;
     text-decoration: none;
@@ -71,17 +71,17 @@
 }
 
 .info-btn:hover {
-    background: #5b21b6;
+    background: #201f1c;
 }
 
 .info-btn--alt {
     background: #ffffff;
-    color: #6d28d9;
-    border: 1px solid #6d28d9;
+    color: #34332f;
+    border: 1px solid #34332f;
 }
 
 .info-btn--alt:hover {
-    background: #faf9fe;
+    background: #f1f0ea;
 }
 
 .info-note {

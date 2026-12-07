@@ -30,7 +30,10 @@ const ComplaintsComponent = () => {
 
             const data = await res.json();
 
-            setComplaints(data || []);
+            if (!Array.isArray(data)) {
+                throw new Error("Complaints response was not an array.");
+            }
+            setComplaints(data.filter((complaint) => complaint && typeof complaint === "object"));
             setError(null);
         } catch (err) {
             console.error(err);

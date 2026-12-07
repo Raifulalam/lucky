@@ -33,7 +33,9 @@ const StockOut = () => {
                 "/products/products?page=1&limit=100"
             );
 
-            setProducts(data.products || []);
+            setProducts(Array.isArray(data?.products)
+                ? data.products.filter((product) => product && typeof product === "object")
+                : []);
         } catch (err) {
             console.error("Failed to fetch products:", err);
 
@@ -50,7 +52,9 @@ const StockOut = () => {
                 "/inventory/warehouses"
             );
 
-            setWarehouses(data.data || []);
+            setWarehouses(Array.isArray(data?.data)
+                ? data.data.filter((warehouse) => warehouse && typeof warehouse === "object")
+                : []);
         } catch (err) {
             console.error(
                 "Failed to fetch warehouses:",

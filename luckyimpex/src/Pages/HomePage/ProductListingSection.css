@@ -134,7 +134,7 @@
     padding: var(--space-6);
     overflow: hidden;
     border-radius: var(--radius-2xl);
-    background: linear-gradient(120deg, #e8f5ec, #f7fbf8);
+    background: #f1f0ea;
 }
 
 .promo-banner-copy {
@@ -142,7 +142,7 @@
 }
 
 .promo-banner-badge {
-    color: var(--color-accent);
+    color: var(--color-text-secondary);
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-bold);
     letter-spacing: 0.08em;

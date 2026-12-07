@@ -50,7 +50,7 @@
 
 .quick-view-close:hover {
     background-color: #f8fafc;
-    color: #6d28d9;
+    color: #34332f;
     transform: scale(1.05);
 }
 
@@ -129,7 +129,7 @@
 }
 
 .qv-badge-item svg {
-    color: #6d28d9;
+    color: #34332f;
 }
 
 /* Info Section */
@@ -147,8 +147,8 @@
 }
 
 .quick-view-brand {
-    background-color: #eff6ff;
-    color: #6d28d9;
+    background-color: #eeede6;
+    color: #34332f;
     font-size: 0.75rem;
     font-weight: 700;
     padding: 4px 10px;
@@ -211,7 +211,7 @@
 .quick-view-price {
     font-size: 1.6rem;
     font-weight: 800;
-    color: #6d28d9;
+    color: #34332f;
 }
 
 .quick-view-mrp {
@@ -295,7 +295,7 @@
 
 .quick-view-add-btn {
     width: 100%;
-    background: linear-gradient(135deg, #6d28d9 0%, #1591dc 100%);
+    background: #34332f;
     color: #ffffff;
     border: none;
     padding: 14px 20px;
@@ -307,13 +307,13 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    box-shadow: 0 10px 24px rgba(13, 99, 192, 0.18);
+    box-shadow: 0 4px 10px rgba(39, 39, 34, 0.12);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .quick-view-add-btn:hover {
     transform: translateY(-1px);
-    box-shadow: 0 12px 28px rgba(13, 99, 192, 0.24);
+    box-shadow: 0 6px 14px rgba(39, 39, 34, 0.16);
 }
 
 .quick-view-add-btn:disabled {

@@ -36,7 +36,7 @@ const HomeContent = () => {
                 const response = await fetch(`${BASE_URL}/review`);
                 const data = await response.json();
                 if (response.ok && data.success) {
-                    setReviews(data.reviews || []);
+                    setReviews(Array.isArray(data.reviews) ? data.reviews.filter(Boolean) : []);
                 }
             } catch (error) {
                 console.error("Failed to fetch reviews for homepage:", error);

@@ -59,7 +59,7 @@
 }
 
 .cart-drawer-count {
-    background: #6d28d9;
+    background: #34332f;
     color: #ffffff;
     font-size: 0.78rem;
     font-weight: 700;
@@ -81,7 +81,7 @@
 }
 
 .cart-drawer-close:hover {
-    background-color: #f5f3ff;
+    background-color: #eeede6;
     color: #0f2842;
 }
 
@@ -121,20 +121,20 @@
 }
 
 .drawer-shop-btn {
-    background: linear-gradient(135deg, #6d28d9 0%, #1591dc 100%);
+    background: #34332f;
     color: #ffffff;
     border: none;
     padding: 12px 24px;
     border-radius: 12px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 8px 20px rgba(13, 99, 192, 0.15);
+    box-shadow: 0 4px 10px rgba(39, 39, 34, 0.12);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .drawer-shop-btn:hover {
     transform: translateY(-1px);
-    box-shadow: 0 10px 24px rgba(13, 99, 192, 0.2);
+    box-shadow: 0 6px 14px rgba(39, 39, 34, 0.16);
 }
 
 /* Items List */
@@ -201,7 +201,7 @@
 
 .drawer-item-price {
     font-weight: 700;
-    color: #6d28d9;
+    color: #34332f;
 }
 
 .drawer-item-actions {
@@ -213,7 +213,7 @@
 .drawer-item-quantity {
     display: flex;
     align-items: center;
-    background-color: #f5f3ff;
+    background-color: #eeede6;
     border-radius: 8px;
     padding: 2px;
 }
@@ -292,7 +292,7 @@
 }
 
 .drawer-summary-row.drawer-total span:last-child {
-    color: #6d28d9;
+    color: #34332f;
 }
 
 .drawer-footer-actions {
@@ -317,15 +317,15 @@
 }
 
 .drawer-checkout-btn {
-    background: linear-gradient(135deg, #6d28d9 0%, #1591dc 100%);
+    background: #34332f;
     color: #ffffff;
     border: none;
-    box-shadow: 0 10px 24px rgba(13, 99, 192, 0.18);
+    box-shadow: 0 4px 10px rgba(39, 39, 34, 0.12);
 }
 
 .drawer-checkout-btn:hover {
     transform: translateY(-1px);
-    box-shadow: 0 12px 28px rgba(13, 99, 192, 0.24);
+    box-shadow: 0 6px 14px rgba(39, 39, 34, 0.16);
 }
 
 .drawer-view-cart-btn {
@@ -335,7 +335,7 @@
 }
 
 .drawer-view-cart-btn:hover {
-    background-color: #f5f3ff;
+    background-color: #eeede6;
     color: #1e293b;
     border-color: #94a3b8;
 }

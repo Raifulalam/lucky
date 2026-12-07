@@ -67,6 +67,25 @@ const DEFAULT_VISIBLE_COLS = {
 
 const EDITABLE_FIELDS = ["name", "category", "brand", "model", "capacity", "price", "mrp", "stock"];
 
+const readInventoryPreference = (key, defaults) => {
+    try {
+        if (typeof window === "undefined") return defaults;
+        const saved = window.localStorage.getItem(key);
+        if (!saved) return defaults;
+
+        const parsed = JSON.parse(saved);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+            console.error(`Invalid inventory preference "${key}"; using defaults.`);
+            return defaults;
+        }
+
+        return { ...defaults, ...parsed };
+    } catch (error) {
+        console.error(`Failed to read inventory preference "${key}":`, error);
+        return defaults;
+    }
+};
+
 /* =========================================================
    MEMOIZED TABLE ROW COMPONENT (High-Performance Editing)
 ========================================================= */
@@ -343,13 +362,11 @@ const InventoryManagement = () => {
 
     /* ================= SPREADSHEET GRID CONFIG ================= */
     const [colWidths, setColWidths] = useState(() => {
-        const saved = localStorage.getItem("inventory_col_widths");
-        return saved ? JSON.parse(saved) : DEFAULT_COL_WIDTHS;
+        return readInventoryPreference("inventory_col_widths", DEFAULT_COL_WIDTHS);
     });
 
     const [visibleCols, setVisibleCols] = useState(() => {
-        const saved = localStorage.getItem("inventory_visible_cols");
-        return saved ? JSON.parse(saved) : DEFAULT_VISIBLE_COLS;
+        return readInventoryPreference("inventory_visible_cols", DEFAULT_VISIBLE_COLS);
     });
 
     const [rowDensity, setRowDensity] = useState("comfortable");
@@ -429,7 +446,10 @@ const InventoryManagement = () => {
             const data = await getData(
                 `/products/products?page=${page}&limit=${pagination.limit}`
             );
-            const fetchedProducts = data?.products || [];
+            if (!Array.isArray(data?.products)) {
+                throw new Error("Product response did not contain a products array.");
+            }
+            const fetchedProducts = data.products.filter((product) => product && typeof product === "object");
             setProducts(fetchedProducts);
             setPagination(prev => ({
                 ...prev,
@@ -463,7 +483,10 @@ const InventoryManagement = () => {
         try {
             const url = `/products/products/search/${encodeURIComponent(trimmedQuery)}?page=1&limit=1000`;
             const data = await getData(url);
-            const filteredResults = data?.products || [];
+            if (!Array.isArray(data?.products)) {
+                throw new Error("Product search response did not contain a products array.");
+            }
+            const filteredResults = data.products.filter((product) => product && typeof product === "object");
 
             setProducts(filteredResults);
             setPagination(prev => ({

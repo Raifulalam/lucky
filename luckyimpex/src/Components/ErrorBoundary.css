@@ -40,7 +40,7 @@
 
 .error-boundary-stack {
     text-align: left;
-    background: #f5f3ff;
+    background: #eeede6;
     padding: 15px;
     border-radius: 8px;
     overflow-x: auto;
@@ -67,7 +67,7 @@
 }
 
 .btn-primary {
-    background-color: #6d28d9;
+    background-color: #34332f;
     color: #ffffff;
 }
 

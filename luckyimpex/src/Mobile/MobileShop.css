@@ -4,8 +4,8 @@
    ========================================================= */
 
 .mobile-catalog-root {
-    background-color: #070b14;
-    color: #f1f5f9;
+    background-color: #f7f6f1;
+    color: #272722;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     min-height: 100vh;
     display: flex;
@@ -23,7 +23,7 @@
    1. HERO BANNER STRIP
    ========================================================= */
 .catalog-hero-strip {
-    background: radial-gradient(circle at 60% 0%, rgba(30, 41, 59, 0.7), #070b14 80%);
+    background: #f1f0ea;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     padding: 40px 20px;
     position: relative;
@@ -37,7 +37,7 @@
     height: 450px;
     top: -150px;
     right: 5%;
-    background: radial-gradient(circle, rgba(249, 115, 22, 0.12), transparent 70%);
+    background: none;
     pointer-events: none;
 }
 
@@ -413,9 +413,9 @@
     gap: 6px;
     padding: 6px 14px;
     border-radius: 999px;
-    background: rgba(56, 189, 248, 0.08);
-    border: 1px solid rgba(56, 189, 248, 0.2);
-    color: #38bdf8;
+    background: #eeede6;
+    border: 1px solid #deddd5;
+    color: #5f5e57;
     font-size: 0.78rem;
     font-weight: 700;
     cursor: pointer;
@@ -423,12 +423,12 @@
 }
 
 .feature-toggle-pill:hover {
-    background: rgba(56, 189, 248, 0.16);
+    background: #deddd5;
 }
 
 .feature-toggle-pill.active {
-    background: #0284c7;
-    border-color: #0284c7;
+    background: #34332f;
+    border-color: #34332f;
     color: #ffffff;
 }
 
@@ -799,9 +799,9 @@
 .badge-fiveg {
     font-size: 0.68rem;
     font-weight: 800;
-    color: #38bdf8;
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #5f5e57;
+    background: #eeede6;
+    border: 1px solid #deddd5;
     padding: 2px 7px;
     border-radius: 8px;
 }
@@ -925,11 +925,11 @@
     align-items: center;
     gap: 5px;
     font-size: 0.74rem;
-    color: #38bdf8;
+    color: #5f5e57;
 }
 
 .emi-tag strong {
-    color: #7dd3fc;
+    color: #5f5e57;
 }
 
 /* Trust Pill */
@@ -1121,7 +1121,7 @@
     align-items: center;
     gap: 6px;
     font-size: 0.80rem;
-    color: #38bdf8;
+    color: #5f5e57;
     margin-top: 4px;
 }
 
@@ -1404,17 +1404,17 @@
    UNIFIED SITE-WIDE LIGHT EDITORIAL THEME OVERRIDE
    ========================================================= */
 .mobile-catalog-root {
-    background-color: #ffffff;
-    color: #0f172a;
+    background-color: #f7f6f1;
+    color: #272722;
 }
 
 .catalog-hero-strip {
-    background: radial-gradient(circle at 80% 20%, #f5f3ff 0%, #ffffff 60%, #faf9fe 100%);
-    border-bottom: 1px solid #ece9f6;
+    background: #f1f0ea;
+    border-bottom: 1px solid #deddd5;
 }
 
 .catalog-hero-strip::after {
-    background: radial-gradient(circle, rgba(109, 40, 217, 0.08), transparent 70%);
+    background: none;
 }
 
 .hero-breadcrumbs,
@@ -1430,7 +1430,7 @@
 .modal-model-sub,
 .specs-table th,
 .catalog-empty-state p {
-    color: #64748b;
+    color: #5f5e57;
 }
 
 .hero-breadcrumbs a,
@@ -1438,7 +1438,7 @@
 .all-view-message,
 .specs-table-wrapper h4,
 .specs-table td {
-    color: #334155;
+    color: #34332f;
 }
 
 .hero-breadcrumbs a:hover,
@@ -1451,7 +1451,7 @@
 .emi-tag,
 .emi-tag strong,
 .modal-emi-info {
-    color: #6d28d9;
+    color: #34332f;
 }
 
 .catalog-hero-text h1,
@@ -1460,13 +1460,13 @@
 .phone-title,
 .modal-right-specs h2,
 .catalog-empty-state h3 {
-    color: #0f172a;
+    color: #272722;
 }
 
 .kpi-pill {
-    background: #f5f3ff;
-    border: 1px solid #ddd6fe;
-    color: #6d28d9;
+    background: #eeede6;
+    border: 1px solid #deddd5;
+    color: #34332f;
 }
 
 .catalog-hero-counter,
@@ -1476,42 +1476,42 @@
 .catalog-loading-card,
 .catalog-empty-state,
 .modal-dialog-mobile {
-    background: #ffffff;
-    border: 1px solid #ece9f6;
-    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    background: #fffefa;
+    border: 1px solid #deddd5;
+    box-shadow: 0 4px 12px rgba(39, 39, 34, 0.06);
 }
 
 .catalog-mobile-card:hover {
-    border-color: #c4b5fd;
-    box-shadow: 0 18px 40px rgba(109, 40, 217, 0.12);
+    border-color: #c4c2b9;
+    box-shadow: 0 8px 18px rgba(39, 39, 34, 0.08);
 }
 
 .catalog-search-wrap,
 .sort-dropdown-wrap,
 .view-mode-toggle {
-    background: #faf9fe;
-    border: 1px solid #e2dff0;
+    background: #f7f6f1;
+    border: 1px solid #deddd5;
 }
 
 .catalog-search-wrap:focus-within {
-    background: #ffffff;
-    border-color: #6d28d9;
-    box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.16);
+    background: #fffefa;
+    border-color: #89877f;
+    box-shadow: 0 0 0 3px rgba(39, 39, 34, 0.12);
 }
 
 .catalog-search-wrap input,
 .catalog-select {
-    color: #0f172a;
+    color: #272722;
 }
 
 .catalog-select option {
-    background: #ffffff;
-    color: #0f172a;
+    background: #fffefa;
+    color: #272722;
 }
 
 .brand-chips-row,
 .filter-status-bar {
-    border-color: #ece9f6;
+    border-color: #deddd5;
 }
 
 .filter-status-bar,
@@ -1519,8 +1519,8 @@
 .card-media-box,
 .price-container,
 .modal-price-box {
-    background: #faf9fe;
-    border-color: #ece9f6;
+    background: #f7f6f1;
+    border-color: #deddd5;
 }
 
 .brand-chip-btn,
@@ -1531,9 +1531,9 @@
 .btn-quick-specs,
 .route-status-pill,
 .modal-close-btn {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    color: #475569;
+    background: #fffefa;
+    border: 1px solid #deddd5;
+    color: #5f5e57;
 }
 
 .brand-chip-btn:hover,
@@ -1541,9 +1541,9 @@
 .page-nav-btn:hover:not(:disabled),
 .page-num-btn:hover:not(.active),
 .btn-quick-specs:hover {
-    background: #f5f3ff;
-    border-color: #c4b5fd;
-    color: #6d28d9;
+    background: #eeede6;
+    border-color: #c4c2b9;
+    color: #272722;
 }
 
 .mode-btn.active,
@@ -1555,40 +1555,67 @@
 .btn-add-cart,
 .btn-modal-cart,
 .btn-empty-reset {
-    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
-    border-color: #6d28d9;
+    background: #34332f;
+    border-color: #34332f;
     color: #ffffff;
 }
 
 .filter-tag-pill.active,
-.feature-toggle-pill,
 .btn-show-all-toggle {
-    background: #f5f3ff;
-    border-color: #c4b5fd;
-    color: #6d28d9;
+    background: #eeede6;
+    border-color: #c4c2b9;
+    color: #34332f;
 }
 
 .feature-toggle-pill.active {
-    background: #6d28d9;
-    border-color: #6d28d9;
+    background: #34332f;
+    border-color: #34332f;
     color: #ffffff;
 }
 
 .brand-badge {
-    background: #f5f3ff;
-    color: #6d28d9;
+    background: #eeede6;
+    color: #34332f;
 }
 
 .spec-badge {
-    background: #f1f5f9;
+    background: #f1f0ea;
 }
 
 .empty-icon-box {
-    background: #f5f3ff;
-    color: #6d28d9;
+    background: #eeede6;
+    color: #34332f;
 }
 
 .spinner-ring {
-    border-color: rgba(109, 40, 217, 0.2);
-    border-top-color: #6d28d9;
+    border-color: rgba(39, 39, 34, 0.15);
+    border-top-color: #34332f;
+}
+
+.feature-toggle-pill {
+    background: #eeede6;
+    border-color: #deddd5;
+    color: #34332f;
+}
+
+.feature-toggle-pill:hover {
+    background: #deddd5;
+}
+
+.feature-toggle-pill.active {
+    background: #34332f;
+    border-color: #34332f;
+    color: #fffefa;
+}
+
+.badge-fiveg,
+.emi-tag,
+.emi-tag strong,
+.modal-emi-info {
+    color: #5f5e57;
+}
+
+.badge-fiveg {
+    background: #eeede6;
+    border-color: #deddd5;
 }

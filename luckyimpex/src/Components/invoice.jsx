@@ -2,6 +2,10 @@ import React from "react";
 import "./invoice.css";
 
 const Invoice = ({ order, company }) => {
+    const items = Array.isArray(order?.items)
+        ? order.items.filter((item) => item && typeof item === "object")
+        : [];
+
     return (
         <div id={`invoice-${order._id}`} className="invoice">
             <div className="invoice-header">
@@ -37,7 +41,7 @@ const Invoice = ({ order, company }) => {
                     </tr>
                 </thead>
                 <tbody>
-                    {order.items.map((item, i) => (
+                    {items.map((item, i) => (
                         <tr key={i}>
                             <td>{item.name}</td>
                             <td>{item.quantity}</td>

@@ -1,10 +1,7 @@
 .auth-page {
     min-height: calc(100vh - 72px);
     padding: var(--space-8) var(--space-5) var(--space-12);
-    background:
-        radial-gradient(circle at top left, rgba(109, 40, 217, 0.1), transparent 34%),
-        radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.08), transparent 28%),
-        linear-gradient(135deg, #faf9fe 0%, #ffffff 50%, #f5f3ff 100%);
+    background: #f7f6f1;
 }
 
 .auth-shell {
@@ -22,9 +19,8 @@
     padding: 48px;
     border-radius: 28px;
     color: #fff;
-    background:
-        linear-gradient(145deg, #4c1d95, #6d28d9);
-    box-shadow: 0 24px 60px rgba(91, 33, 182, 0.22);
+    background: linear-gradient(145deg, #34332f, #201f1c);
+    box-shadow: 0 12px 30px rgba(39, 39, 34, 0.16);
 }
 
 .auth-aside::before,

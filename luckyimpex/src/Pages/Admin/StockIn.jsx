@@ -259,14 +259,17 @@ const StockIn = () => {
             if (debouncedSearch) params.set("search", debouncedSearch);
             if (categoryFilter !== "all") params.set("category", categoryFilter);
             const data = await getData(`/products/products?${params}`);
-            setProducts(data.products || []);
+            const fetchedProducts = Array.isArray(data?.products)
+                ? data.products.filter((product) => product && typeof product === "object")
+                : [];
+            setProducts(fetchedProducts);
             setPagination({
                 page: data.pagination?.page || page,
                 total: data.pagination?.total || 0,
                 pages: data.pagination?.pages || 1
             });
-            if (categories.length === 0 && data.products?.length > 0) {
-                setCategories([...new Set(data.products.map(p => p.category).filter(Boolean))]);
+            if (categories.length === 0 && fetchedProducts.length > 0) {
+                setCategories([...new Set(fetchedProducts.map(p => p.category).filter(Boolean))]);
             }
         } catch (err) {
             console.error("Failed to fetch products:", err);
@@ -279,8 +282,13 @@ const StockIn = () => {
 
     useEffect(() => {
         authRequest("/inventory/warehouses")
-            .then(d => setWarehouses(d.data || []))
-            .catch(() => {});
+            .then((data) => {
+                if (!Array.isArray(data?.data)) {
+                    throw new Error("Warehouse response was not an array.");
+                }
+                setWarehouses(data.data.filter((warehouse) => warehouse && typeof warehouse === "object"));
+            })
+            .catch((err) => console.error("Failed to load warehouses:", err));
     }, []);
 
     const handleStockSuccess = () => {

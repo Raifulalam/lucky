@@ -7,6 +7,12 @@ import {
 import { authRequest, getData } from "../../api/api";
 import "./StockTransfer.css";
 
+const asRecords = (value) => (
+    Array.isArray(value)
+        ? value.filter((record) => record && typeof record === "object")
+        : []
+);
+
 // ─── Image Hover Preview Component ───────────────────────────────────────────
 const ImageHoverPreview = ({ src, name, onClose }) => {
     if (!src) return null;
@@ -28,8 +34,10 @@ const WarehouseStockCard = ({ data, onTransferFrom, density, onPreviewImage }) =
     const [expanded, setExpanded] = useState(true);
     const [search, setSearch] = useState("");
     const [hoverImg, setHoverImg] = useState(null);
+    const warehouse = data?.warehouse && typeof data.warehouse === "object" ? data.warehouse : {};
+    const items = asRecords(data?.items);
 
-    const filtered = data.items.filter(item => {
+    const filtered = items.filter(item => {
         if (!search.trim()) return true;
         const q = search.toLowerCase();
         return (
@@ -45,8 +53,8 @@ const WarehouseStockCard = ({ data, onTransferFrom, density, onPreviewImage }) =
                 <div className="wh-card-title">
                     <Warehouse size={20} className="wh-icon" />
                     <div>
-                        <h3>{data.warehouse.name}</h3>
-                        <span className="wh-code">{data.warehouse.code}</span>
+                        <h3>{warehouse.name || "Warehouse"}</h3>
+                        <span className="wh-code">{warehouse.code || "—"}</span>
                     </div>
                 </div>
                 <div className="wh-stats">
@@ -71,7 +79,8 @@ const WarehouseStockCard = ({ data, onTransferFrom, density, onPreviewImage }) =
                     )}
                     <button
                         className="btn btn-primary btn-sm"
-                        onClick={e => { e.stopPropagation(); onTransferFrom(data.warehouse); }}
+                        disabled={!warehouse._id}
+                        onClick={e => { e.stopPropagation(); onTransferFrom(warehouse); }}
                     >
                         <ArrowRightLeft size={13} /> Transfer From
                     </button>
@@ -87,7 +96,7 @@ const WarehouseStockCard = ({ data, onTransferFrom, density, onPreviewImage }) =
                         <input
                             className="wh-search-input"
                             type="text"
-                            placeholder={`Search stock in ${data.warehouse.name} by name or Model No...`}
+                            placeholder={`Search stock in ${warehouse.name || "this warehouse"} by name or Model No...`}
                             value={search}
                             onChange={e => setSearch(e.target.value)}
                             onClick={e => e.stopPropagation()}
@@ -224,7 +233,7 @@ const StockTransfer = () => {
             const params = new URLSearchParams();
             if (debouncedGlobal.trim()) params.set("search", debouncedGlobal.trim());
             const data = await authRequest(`/inventory/warehouses/stock?${params}`);
-            setWarehouseStock(data.data || []);
+            setWarehouseStock(asRecords(data?.data));
         } catch (err) {
             console.error("Warehouse stock error:", err);
         } finally {
@@ -241,30 +250,30 @@ const StockTransfer = () => {
     const fetchProducts = async () => {
         try {
             const data = await getData("/products/products?page=1&limit=300");
-            setProducts(data.products || []);
+            setProducts(asRecords(data?.products));
         } catch (err) { console.error(err); }
     };
 
     const fetchWarehouses = async () => {
         try {
             const data = await authRequest("/inventory/warehouses");
-            setWarehouses(data.data || []);
+            setWarehouses(asRecords(data?.data));
         } catch (err) { console.error(err); }
     };
 
     const fetchTransfers = async () => {
         try {
             const data = await authRequest("/inventory/transfers");
-            setTransfers(data.data || []);
+            setTransfers(asRecords(data?.data));
         } catch (err) { console.error(err); }
     };
 
     // Find available stock for a product in selected source warehouse
     const getAvailableStockInSource = (productId, fromWarehouseId) => {
         if (!productId || !fromWarehouseId) return null;
-        const whData = warehouseStock.find(w => w.warehouse._id === fromWarehouseId);
+        const whData = warehouseStock.find(w => w.warehouse?._id === fromWarehouseId);
         if (!whData) return null;
-        const item = whData.items.find(i => (i.productId?._id || i.productId) === productId);
+        const item = asRecords(whData.items).find(i => (i.productId?._id || i.productId) === productId);
         return item ? item.currentStock : 0;
     };
 
@@ -272,11 +281,11 @@ const StockTransfer = () => {
     const getAvailableProductsForSource = (fromWarehouseId, modelSearchQuery = "") => {
         if (!fromWarehouseId) return [];
 
-        const whData = warehouseStock.find(w => w.warehouse._id === fromWarehouseId);
+        const whData = warehouseStock.find(w => w.warehouse?._id === fromWarehouseId);
         let availableList = [];
 
-        if (whData && whData.items) {
-            availableList = whData.items
+        if (whData && Array.isArray(whData.items)) {
+            availableList = asRecords(whData.items)
                 .filter(i => (i.currentStock || 0) > 0)
                 .map(i => ({
                     _id: i.productId?._id || i.productId,
@@ -287,7 +296,7 @@ const StockTransfer = () => {
                 }));
         } else {
             // Fallback to products if stock state is still loading
-            availableList = products.map(p => ({
+            availableList = asRecords(products).map(p => ({
                 _id: p._id,
                 name: p.name,
                 model: p.model || "",
@@ -299,9 +308,9 @@ const StockTransfer = () => {
         if (modelSearchQuery.trim()) {
             const q = modelSearchQuery.toLowerCase().trim();
             availableList = availableList.filter(p =>
-                p.name.toLowerCase().includes(q) ||
-                p.model.toLowerCase().includes(q) ||
-                p.brand.toLowerCase().includes(q)
+                String(p.name || "").toLowerCase().includes(q) ||
+                String(p.model || "").toLowerCase().includes(q) ||
+                String(p.brand || "").toLowerCase().includes(q)
             );
         }
 
@@ -393,7 +402,8 @@ const StockTransfer = () => {
                 items: formData.items.map(item => ({
                     productId: item.productId,
                     quantity: parseInt(item.quantity, 10),
-                    serialNumbers: item.serialNumbers.filter(sn => sn.trim() !== "")
+                    serialNumbers: (Array.isArray(item.serialNumbers) ? item.serialNumbers : [])
+                        .filter(sn => sn.trim() !== "")
                 }))
             };
             await authRequest("/inventory/transfers", { method: "POST", body: payload });
@@ -452,8 +462,8 @@ const StockTransfer = () => {
         let outOfStockCount = 0;
         const productMap = {};
 
-        warehouseStock.forEach(whData => {
-            whData.items.forEach(item => {
+        asRecords(warehouseStock).forEach(whData => {
+            asRecords(whData.items).forEach(item => {
                 totalQty += item.currentStock || 0;
                 if (item.currentStock === 0) outOfStockCount++;
                 else if (item.currentStock <= item.reorderLevel) lowStockCount++;
@@ -469,7 +479,8 @@ const StockTransfer = () => {
                     };
                     totalItems++;
                 }
-                productMap[key].stocks[whData.warehouse.name] = item.currentStock;
+                const warehouseName = whData.warehouse?.name;
+                if (warehouseName) productMap[key].stocks[warehouseName] = item.currentStock;
             });
         });
 
@@ -724,7 +735,7 @@ const StockTransfer = () => {
 
                                                 <div className="serial-numbers">
                                                     <label>Serial Numbers (Optional)</label>
-                                                    {item.serialNumbers.map((sn, snIndex) => (
+                                                    {(Array.isArray(item.serialNumbers) ? item.serialNumbers : []).map((sn, snIndex) => (
                                                         <div key={snIndex} className="serial-row">
                                                             <input
                                                                 type="text"
@@ -795,7 +806,7 @@ const StockTransfer = () => {
                                             <span>{transfer.toLocationId?.name || "Unknown"}</span>
                                         </div>
                                         <div className="transfer-items">
-                                            {transfer.items.map((item, i) => (
+                                            {asRecords(transfer.items).map((item, i) => (
                                                 <div key={i} className="transfer-item">
                                                     <Package size={14} />
                                                     <span>{item.productId?.name || "Product"} × {item.quantity}</span>

@@ -126,7 +126,12 @@ const BrandSearch = () => {
         staleTime: 5 * 60 * 1000,
     });
 
-    const products = useMemo(() => data?.products || [], [data]);
+    const products = useMemo(
+        () => (Array.isArray(data?.products)
+            ? data.products.filter((product) => product && typeof product === "object")
+            : []),
+        [data]
+    );
 
     useEffect(() => {
         setNewProduct((prev) => ({ ...prev, brand: normalizedBrand || "" }));
@@ -507,7 +512,7 @@ const BrandSearch = () => {
                                         >
                                             <img
                                                 className="product-image"
-                                                src={getImageSrc(product.images[0] || [], placeholderImage)}
+                                                src={getImageSrc(product.images?.[0] || product.image, placeholderImage)}
                                                 alt={product.name || "Product image"}
                                                 loading="lazy"
                                                 decoding="async"

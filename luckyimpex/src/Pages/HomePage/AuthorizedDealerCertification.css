@@ -4,7 +4,7 @@
 
 .dealer-certification-section {
     padding: var(--space-10) var(--space-4);
-    background: #faf9fe;
+    background: var(--color-background);
     border-top: 1px solid var(--color-border);
     border-bottom: 1px solid var(--color-border);
 }
@@ -24,7 +24,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    background: #6d28d9;
+    background: #34332f;
     color: white;
     padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-full);
@@ -71,7 +71,7 @@
     justify-content: center;
     width: 60px;
     height: 60px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #34332f;
     color: white;
     border-radius: var(--radius-xl);
     flex-shrink: 0;
@@ -196,7 +196,7 @@
     justify-content: center;
     width: 40px;
     height: 40px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #34332f;
     color: white;
     border-radius: var(--radius-full);
     flex-shrink: 0;

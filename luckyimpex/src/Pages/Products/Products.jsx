@@ -334,7 +334,10 @@ const Products = () => {
 
     // Derive flat array of products from pages
     const products = useMemo(() => {
-        return data?.pages.flatMap((page) => page.products) || [];
+        if (!Array.isArray(data?.pages)) return [];
+        return data.pages
+            .flatMap((page) => (Array.isArray(page?.products) ? page.products : []))
+            .filter((product) => product && typeof product === "object");
     }, [data]);
 
     const updateProductInQueries = useCallback(

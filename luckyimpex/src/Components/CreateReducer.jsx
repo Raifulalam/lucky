@@ -50,8 +50,18 @@ export const CartProvider = ({ children }) => {
     const readInitialCart = () => {
         try {
             if (typeof window === "undefined") return [];
-            return JSON.parse(sessionStorage.getItem('cart')) || [];
-        } catch {
+            const savedCart = sessionStorage.getItem('cart');
+            if (!savedCart) return [];
+
+            const parsedCart = JSON.parse(savedCart);
+            if (!Array.isArray(parsedCart)) {
+                console.error("Stored cart is not an array; starting with an empty cart.");
+                return [];
+            }
+
+            return parsedCart.filter((item) => item && typeof item === "object" && !Array.isArray(item));
+        } catch (error) {
+            console.error("Failed to restore cart from session storage:", error);
             return [];
         }
     };

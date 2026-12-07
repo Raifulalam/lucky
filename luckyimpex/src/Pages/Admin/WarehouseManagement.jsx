@@ -28,7 +28,9 @@ const WarehouseManagement = () => {
         setLoading(true);
         try {
             const data = await authRequest("/inventory/warehouses");
-            setWarehouses(data.data || []);
+            setWarehouses(Array.isArray(data?.data)
+                ? data.data.filter((warehouse) => warehouse && typeof warehouse === "object")
+                : []);
         } catch (err) {
             setError(err.message);
         } finally {

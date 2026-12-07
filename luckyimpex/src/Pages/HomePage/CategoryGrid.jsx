@@ -108,9 +108,14 @@ const CategoryGrid = () => {
         const fetchCategoryImages = async () => {
             try {
                 const data = await getData('/products/products?page=1&limit=50');
-                if (data?.products) {
-                    // Group products by category
-                    const productsByCategory = data.products.reduce((acc, product) => {
+                if (!Array.isArray(data?.products)) {
+                    throw new Error("Product response did not contain a products array.");
+                }
+
+                // Group products by category
+                const productsByCategory = data.products
+                    .filter((product) => product && typeof product === "object")
+                    .reduce((acc, product) => {
                         const category = product.category;
                         if (!acc[category]) {
                             acc[category] = [];
@@ -119,25 +124,24 @@ const CategoryGrid = () => {
                         return acc;
                     }, {});
 
-                    // Update categories with real product images
-                    const updatedCategories = CATEGORY_CONFIG.map(cat => {
-                        const categoryProducts = productsByCategory[cat.slug];
-                        if (categoryProducts && categoryProducts.length > 0) {
-                            // Use first product's image from this category
-                            const firstProduct = categoryProducts[0];
-                            const productImage = firstProduct.images?.[0] || firstProduct.image;
-                            if (productImage) {
-                                return {
-                                    ...cat,
-                                    image: productImage,
-                                };
-                            }
+                // Update categories with real product images
+                const updatedCategories = CATEGORY_CONFIG.map(cat => {
+                    const categoryProducts = productsByCategory[cat.slug];
+                    if (categoryProducts && categoryProducts.length > 0) {
+                        // Use first product's image from this category
+                        const firstProduct = categoryProducts[0];
+                        const productImage = firstProduct.images?.[0] || firstProduct.image;
+                        if (productImage) {
+                            return {
+                                ...cat,
+                                image: productImage,
+                            };
                         }
-                        return cat;
-                    });
+                    }
+                    return cat;
+                });
 
-                    setCategories(updatedCategories);
-                }
+                setCategories(updatedCategories);
             } catch (err) {
                 console.error('Failed to fetch category images:', err);
             } finally {

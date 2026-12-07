@@ -1,12 +1,12 @@
 :root {
-    --catalog-bg: #ffffff;
-    --catalog-surface: #ffffff;
-    --catalog-surface-2: #faf9fe;
-    --catalog-text: #0f172a;
-    --catalog-muted: #64748b;
-    --catalog-line: #ece9f6;
-    --catalog-primary: #6d28d9;
-    --catalog-primary-strong: #5b21b6;
+    --catalog-bg: #f7f6f1;
+    --catalog-surface: #fffefa;
+    --catalog-surface-2: #f1f0ea;
+    --catalog-text: #272722;
+    --catalog-muted: #5f5e57;
+    --catalog-line: #deddd5;
+    --catalog-primary: #34332f;
+    --catalog-primary-strong: #201f1c;
     --catalog-accent: #10b981;
     --catalog-warning: #f59e0b;
     --catalog-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
@@ -34,7 +34,7 @@ p {
 .products-hero-section {
     width: 100%;
     overflow: hidden;
-    background: #ffffff;
+    background: var(--catalog-bg);
 }
 
 .slider-wrapper {
@@ -44,8 +44,8 @@ p {
 }
 
 .slider-wrapper--editorial {
-    background: linear-gradient(115deg, #f8fafc 0%, #ffffff 55%, #f5f3ff 100%);
-    border-bottom: 1px solid #ece9f6;
+    background: var(--catalog-bg);
+    border-bottom: 1px solid var(--catalog-line);
 }
 
 .slider-image-new {
@@ -112,7 +112,7 @@ p {
 .hero-search-title--light {
     font-family: "Playfair Display", Georgia, serif;
     font-size: clamp(2.1rem, 3.8vw, 3.25rem);
-    color: #6d28d9;
+    color: var(--catalog-primary);
     margin-bottom: 6px;
 }
 
@@ -137,14 +137,14 @@ p {
     padding: 5px 8px;
     border-radius: 9999px;
     background: #ffffff;
-    border: 1px solid #ece9f6;
-    box-shadow: 0 12px 30px rgba(109, 40, 217, 0.08);
+    border: 1px solid var(--catalog-line);
+    box-shadow: 0 4px 12px rgba(39, 39, 34, 0.06);
     width: 100%;
 }
 
 .search-bar-wrapper:focus-within {
-    border-color: #8b5cf6;
-    box-shadow: 0 14px 36px rgba(109, 40, 217, 0.16);
+    border-color: #89877f;
+    box-shadow: 0 0 0 3px rgba(39, 39, 34, 0.12);
 }
 
 .search-icon {
@@ -177,8 +177,8 @@ p {
     width: 30px;
     height: 30px;
     border-radius: 999px;
-    background: #f5f3ff;
-    color: #6d28d9;
+    background: #eeede6;
+    color: var(--catalog-primary);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -205,8 +205,8 @@ p {
 }
 
 .products-hero-arrow:hover {
-    background: #6d28d9;
-    border-color: #6d28d9;
+    background: var(--catalog-primary);
+    border-color: var(--catalog-primary);
     color: #ffffff;
 }
 
@@ -228,7 +228,7 @@ p {
     font-family: "Plus Jakarta Sans", var(--font-family-sans);
     font-size: clamp(1.5rem, 2.5vw, 2rem);
     font-weight: 700;
-    color: #0f172a;
+    color: var(--catalog-text);
     margin: 0 0 26px;
     letter-spacing: -0.02em;
 }
@@ -253,14 +253,14 @@ p {
 
 .showcase-trio-card:hover {
     transform: translateY(-4px);
-    border-color: #c4b5fd;
-    box-shadow: 0 18px 38px rgba(109, 40, 217, 0.12);
+    border-color: #c4c2b9;
+    box-shadow: 0 8px 18px rgba(39, 39, 34, 0.08);
 }
 
 .showcase-trio-img-wrap {
     width: 100%;
     aspect-ratio: 16 / 11;
-    background: #faf9fe;
+    background: var(--catalog-surface-2);
     overflow: hidden;
 }
 
@@ -295,7 +295,7 @@ p {
 .showcase-trio-caption span {
     font-size: 0.8rem;
     font-weight: 600;
-    color: #6d28d9;
+    color: var(--catalog-primary);
     white-space: nowrap;
 }
 
@@ -689,8 +689,8 @@ p {
 
 .product-container:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(109, 40, 217, 0.1), 0 4px 10px rgba(15, 23, 42, 0.04);
-    border-color: #6d28d9;
+    box-shadow: 0 8px 18px rgba(39, 39, 34, 0.08);
+    border-color: var(--catalog-primary);
 }
 
 .product-container.is-unavailable {
@@ -702,7 +702,7 @@ p {
     position: relative;
     overflow: hidden;
     border-radius: 12px 12px 0 0;
-    background: #faf9fe;
+    background: var(--catalog-surface-2);
     height: 200px;
     display: flex;
     align-items: center;
@@ -722,7 +722,7 @@ p {
     border-radius: 999px;
     border: 1px solid rgba(255, 255, 255, 0.6);
     background: rgba(255, 255, 255, 0.92);
-    color: #6d28d9;
+    color: var(--catalog-primary);
     box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
     cursor: pointer;
     backdrop-filter: blur(8px);
@@ -732,7 +732,7 @@ p {
 .quick-view-hover-btn:hover {
     transform: translateY(-1px) scale(1.03);
     background: #ffffff;
-    box-shadow: 0 14px 28px rgba(109, 40, 217, 0.2);
+    box-shadow: 0 6px 16px rgba(39, 39, 34, 0.1);
 }
 
 .product-image {
@@ -785,7 +785,7 @@ p {
 }
 
 .product-name:hover {
-    color: #6d28d9;
+    color: var(--catalog-primary);
 }
 
 .product-meta-row,
@@ -801,8 +801,8 @@ p {
 .meta-badge {
     padding: 3px 8px;
     font-size: 0.65rem;
-    background: #f5f3ff;
-    color: #6d28d9;
+    background: #eeede6;
+    color: var(--catalog-primary);
     font-weight: 600;
     border-radius: 4px;
     text-transform: uppercase;
@@ -810,7 +810,7 @@ p {
 }
 
 .meta-badge:hover {
-    background: #ede9fe;
+    background: #eeede6;
 }
 
 .meta-badge.muted {
@@ -834,7 +834,7 @@ p {
 .product-size,
 .product-model {
     padding: 3px 6px;
-    background: #faf9fe;
+    background: var(--catalog-surface-2);
     border-radius: 4px;
     border: 1px solid #ece9f6;
 }
@@ -1068,9 +1068,9 @@ p {
 .details-kicker {
     padding: 6px 9px;
     font-size: 0.75rem;
-    background: #f5f3ff;
-    color: #6d28d9;
-    box-shadow: inset 0 0 0 1px rgba(109, 40, 217, 0.12);
+    background: #eeede6;
+    color: var(--catalog-primary);
+    box-shadow: inset 0 0 0 1px rgba(39, 39, 34, 0.1);
 }
 
 .stock-pill.out {
@@ -1088,10 +1088,10 @@ p {
     position: absolute;
     left: 16px;
     bottom: 16px;
-    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+    background: var(--catalog-primary);
     color: #fff;
     padding: 8px 11px;
-    box-shadow: 0 14px 32px rgba(109, 40, 217, 0.26);
+    box-shadow: 0 4px 12px rgba(39, 39, 34, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.16);
     font-size: 0.8rem;
 }
@@ -1204,9 +1204,7 @@ p {
 }
 
 .brand-page-shell {
-    background:
-        radial-gradient(circle at top left, rgba(109, 40, 217, 0.06), transparent 32%),
-        linear-gradient(180deg, #faf9fe 0%, #ffffff 36%, #faf9fe 100%);
+    background: var(--catalog-bg);
 }
 
 .brand-page-main {
@@ -1229,9 +1227,9 @@ p {
     overflow: hidden;
     border-radius: 28px;
     min-height: 360px;
-    background: linear-gradient(115deg, #f8fafc 0%, #ffffff 58%, #f5f3ff 100%);
-    border: 1px solid #ece9f6;
-    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.06);
+    background: var(--catalog-surface-2);
+    border: 1px solid var(--catalog-line);
+    box-shadow: 0 4px 12px rgba(39, 39, 34, 0.06);
 }
 
 .brand-hero-image {
@@ -1265,9 +1263,9 @@ p {
 }
 
 .brand-hero-overlay .brand-secondary-action {
-    border: 1px solid #ddd6fe;
+    border: 1px solid var(--catalog-line);
     background: #ffffff;
-    color: #6d28d9;
+    color: var(--catalog-primary);
     border-radius: 12px;
     padding: 10px 16px;
     font-weight: 700;
@@ -1275,7 +1273,7 @@ p {
 }
 
 .brand-hero-overlay .brand-secondary-action:hover {
-    background: #f5f3ff;
+    background: var(--catalog-surface-2);
 }
 
 .brand-brandmark {
@@ -1397,8 +1395,8 @@ p {
     width: 40px;
     height: 40px;
     border-radius: 999px;
-    background: #f5f3ff;
-    color: #6d28d9;
+    background: var(--catalog-surface-2);
+    color: var(--catalog-primary);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1416,7 +1414,7 @@ p {
     position: relative;
     overflow: hidden;
     border-radius: 22px;
-    background: linear-gradient(180deg, #ffffff 0%, #f5f8fc 100%);
+    background: linear-gradient(180deg, var(--catalog-surface) 0%, var(--catalog-surface-2) 100%);
     border: 1px solid var(--catalog-line);
 }
 
@@ -1444,7 +1442,7 @@ p {
     gap: 8px;
     padding: 9px 12px;
     border-radius: 999px;
-    background: #faf9fe;
+    background: var(--catalog-surface-2);
     color: #334155;
     border: 1px solid #ece9f6;
     font-size: 0.9rem;
@@ -1509,7 +1507,7 @@ p {
     padding: 14px;
     border: 1px solid #ece9f6;
     border-radius: 16px;
-    background: #faf9fe;
+    background: var(--catalog-surface-2);
 }
 
 .quick-view-spec-card span,
@@ -1582,7 +1580,7 @@ p {
 .details-price-panel {
     padding: 18px;
     border-radius: 20px;
-    background: #faf9fe;
+    background: var(--catalog-surface-2);
     border: 1px solid #ece9f6;
 }
 
@@ -1594,7 +1592,7 @@ p {
     margin-top: 8px;
     padding: 18px;
     border-radius: 20px;
-    background: #faf9fe;
+    background: var(--catalog-surface-2);
     border: 1px solid #ece9f6;
 }
 

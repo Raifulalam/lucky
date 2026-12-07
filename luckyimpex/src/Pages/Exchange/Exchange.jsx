@@ -128,7 +128,9 @@ export default function Exchange() {
                 const data = await response.json();
                 
                 if (response.ok) {
-                    const list = Array.isArray(data.products) ? data.products : [];
+                    const list = Array.isArray(data.products)
+                        ? data.products.filter((product) => product && typeof product === "object")
+                        : [];
                     setNewProducts(list);
                 } else {
                     console.error("Failed to fetch new upgrade products");

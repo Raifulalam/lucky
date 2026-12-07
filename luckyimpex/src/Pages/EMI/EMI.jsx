@@ -149,11 +149,12 @@ export default function EMI() {
                         : Array.isArray(data?.data?.mobiles)
                             ? data.data.mobiles
                             : [];
-                    setProducts(list);
-                    if (list.length > 0) {
+                        const validProducts = list.filter((product) => product && typeof product === "object");
+                        setProducts(validProducts);
+                        if (validProducts.length > 0) {
                         setSelectedProduct((prev) => {
                             if (!prev) {
-                                const first = list[0];
+                                    const first = validProducts[0];
                                 const pPrice = Number(first.price || first.mrp || 45000);
                                 setPrice(pPrice);
                                 setDownPayment(Math.round(pPrice * 0.4));

@@ -54,9 +54,14 @@ const ProductListingSection = () => {
                 setIsLoading(true);
                 setError(null);
                 const data = await getData('/products/products?page=1&limit=12');
-                if (data?.products) {
-                    // Transform backend data to match component format
-                    const transformedProducts = data.products.map((product, index) => ({
+                if (!Array.isArray(data?.products)) {
+                    throw new Error("Product response did not contain a products array.");
+                }
+
+                // Transform backend data to match component format.
+                const transformedProducts = data.products
+                    .filter((product) => product && typeof product === "object")
+                    .map((product, index) => ({
                         id: product._id || `prod-${index}`,
                         title: product.name || product.title || 'Product',
                         brand: product.brand || 'Brand',
@@ -74,8 +79,7 @@ const ProductListingSection = () => {
                                 : '',
                         },
                     }));
-                    setProducts(transformedProducts);
-                }
+                setProducts(transformedProducts);
             } catch (err) {
                 console.error('Failed to fetch featured products:', err);
                 // Technical details stay in the console; customers get a friendly message.

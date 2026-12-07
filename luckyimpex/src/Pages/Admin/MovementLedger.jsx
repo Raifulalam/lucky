@@ -38,7 +38,9 @@ const MovementLedger = () => {
                 `/inventory/movements?${params.toString()}`
             );
 
-            setMovements(data.data || []);
+            setMovements(Array.isArray(data?.data)
+                ? data.data.filter((movement) => movement && typeof movement === "object")
+                : []);
         } catch (err) {
             setError(err.message);
         } finally {

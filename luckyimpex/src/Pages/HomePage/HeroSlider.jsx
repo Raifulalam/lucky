@@ -158,10 +158,12 @@ const HeroSlider = ({ reviews = [] }) => {
     const handlePrev = () => setCurrentIndex((prev) => (prev - 1 + slides.length) % slides.length);
 
     const handleTouchStart = (e) => {
-        touchStartX.current = e.touches[0].clientX;
+        const touch = e.touches?.[0];
+        if (touch) touchStartX.current = touch.clientX;
     };
     const handleTouchMove = (e) => {
-        touchEndX.current = e.touches[0].clientX;
+        const touch = e.touches?.[0];
+        if (touch) touchEndX.current = touch.clientX;
     };
     const handleTouchEnd = () => {
         const delta = touchStartX.current - touchEndX.current;

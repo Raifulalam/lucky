@@ -4,8 +4,8 @@
    ========================================================= */
 
 .mobile-page-root {
-    background-color: #070b14;
-    color: #f1f5f9;
+    background-color: #f7f6f1;
+    color: #272722;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     min-height: 100vh;
     overflow-x: hidden;
@@ -24,7 +24,7 @@
 .mobile-hero-luxury {
     position: relative;
     padding: 80px 20px 90px;
-    background: radial-gradient(circle at 50% 20%, rgba(30, 41, 59, 0.7), #070b14 75%);
+    background: #f1f0ea;
     overflow: hidden;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -33,6 +33,7 @@
 .hero-glow-blob {
     position: absolute;
     border-radius: 50%;
+    display: none;
     filter: blur(140px);
     pointer-events: none;
     z-index: 1;
@@ -111,10 +112,7 @@
 
 .hero-gradient-text {
     display: block;
-    background: linear-gradient(135deg, #f97316 0%, #fb923c 45%, #38bdf8 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #34332f;
 }
 
 .hero-subtext {
@@ -636,9 +634,9 @@
 .fiveg-tag {
     font-size: 0.68rem;
     font-weight: 800;
-    color: #38bdf8;
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #5f5e57;
+    background: #eeede6;
+    border: 1px solid #deddd5;
     padding: 2px 7px;
     border-radius: 8px;
 }
@@ -734,11 +732,11 @@
     align-items: center;
     gap: 5px;
     font-size: 0.74rem;
-    color: #38bdf8;
+    color: #5f5e57;
 }
 
 .emi-calculator-pill strong {
-    color: #7dd3fc;
+    color: #5f5e57;
 }
 
 /* Trust Line */
@@ -946,15 +944,15 @@
 }
 
 .card-emi {
-    background: linear-gradient(135deg, #131c31 0%, #0c1220 100%);
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4), inset 0 0 60px rgba(56, 189, 248, 0.06);
+    background: #f1f0ea;
+    border: 1px solid #deddd5;
+    box-shadow: 0 4px 12px rgba(39, 39, 34, 0.06);
 }
 
 .card-exchange {
-    background: linear-gradient(135deg, #24142d 0%, #0f0a17 100%);
-    border: 1px solid rgba(236, 72, 153, 0.25);
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4), inset 0 0 60px rgba(236, 72, 153, 0.06);
+    background: #f1f0ea;
+    border: 1px solid #deddd5;
+    box-shadow: 0 4px 12px rgba(39, 39, 34, 0.06);
 }
 
 .promo-badge-tag {
@@ -1006,20 +1004,20 @@
 }
 
 .emi-btn {
-    background: #0284c7;
-    color: #ffffff;
-    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
+    background: #34332f;
+    color: #fffefa;
+    box-shadow: 0 4px 10px rgba(39, 39, 34, 0.12);
 }
 
 .emi-btn:hover {
-    background: #0369a1;
+    background: #201f1c;
     transform: translateY(-2px);
 }
 
 .exchange-btn {
-    background: #db2777;
-    color: #ffffff;
-    box-shadow: 0 8px 20px rgba(219, 39, 119, 0.35);
+    background: #34332f;
+    color: #fffefa;
+    box-shadow: 0 4px 10px rgba(39, 39, 34, 0.12);
 }
 
 .exchange-btn:hover {
@@ -1438,19 +1436,52 @@
    UNIFIED SITE-WIDE LIGHT EDITORIAL THEME OVERRIDE
    ========================================================= */
 .mobile-page-root {
-    background-color: #ffffff;
-    color: #0f172a;
+    background-color: #f7f6f1;
+    color: #272722;
+}
+
+.hero-glow-blob {
+    display: none;
+}
+
+.fiveg-tag,
+.emi-calculator-pill,
+.emi-calculator-pill strong {
+    color: #5f5e57;
+}
+
+.fiveg-tag {
+    background: #eeede6;
+    border-color: #deddd5;
+}
+
+.emi-btn,
+.exchange-btn {
+    background: #34332f;
+    color: #fffefa;
+    box-shadow: 0 4px 10px rgba(39, 39, 34, 0.12);
+}
+
+.emi-btn:hover,
+.exchange-btn:hover {
+    background: #201f1c;
+}
+
+.circle-ico.applicant-ico,
+.circle-ico.guarantor-ico {
+    background: #eeede6;
+    color: #34332f;
 }
 
 .mobile-hero-luxury {
-    background: radial-gradient(circle at 15% 25%, #f5f3ff 0%, #ffffff 55%, #faf9fe 100%);
-    border-bottom: 1px solid #ece9f6;
+    background: #f1f0ea;
+    border-bottom: 1px solid #deddd5;
 }
 
 .hero-badge-pill {
-    background: #f5f3ff;
-    border: 1px solid #ddd6fe;
-    color: #6d28d9;
+    background: #eeede6;
+    border: 1px solid #deddd5;
+    color: #34332f;
 }
 
 .badge-icon-accent,
@@ -1463,7 +1494,7 @@
 .trust-eyebrow,
 .price-val,
 .accessory-tag-badge {
-    color: #6d28d9;
+    color: #34332f;
 }
 
 .hero-main-heading,
@@ -1477,14 +1508,13 @@
 .trust-main-copy h2,
 .trust-point-card h4,
 .kpi-item strong {
-    color: #0f172a;
+    color: #272722;
 }
 
 .hero-gradient-text {
-    background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 55%, #ec4899 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    background: none;
+    color: #34332f;
+    -webkit-text-fill-color: currentColor;
 }
 
 .hero-subtext,
@@ -1499,7 +1529,7 @@
 .cat-label,
 .trust-main-copy p,
 .trust-point-card p {
-    color: #64748b;
+    color: #5f5e57;
 }
 
 .btn-hero-primary,
@@ -1508,10 +1538,10 @@
 .btn-card-cart:hover,
 .btn-acc-cart:hover,
 .view-all-cta-btn:hover {
-    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
-    border-color: #6d28d9;
+    background: #34332f;
+    border-color: #34332f;
     color: #ffffff;
-    box-shadow: 0 10px 24px rgba(109, 40, 217, 0.25);
+    box-shadow: 0 4px 10px rgba(39, 39, 34, 0.12);
 }
 
 .btn-hero-secondary,
@@ -1520,22 +1550,22 @@
 .brand-tab-btn,
 .btn-card-explore,
 .btn-tier-cta {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    color: #334155;
+    background: #fffefa;
+    border: 1px solid #deddd5;
+    color: #34332f;
 }
 
 .btn-hero-secondary:hover,
 .btn-hero-outline:hover,
 .brand-tab-btn:hover,
 .btn-card-explore:hover {
-    background: #f5f3ff;
-    border-color: #c4b5fd;
-    color: #6d28d9;
+    background: #eeede6;
+    border-color: #c4c2b9;
+    color: #272722;
 }
 
 .hero-kpi-strip {
-    border-top-color: #ece9f6;
+    border-top-color: #deddd5;
 }
 
 .spotlight-card,
@@ -1544,35 +1574,35 @@
 .budget-tier-card,
 .accessory-modern-card,
 .mobile-trust-strip-section {
-    background: #ffffff;
-    border: 1px solid #ece9f6;
-    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    background: #fffefa;
+    border: 1px solid #deddd5;
+    box-shadow: 0 4px 12px rgba(39, 39, 34, 0.06);
 }
 
 .brand-card-modern::before {
-    background: radial-gradient(circle at 80% 0%, rgba(109, 40, 217, 0.08), transparent 70%);
+    background: none;
 }
 
 .brand-card-modern:hover,
 .mobile-flagship-card:hover,
 .budget-tier-card:hover,
 .accessory-modern-card:hover {
-    border-color: #c4b5fd;
-    box-shadow: 0 18px 40px rgba(109, 40, 217, 0.12);
+    border-color: #c4c2b9;
+    box-shadow: 0 8px 18px rgba(39, 39, 34, 0.08);
 }
 
 .brand-badge-pill,
 .tier-range-pill,
 .accessory-tag-badge {
-    background: #f5f3ff;
-    border-color: #ddd6fe;
+    background: #eeede6;
+    border-color: #deddd5;
 }
 
 .floating-chip {
-    background: #ffffff;
-    border: 1px solid #ece9f6;
-    color: #0f172a;
-    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    background: #fffefa;
+    border: 1px solid #deddd5;
+    color: #272722;
+    box-shadow: 0 4px 12px rgba(39, 39, 34, 0.08);
 }
 
 .card-media-wrapper,
@@ -1580,55 +1610,67 @@
 .card-pricing-block,
 .trust-point-card,
 .point-icon-box {
-    background: #faf9fe;
-    border-color: #ece9f6;
+    background: #f7f6f1;
+    border-color: #deddd5;
 }
 
 .brand-tag {
-    background: #f5f3ff;
-    color: #6d28d9;
+    background: #eeede6;
+    color: #34332f;
 }
 
 .spec-pill {
-    background: #f1f5f9;
+    background: #f1f0ea;
 }
 
 .brand-card-bottom,
 .models-label,
 .model-check-item {
-    color: #334155;
-    border-top-color: #ece9f6;
+    color: #34332f;
+    border-top-color: #deddd5;
 }
 
 .btn-card-cart,
 .btn-acc-cart {
-    background: #6d28d9;
-    border-color: #6d28d9;
+    background: #34332f;
+    border-color: #34332f;
     color: #ffffff;
 }
 
 .card-emi,
 .promo-duo-card.card-emi {
-    background: linear-gradient(135deg, #f5f3ff 0%, #eff6ff 100%);
-    border-color: #ddd6fe;
+    background: #f1f0ea;
+    border-color: #deddd5;
 }
 
 .card-exchange,
 .promo-duo-card.card-exchange {
-    background: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 100%);
-    border-color: #fbcfe8;
+    background: #f1f0ea;
+    border-color: #deddd5;
 }
 
 .promo-badge-tag {
-    background: #6d28d9;
+    background: #34332f;
     color: #ffffff;
 }
 
 .promo-duo-card p {
-    color: #475569;
+    color: #5f5e57;
 }
 
 .emi-calculator-pill,
 .emi-calculator-pill strong {
-    color: #6d28d9;
+    color: #34332f;
+}
+
+.badge-fiveg,
+.emi-tag,
+.emi-tag strong,
+.modal-emi-info {
+    color: #5f5e57;
+}
+
+.badge-fiveg {
+    background: #eeede6;
+    border-color: #deddd5;
 }

@@ -41,7 +41,9 @@ useEffect(() => {
                 `/inventory/serial-numbers?${params.toString()}`
             );
 
-            setSerialNumbers(data.data || []);
+            setSerialNumbers(Array.isArray(data?.data)
+                ? data.data.filter((serialNumber) => serialNumber && typeof serialNumber === "object")
+                : []);
         } catch (err) {
             setError(err.message);
         } finally {
@@ -56,7 +58,9 @@ useEffect(() => {
     const fetchProducts = async () => {
         try {
             const data = await getData("/products/products?page=1&limit=100");
-            setProducts(data.products || []);
+            setProducts(Array.isArray(data?.products)
+                ? data.products.filter((product) => product && typeof product === "object")
+                : []);
         } catch (err) {
             console.error("Failed to fetch products:", err);
         }
@@ -65,7 +69,9 @@ useEffect(() => {
     const fetchWarehouses = async () => {
         try {
             const data = await authRequest("/inventory/warehouses");
-            setWarehouses(data.data || []);
+            setWarehouses(Array.isArray(data?.data)
+                ? data.data.filter((warehouse) => warehouse && typeof warehouse === "object")
+                : []);
         } catch (err) {
             console.error("Failed to fetch warehouses:", err);
         }

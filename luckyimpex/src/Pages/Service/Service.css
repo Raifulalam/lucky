@@ -403,10 +403,10 @@
 .product-details-form input:focus,
 .product-details-form select:focus,
 .product-details-form textarea:focus {
-    border-color: #6d28d9;
+    border-color: #34332f;
 
     box-shadow:
-        0 0 0 3px rgba(37, 99, 235, 0.12);
+        0 0 0 3px rgba(39, 39, 34, 0.12);
 }
 
 
@@ -491,7 +491,7 @@
 
     margin: 0;
 
-    accent-color: #6d28d9;
+    accent-color: #34332f;
 
     cursor: pointer;
 }
@@ -728,7 +728,7 @@
 .form-actions button:focus-visible,
 .nextBtn:focus-visible,
 .modal-close-btn:focus-visible {
-    outline: 3px solid rgba(37, 99, 235, 0.35);
+    outline: 3px solid rgba(39, 39, 34, 0.2);
 
     outline-offset: 2px;
 }

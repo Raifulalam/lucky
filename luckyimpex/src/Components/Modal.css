@@ -106,7 +106,7 @@
 }
 
 .close-btn:hover {
-    background: #f5f3ff;
+    background: #eeede6;
     color: #0f172a;
 }
 
@@ -115,7 +115,7 @@
 }
 
 .close-btn:focus-visible {
-    outline: 3px solid rgba(37, 99, 235, 0.2);
+    outline: 3px solid rgba(39, 39, 34, 0.16);
     outline-offset: 2px;
 }
 

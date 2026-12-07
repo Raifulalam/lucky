@@ -21,8 +21,11 @@ const LowStock = () => {
                 authRequest("/inventory/low-stock"),
                 authRequest("/inventory/out-of-stock")
             ]);
-            setLowStock(lowData.data || []);
-            setOutOfStock(outData.data || []);
+            if (!Array.isArray(lowData?.data) || !Array.isArray(outData?.data)) {
+                throw new Error("Inventory stock response was not an array.");
+            }
+            setLowStock(lowData.data.filter((item) => item && typeof item === "object"));
+            setOutOfStock(outData.data.filter((item) => item && typeof item === "object"));
         } catch (err) {
             setError(err.message);
         } finally {

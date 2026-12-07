@@ -1,42 +1,42 @@
 /* =========================================================
    luckyimpex4u - HOME PAGE COMPREHENSIVE STYLING
-   Aesthetic: Crisp Light Editorial Theme
-   Primary: Violet (#6D28D9) | Background: Clean White (#FFFFFF)
+   Aesthetic: Warm neutral theme
+   Primary: Charcoal | Background: Off-white
    ========================================================= */
 
 .home-page {
-    --color-background: #ffffff;
-    --color-light-bg: #faf9fe;
-    --color-light-surface: #ffffff;
-    --color-light-card: #ffffff;
-    --color-light-border: #ece9f6;
-    --color-surface: #ffffff;
-    --color-card: #ffffff;
-    --color-border: #ece9f6;
-    --color-primary-50: #f5f3ff;
-    --color-primary-100: #ede9fe;
-    --color-primary-200: #ddd6fe;
-    --color-primary-400: #a78bfa;
-    --color-primary-500: #8b5cf6;
-    --color-primary-600: #6d28d9;
-    --color-primary-700: #5b21b6;
-    --color-accent: #6d28d9;
-    --color-accent-hover: #5b21b6;
-    --color-text-primary: #0f172a;
-    --color-text-secondary: #475569;
-    --color-text-muted: #64748b;
-    --color-slate-50: #f8f7fc;
-    --color-slate-100: #f1eff9;
-    --color-slate-200: #e2dff0;
-    --color-slate-300: #cbd5e1;
-    --color-slate-500: #64748b;
-    --color-slate-600: #475569;
-    --color-slate-700: #334155;
-    --color-slate-800: #1e293b;
-    --color-slate-900: #0f172a;
+    --color-background: #f7f6f1;
+    --color-light-bg: #f7f6f1;
+    --color-light-surface: #fffefa;
+    --color-light-card: #fffefa;
+    --color-light-border: #deddd5;
+    --color-surface: #fffefa;
+    --color-card: #fffefa;
+    --color-border: #deddd5;
+    --color-primary-50: #f7f6f1;
+    --color-primary-100: #eeede6;
+    --color-primary-200: #deddd5;
+    --color-primary-400: #89877f;
+    --color-primary-500: #5f5e57;
+    --color-primary-600: #34332f;
+    --color-primary-700: #292824;
+    --color-accent: #34332f;
+    --color-accent-hover: #201f1c;
+    --color-text-primary: #272722;
+    --color-text-secondary: #5f5e57;
+    --color-text-muted: #77766f;
+    --color-slate-50: #f7f6f1;
+    --color-slate-100: #eeede6;
+    --color-slate-200: #deddd5;
+    --color-slate-300: #c4c2b9;
+    --color-slate-500: #77766f;
+    --color-slate-600: #5f5e57;
+    --color-slate-700: #46453f;
+    --color-slate-800: #34332f;
+    --color-slate-900: #272722;
     --font-family-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-    background: #ffffff;
+    background: #f7f6f1;
     color: var(--color-text-primary);
     font-family: var(--font-family-sans);
     min-height: 100vh;
@@ -148,7 +148,7 @@
 .home-faq-item[open] {
     background: var(--color-surface);
     border-color: var(--color-accent);
-    box-shadow: 0 4px 16px rgba(249, 115, 22, 0.08);
+    box-shadow: 0 4px 16px rgba(39, 39, 34, 0.06);
 }
 
 .home-faq-item summary {

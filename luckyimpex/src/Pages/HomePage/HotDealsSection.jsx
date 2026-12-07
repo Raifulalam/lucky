@@ -16,36 +16,39 @@ const HotDealsSection = () => {
                 setError(null);
                 // Fetch products with high discounts (where MRP is significantly higher than price)
                 const data = await getData('/products/products?page=1&limit=12');
-                if (data?.products) {
-                    // Filter products with meaningful discounts (at least 10% off)
-                    const dealsWithDiscount = data.products
-                        .filter(product => {
-                            const mrp = Number(product.mrp);
-                            const price = Number(product.price);
-                            if (mrp > 0 && price > 0 && mrp > price) {
-                                const discount = ((mrp - price) / mrp) * 100;
-                                return discount >= 10; // At least 10% discount
-                            }
-                            return false;
-                        })
-                        .map((product, index) => ({
-                            id: product._id || `deal-${index}`,
-                            title: product.name || product.title || 'Product',
-                            brand: product.brand || 'Brand',
-                            category: product.category || 'Appliances',
-                            slug: product.slug || product._id,
-                            image: product.images?.[0] || product.image || '',
-                            fallback: '/lucky-logo.png',
-                            mrp: Number(product.mrp),
-                            price: Number(product.price),
-                            discount: Math.round(((Number(product.mrp) - Number(product.price)) / Number(product.mrp)) * 100),
-                            inStock: Number(product.stock || 0) > 0,
-                        }))
-                        .sort((a, b) => b.discount - a.discount) // Sort by highest discount first
-                        .slice(0, 8); // Show top 8 deals
-
-                    setDeals(dealsWithDiscount);
+                if (!Array.isArray(data?.products)) {
+                    throw new Error("Product response did not contain a products array.");
                 }
+
+                // Filter products with meaningful discounts (at least 10% off)
+                const dealsWithDiscount = data.products
+                    .filter(product => product && typeof product === "object")
+                    .filter(product => {
+                        const mrp = Number(product.mrp);
+                        const price = Number(product.price);
+                        if (mrp > 0 && price > 0 && mrp > price) {
+                            const discount = ((mrp - price) / mrp) * 100;
+                            return discount >= 10; // At least 10% discount
+                        }
+                        return false;
+                    })
+                    .map((product, index) => ({
+                        id: product._id || `deal-${index}`,
+                        title: product.name || product.title || 'Product',
+                        brand: product.brand || 'Brand',
+                        category: product.category || 'Appliances',
+                        slug: product.slug || product._id,
+                        image: product.images?.[0] || product.image || '',
+                        fallback: '/lucky-logo.png',
+                        mrp: Number(product.mrp),
+                        price: Number(product.price),
+                        discount: Math.round(((Number(product.mrp) - Number(product.price)) / Number(product.mrp)) * 100),
+                        inStock: Number(product.stock || 0) > 0,
+                    }))
+                    .sort((a, b) => b.discount - a.discount) // Sort by highest discount first
+                    .slice(0, 8); // Show top 8 deals
+
+                setDeals(dealsWithDiscount);
             } catch (err) {
                 console.error('Failed to fetch hot deals:', err);
                 setError('Could not load deals');
