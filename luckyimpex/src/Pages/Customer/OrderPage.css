@@ -24,7 +24,7 @@
     padding: 0;
     border: none;
     background: transparent;
-    color: #0d63c0;
+    color: #6d28d9;
     cursor: pointer;
     font-weight: 700;
 }
@@ -34,7 +34,7 @@
     width: fit-content;
     padding: 7px 12px;
     border-radius: 999px;
-    color: #0d63c0;
+    color: #6d28d9;
     background: rgba(13, 99, 192, 0.08);
     font-size: 0.78rem;
     font-weight: 700;
@@ -84,7 +84,7 @@
 .order-label {
     display: inline-flex;
     margin-bottom: 8px;
-    color: #0d63c0;
+    color: #6d28d9;
     font-size: 0.82rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -134,7 +134,7 @@
 .order-primary-btn,
 .order-empty a {
     border: none;
-    background: linear-gradient(135deg, #0d63c0 0%, #1591dc 100%);
+    background: linear-gradient(135deg, #6d28d9 0%, #1591dc 100%);
     color: #fff;
     box-shadow: 0 14px 30px rgba(13, 99, 192, 0.18);
 }
@@ -239,7 +239,7 @@
 }
 
 .order-empty svg {
-    color: #0d63c0;
+    color: #6d28d9;
 }
 
 .order-empty h2,

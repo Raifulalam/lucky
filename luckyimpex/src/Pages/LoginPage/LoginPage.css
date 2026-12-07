@@ -2,9 +2,9 @@
     min-height: calc(100vh - 72px);
     padding: var(--space-8) var(--space-5) var(--space-12);
     background:
-        radial-gradient(circle at top left, rgba(37, 99, 235, 0.16), transparent 34%),
-        radial-gradient(circle at bottom right, rgba(249, 115, 22, 0.18), transparent 28%),
-        linear-gradient(135deg, var(--color-slate-50) 0%, var(--color-slate-100) 45%, #f9fbfd 100%);
+        radial-gradient(circle at top left, rgba(109, 40, 217, 0.1), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.08), transparent 28%),
+        linear-gradient(135deg, #faf9fe 0%, #ffffff 50%, #f5f3ff 100%);
 }
 
 .auth-shell {
@@ -23,9 +23,8 @@
     border-radius: 28px;
     color: #fff;
     background:
-        linear-gradient(145deg, rgba(7, 49, 93, 0.96), rgba(8, 93, 158, 0.9)),
-        linear-gradient(180deg, #083a70, #0c6bc8);
-    box-shadow: 0 24px 60px rgba(12, 52, 96, 0.2);
+        linear-gradient(145deg, #4c1d95, #6d28d9);
+    box-shadow: 0 24px 60px rgba(91, 33, 182, 0.22);
 }
 
 .auth-aside::before,

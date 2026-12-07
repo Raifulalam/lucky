@@ -2,6 +2,8 @@ import socket from "../../socket"
 import React, { useState, useEffect, useContext, useCallback, useRef, useMemo } from "react";
 import "./products.css";
 import Header from "../../Components/Header";
+import Footer from "../../Components/Footer";
+import MobileActionBar from "../../Components/MobileActionBar";
 import { useCartDispatch } from "../../Components/CreateReducer";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import luckyImage from "../../Images/lucky.png";
@@ -20,12 +22,60 @@ import { authRequest, getData } from "../../api/api";
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { buildCatalogCacheKey, clearCatalogCache, readCatalogCache, writeCatalogCache } from "../../utils/catalogCache";
 import ProductQuickViewModal from "./ProductQuickViewModal";
-import { Eye, Search, X, SlidersHorizontal, Check, ShoppingCart } from "lucide-react";
+import { Eye, Search, X, SlidersHorizontal, Check, ShoppingCart, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { trackAddToCart, trackSearch } from "../../Components/GoogleAnalytics";
 
 
 const HERO_IMAGES = [backimg, back01, back02, back03, luckyImage];
+
+const PRODUCT_HERO_SLIDES = [
+    {
+        eyebrow: "Finest Range of",
+        accentTitle: "Home Appliances",
+        subline: "Only for You",
+        image: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1400&q=80",
+        fallback: "/guest1.jpg",
+    },
+    {
+        eyebrow: "Finest Range of",
+        accentTitle: "Kitchen Appliances",
+        subline: "Only for You",
+        image: "https://images.unsplash.com/photo-1588854337236-6889d631faa8?auto=format&fit=crop&w=1400&q=80",
+        fallback: "/guest2.jpg",
+    },
+    {
+        eyebrow: "Finest Range of",
+        accentTitle: "Smart Cooling ACs",
+        subline: "Only for You",
+        image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1400&q=80",
+        fallback: "/guest3.jpg",
+    },
+];
+
+const SHOWCASE_TRIO_CATEGORIES = [
+    {
+        slug: "KitchenAppliances",
+        title: "Kitchen Appliances",
+        subtitle: "Mixers, Microwaves & Induction",
+        image: "https://images.unsplash.com/photo-1588854337236-6889d631faa8?auto=format&fit=crop&w=800&q=80",
+        fallback: "/guest1.jpg",
+    },
+    {
+        slug: "AirConditioners",
+        title: "Air Conditioners",
+        subtitle: "Inverter & Split Cooling",
+        image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80",
+        fallback: "/guest2.jpg",
+    },
+    {
+        slug: "Refrigerators",
+        title: "Refrigerators",
+        subtitle: "Single & Double Door Frost-Free",
+        image: "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=800&q=80",
+        fallback: "/guest3.jpg",
+    },
+];
 
 const PRODUCT_PAGE_BANNERS = [
     {
@@ -740,11 +790,14 @@ const addProductToQueries = useCallback(
     const [currentSlide, setCurrentSlide] = useState(0);
     useEffect(() => {
         const intervalId = setInterval(
-            () => setCurrentSlide((prev) => (prev + 1) % HERO_IMAGES.length),
-            4000
+            () => setCurrentSlide((prev) => (prev + 1) % PRODUCT_HERO_SLIDES.length),
+            5000
         );
         return () => clearInterval(intervalId);
     }, []);
+
+    const activeHeroSlide = PRODUCT_HERO_SLIDES[currentSlide % PRODUCT_HERO_SLIDES.length];
+    const showcaseProducts = sortedProducts.slice(0, 3);
 
     // IntersectionObserver scroll setup
     const autoLoadTriggerRef = useCallback(
@@ -1016,18 +1069,32 @@ if (isError) {
             )}
 
             <div className="products-hero-section">
-                <div className="slider-wrapper">
-                    <div className="slider-overlay">
-                        <div className="hero-search-block">
-                            <h1 className="hero-search-title">
-                                {selectedCategory 
-                                    ? `${formatCategoryLabel(selectedCategory)} in Birgunj, Nepal`
-                                    : "Discover Premium Appliances"
-                                }
+                <div className="slider-wrapper slider-wrapper--editorial">
+                    <img
+                        src={activeHeroSlide.image}
+                        alt={selectedCategory ? formatCategoryLabel(selectedCategory) : activeHeroSlide.accentTitle}
+                        width="1600"
+                        height="520"
+                        loading="eager"
+                        onError={(e) => {
+                            e.currentTarget.onerror = null;
+                            e.currentTarget.src = activeHeroSlide.fallback || HERO_IMAGES[currentSlide % HERO_IMAGES.length];
+                        }}
+                        className="slider-image-new slider-image-light"
+                    />
+                    <div className="slider-overlay slider-overlay--light">
+                        <div className="hero-editorial-right">
+                            <span className="hero-range-kicker">{activeHeroSlide.eyebrow}</span>
+                            <h1 className="hero-search-title hero-search-title--light">
+                                {selectedCategory
+                                    ? formatCategoryLabel(selectedCategory)
+                                    : activeHeroSlide.accentTitle}
                             </h1>
-                            <p className="hero-search-subtitle">Search authorized electronics at best buy prices</p>
-                            <div className="search-bar-wrapper">
-                                <Search className="search-icon" size={20} />
+                            <p className="hero-search-subtitle hero-search-subtitle--light">
+                                {activeHeroSlide.subline} · Authorized in Birgunj, Nepal
+                            </p>
+                            <div className="search-bar-wrapper search-bar-wrapper--light">
+                                <Search className="search-icon" size={18} />
                                 <input
                                     type="text"
                                     placeholder="Search for ACs, refrigerators, TVs..."
@@ -1037,38 +1104,98 @@ if (isError) {
                                 />
                                 {searchTerm && (
                                     <button className="search-clear-btn" onClick={() => setSearchTerm("")} aria-label="Clear search">
-                                        <X size={18} />
+                                        <X size={16} />
                                     </button>
                                 )}
                             </div>
                         </div>
                     </div>
-                    <img
-                        src={HERO_IMAGES[currentSlide]}
-                        alt={`Slide ${currentSlide + 1}`}
-                        width="1600"
-                        height="600"
-                        loading="lazy"
-                        className="slider-image-new"
-                    />
+
+                    <button
+                        type="button"
+                        className="products-hero-arrow left"
+                        onClick={() =>
+                            setCurrentSlide((prev) => (prev - 1 + PRODUCT_HERO_SLIDES.length) % PRODUCT_HERO_SLIDES.length)
+                        }
+                        aria-label="Previous slide"
+                    >
+                        <ChevronLeft size={20} />
+                    </button>
+                    <button
+                        type="button"
+                        className="products-hero-arrow right"
+                        onClick={() =>
+                            setCurrentSlide((prev) => (prev + 1) % PRODUCT_HERO_SLIDES.length)
+                        }
+                        aria-label="Next slide"
+                    >
+                        <ChevronRight size={20} />
+                    </button>
                 </div>
             </div>
 
             <div className="home-main">
-                <div className="seo-static-content">
-                    <div className="container">
-                        <p className="subtitle">
-                            Discover premium electronics, home appliances, and top-quality products
-                            at unbeatable prices. Shop smart, shop fast, shop with confidence.
-                        </p>
-                        <div className="feature-strip">
-                            <div className="feature-pill">Trusted local store</div>
-                            <div className="feature-pill">Top appliance brands</div>
-                            <div className="feature-pill">Best-buy pricing</div>
-                            <div className="feature-pill">Stock-ready products</div>
-                        </div>
+                {/* Centered Heading + 3-Column Visual Showcase (Matching Reference Design) */}
+                <section className="products-showcase-section" aria-label="Featured showcase">
+                    <h2 className="products-showcase-heading">
+                        {selectedCategory ? formatCategoryLabel(selectedCategory) : "Appliances & Electronics"}
+                    </h2>
+
+                    <div className="products-showcase-trio">
+                        {selectedCategory && showcaseProducts.length > 0
+                            ? showcaseProducts.map((item) => (
+                                  <button
+                                      key={item._id}
+                                      type="button"
+                                      className="showcase-trio-card"
+                                      onClick={() => handleDetails(item.slug || item._id)}
+                                  >
+                                      <div className="showcase-trio-img-wrap">
+                                          <img
+                                              src={getImageSrc(getProductImage(item), placeholderImage)}
+                                              alt={item.name}
+                                              loading="lazy"
+                                              onError={(e) => {
+                                                  e.currentTarget.onerror = null;
+                                                  e.currentTarget.src = placeholderImage;
+                                              }}
+                                          />
+                                      </div>
+                                      <div className="showcase-trio-caption">
+                                          <strong>{item.name}</strong>
+                                          <span>{formatCurrency(item.price)}</span>
+                                      </div>
+                                  </button>
+                              ))
+                            : SHOWCASE_TRIO_CATEGORIES.map((cat) => (
+                                  <button
+                                      key={cat.slug}
+                                      type="button"
+                                      className="showcase-trio-card"
+                                      onClick={() => {
+                                          setSelectedCategory(cat.slug);
+                                          navigate(`/products/${cat.slug}`);
+                                      }}
+                                  >
+                                      <div className="showcase-trio-img-wrap">
+                                          <img
+                                              src={cat.image}
+                                              alt={cat.title}
+                                              loading="lazy"
+                                              onError={(e) => {
+                                                  e.currentTarget.onerror = null;
+                                                  e.currentTarget.src = cat.fallback;
+                                              }}
+                                          />
+                                      </div>
+                                      <div className="showcase-trio-caption">
+                                          <strong>{cat.title}</strong>
+                                          <span>{cat.subtitle}</span>
+                                      </div>
+                                  </button>
+                              ))}
                     </div>
-                </div>
+                </section>
 
                 <div className="filter-section">
                     <div className="filter-header">
@@ -1556,6 +1683,9 @@ if (isError) {
                     </button>
                 </div>
             </Modal>
+
+            <Footer />
+            <MobileActionBar />
         </>
     );
 };

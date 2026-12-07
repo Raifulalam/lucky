@@ -68,7 +68,7 @@
 .modal-title {
     margin: 0;
 
-    color: #3A332E;
+    color: #0f172a;
 
     font-size: 20px;
     font-weight: 700;
@@ -91,7 +91,7 @@
     border-radius: 9px;
 
     background: transparent;
-    color: #8A735E;
+    color: #64748b;
 
     font-size: 28px;
     font-weight: 400;
@@ -106,8 +106,8 @@
 }
 
 .close-btn:hover {
-    background: #FDF2E6;
-    color: #3A332E;
+    background: #f5f3ff;
+    color: #0f172a;
 }
 
 .close-btn:active {

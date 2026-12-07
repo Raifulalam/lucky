@@ -2,9 +2,9 @@
     min-height: calc(100vh - 120px);
     padding: 32px 20px 56px;
     background:
-        radial-gradient(circle at top left, rgba(37, 99, 235, 0.16), transparent 32%),
-        radial-gradient(circle at top right, rgba(16, 185, 129, 0.12), transparent 28%),
-        linear-gradient(180deg, #f8fafc 0%, #eef4ff 100%);
+        radial-gradient(circle at top left, rgba(109, 40, 217, 0.08), transparent 32%),
+        radial-gradient(circle at top right, rgba(16, 185, 129, 0.08), transparent 28%),
+        linear-gradient(180deg, #faf9fe 0%, #ffffff 100%);
 }
 
 .profile-hero,
@@ -39,7 +39,7 @@
     letter-spacing: 0.18em;
     font-size: 0.75rem;
     font-weight: 700;
-    color: #2563eb;
+    color: #6d28d9;
 }
 
 .profile-status {
@@ -148,7 +148,7 @@
     border-radius: 12px;
     display: grid;
     place-items: center;
-    color: #2563eb;
+    color: #6d28d9;
     background: rgba(37, 99, 235, 0.1);
 }
 
@@ -206,7 +206,7 @@
 .text-button {
     background: transparent;
     padding: 0;
-    color: #2563eb;
+    color: #6d28d9;
 }
 
 .primary-btn:hover,

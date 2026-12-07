@@ -24,7 +24,7 @@
     padding: 0;
     border: none;
     background: transparent;
-    color: #0d63c0;
+    color: #6d28d9;
     cursor: pointer;
     font-weight: 700;
 }
@@ -34,7 +34,7 @@
     padding: 7px 12px;
     border-radius: 999px;
     margin-bottom: 12px;
-    color: #0d63c0;
+    color: #6d28d9;
     background: rgba(13, 99, 192, 0.08);
     font-size: 0.78rem;
     font-weight: 700;
@@ -324,7 +324,7 @@
 }
 
 .cart-empty-state svg {
-    color: #0d63c0;
+    color: #6d28d9;
 }
 
 .cart-empty-state h2 {

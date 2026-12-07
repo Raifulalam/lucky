@@ -1432,3 +1432,203 @@
         display: none; /* Hide floating chips on small mobile to prevent overflow */
     }
 }
+
+
+/* =========================================================
+   UNIFIED SITE-WIDE LIGHT EDITORIAL THEME OVERRIDE
+   ========================================================= */
+.mobile-page-root {
+    background-color: #ffffff;
+    color: #0f172a;
+}
+
+.mobile-hero-luxury {
+    background: radial-gradient(circle at 15% 25%, #f5f3ff 0%, #ffffff 55%, #faf9fe 100%);
+    border-bottom: 1px solid #ece9f6;
+}
+
+.hero-badge-pill {
+    background: #f5f3ff;
+    border: 1px solid #ddd6fe;
+    color: #6d28d9;
+}
+
+.badge-icon-accent,
+.chip-icon,
+.section-eyebrow,
+.spotlight-title-row .price-tag,
+.brand-badge-pill,
+.price-current,
+.tier-range-pill,
+.trust-eyebrow,
+.price-val,
+.accessory-tag-badge {
+    color: #6d28d9;
+}
+
+.hero-main-heading,
+.spotlight-title-row h3,
+.section-title,
+.brand-name-text,
+.card-product-name,
+.tier-title,
+.promo-duo-card h3,
+.accessory-name,
+.trust-main-copy h2,
+.trust-point-card h4,
+.kpi-item strong {
+    color: #0f172a;
+}
+
+.hero-gradient-text {
+    background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 55%, #ec4899 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtext,
+.kpi-item span,
+.spotlight-info p,
+.section-desc,
+.brand-tagline-text,
+.spec-pill,
+.tier-desc,
+.promo-perks-list,
+.accessory-desc,
+.cat-label,
+.trust-main-copy p,
+.trust-point-card p {
+    color: #64748b;
+}
+
+.btn-hero-primary,
+.brand-tab-btn.active,
+.btn-tier-cta:hover,
+.btn-card-cart:hover,
+.btn-acc-cart:hover,
+.view-all-cta-btn:hover {
+    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+    border-color: #6d28d9;
+    color: #ffffff;
+    box-shadow: 0 10px 24px rgba(109, 40, 217, 0.25);
+}
+
+.btn-hero-secondary,
+.btn-hero-outline,
+.view-all-cta-btn,
+.brand-tab-btn,
+.btn-card-explore,
+.btn-tier-cta {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+}
+
+.btn-hero-secondary:hover,
+.btn-hero-outline:hover,
+.brand-tab-btn:hover,
+.btn-card-explore:hover {
+    background: #f5f3ff;
+    border-color: #c4b5fd;
+    color: #6d28d9;
+}
+
+.hero-kpi-strip {
+    border-top-color: #ece9f6;
+}
+
+.spotlight-card,
+.brand-card-modern,
+.mobile-flagship-card,
+.budget-tier-card,
+.accessory-modern-card,
+.mobile-trust-strip-section {
+    background: #ffffff;
+    border: 1px solid #ece9f6;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+}
+
+.brand-card-modern::before {
+    background: radial-gradient(circle at 80% 0%, rgba(109, 40, 217, 0.08), transparent 70%);
+}
+
+.brand-card-modern:hover,
+.mobile-flagship-card:hover,
+.budget-tier-card:hover,
+.accessory-modern-card:hover {
+    border-color: #c4b5fd;
+    box-shadow: 0 18px 40px rgba(109, 40, 217, 0.12);
+}
+
+.brand-badge-pill,
+.tier-range-pill,
+.accessory-tag-badge {
+    background: #f5f3ff;
+    border-color: #ddd6fe;
+}
+
+.floating-chip {
+    background: #ffffff;
+    border: 1px solid #ece9f6;
+    color: #0f172a;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.card-media-wrapper,
+.accessory-image-box,
+.card-pricing-block,
+.trust-point-card,
+.point-icon-box {
+    background: #faf9fe;
+    border-color: #ece9f6;
+}
+
+.brand-tag {
+    background: #f5f3ff;
+    color: #6d28d9;
+}
+
+.spec-pill {
+    background: #f1f5f9;
+}
+
+.brand-card-bottom,
+.models-label,
+.model-check-item {
+    color: #334155;
+    border-top-color: #ece9f6;
+}
+
+.btn-card-cart,
+.btn-acc-cart {
+    background: #6d28d9;
+    border-color: #6d28d9;
+    color: #ffffff;
+}
+
+.card-emi,
+.promo-duo-card.card-emi {
+    background: linear-gradient(135deg, #f5f3ff 0%, #eff6ff 100%);
+    border-color: #ddd6fe;
+}
+
+.card-exchange,
+.promo-duo-card.card-exchange {
+    background: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 100%);
+    border-color: #fbcfe8;
+}
+
+.promo-badge-tag {
+    background: #6d28d9;
+    color: #ffffff;
+}
+
+.promo-duo-card p {
+    color: #475569;
+}
+
+.emi-calculator-pill,
+.emi-calculator-pill strong {
+    color: #6d28d9;
+}

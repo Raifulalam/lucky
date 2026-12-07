@@ -59,7 +59,7 @@
 }
 
 .cart-drawer-count {
-    background: #0d63c0;
+    background: #6d28d9;
     color: #ffffff;
     font-size: 0.78rem;
     font-weight: 700;
@@ -71,7 +71,7 @@
     background: none;
     border: none;
     cursor: pointer;
-    color: #8A735E;
+    color: #64748b;
     padding: 4px;
     border-radius: 50%;
     display: flex;
@@ -81,7 +81,7 @@
 }
 
 .cart-drawer-close:hover {
-    background-color: #FDF2E6;
+    background-color: #f5f3ff;
     color: #0f2842;
 }
 
@@ -100,7 +100,7 @@
     justify-content: center;
     align-items: center;
     text-align: center;
-    color: #8A735E;
+    color: #64748b;
 }
 
 .empty-cart-icon {
@@ -121,7 +121,7 @@
 }
 
 .drawer-shop-btn {
-    background: linear-gradient(135deg, #0d63c0 0%, #1591dc 100%);
+    background: linear-gradient(135deg, #6d28d9 0%, #1591dc 100%);
     color: #ffffff;
     border: none;
     padding: 12px 24px;
@@ -156,7 +156,7 @@
     height: 80px;
     border-radius: 10px;
     overflow: hidden;
-    background-color: #FFF8F0;
+    background-color: #faf9fe;
     border: 1px solid #e2e8f0;
     flex-shrink: 0;
 }
@@ -201,7 +201,7 @@
 
 .drawer-item-price {
     font-weight: 700;
-    color: #0d63c0;
+    color: #6d28d9;
 }
 
 .drawer-item-actions {
@@ -213,7 +213,7 @@
 .drawer-item-quantity {
     display: flex;
     align-items: center;
-    background-color: #FDF2E6;
+    background-color: #f5f3ff;
     border-radius: 8px;
     padding: 2px;
 }
@@ -222,7 +222,7 @@
     background: none;
     border: none;
     cursor: pointer;
-    color: #6D5A48;
+    color: #475569;
     width: 24px;
     height: 24px;
     display: flex;
@@ -269,7 +269,7 @@
 .cart-drawer-footer {
     padding: 24px;
     border-top: 1px solid #e2e8f0;
-    background-color: #FFF8F0;
+    background-color: #faf9fe;
     box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.02);
 }
 
@@ -277,7 +277,7 @@
     display: flex;
     justify-content: space-between;
     font-size: 0.92rem;
-    color: #8A735E;
+    color: #64748b;
     margin-bottom: 8px;
 }
 
@@ -292,7 +292,7 @@
 }
 
 .drawer-summary-row.drawer-total span:last-child {
-    color: #0d63c0;
+    color: #6d28d9;
 }
 
 .drawer-footer-actions {
@@ -317,7 +317,7 @@
 }
 
 .drawer-checkout-btn {
-    background: linear-gradient(135deg, #0d63c0 0%, #1591dc 100%);
+    background: linear-gradient(135deg, #6d28d9 0%, #1591dc 100%);
     color: #ffffff;
     border: none;
     box-shadow: 0 10px 24px rgba(13, 99, 192, 0.18);
@@ -331,11 +331,11 @@
 .drawer-view-cart-btn {
     background-color: #ffffff;
     border: 1px solid #cbd5e1;
-    color: #6D5A48;
+    color: #475569;
 }
 
 .drawer-view-cart-btn:hover {
-    background-color: #FDF2E6;
+    background-color: #f5f3ff;
     color: #1e293b;
     border-color: #94a3b8;
 }

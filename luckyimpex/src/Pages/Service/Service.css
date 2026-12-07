@@ -403,7 +403,7 @@
 .product-details-form input:focus,
 .product-details-form select:focus,
 .product-details-form textarea:focus {
-    border-color: #C85A32;
+    border-color: #6d28d9;
 
     box-shadow:
         0 0 0 3px rgba(37, 99, 235, 0.12);
@@ -491,7 +491,7 @@
 
     margin: 0;
 
-    accent-color: #C85A32;
+    accent-color: #6d28d9;
 
     cursor: pointer;
 }

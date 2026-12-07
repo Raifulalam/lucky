@@ -37,7 +37,7 @@
     background: #ffffff;
     border: 1px solid #e2e8f0;
     cursor: pointer;
-    color: #8A735E;
+    color: #64748b;
     width: 38px;
     height: 38px;
     border-radius: 50%;
@@ -50,7 +50,7 @@
 
 .quick-view-close:hover {
     background-color: #f8fafc;
-    color: #0d63c0;
+    color: #6d28d9;
     transform: scale(1.05);
 }
 
@@ -121,7 +121,7 @@
     align-items: center;
     gap: 8px;
     font-size: 0.85rem;
-    color: #6D5A48;
+    color: #475569;
     background: #ffffff;
     padding: 8px 12px;
     border-radius: 10px;
@@ -129,7 +129,7 @@
 }
 
 .qv-badge-item svg {
-    color: #0d63c0;
+    color: #6d28d9;
 }
 
 /* Info Section */
@@ -148,7 +148,7 @@
 
 .quick-view-brand {
     background-color: #eff6ff;
-    color: #C85A32;
+    color: #6d28d9;
     font-size: 0.75rem;
     font-weight: 700;
     padding: 4px 10px;
@@ -157,7 +157,7 @@
 
 .quick-view-category {
     background-color: #f1f5f9;
-    color: #6D5A48;
+    color: #475569;
     font-size: 0.75rem;
     font-weight: 700;
     padding: 4px 10px;
@@ -196,7 +196,7 @@
 .stock-status-text {
     font-size: 0.85rem;
     font-weight: 600;
-    color: #6D5A48;
+    color: #475569;
 }
 
 /* Pricing */
@@ -211,7 +211,7 @@
 .quick-view-price {
     font-size: 1.6rem;
     font-weight: 800;
-    color: #0d63c0;
+    color: #6d28d9;
 }
 
 .quick-view-mrp {
@@ -242,7 +242,7 @@
     font-size: 0.9rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #8A735E;
+    color: #64748b;
     margin: 0 0 12px 0;
     font-weight: 700;
 }
@@ -265,7 +265,7 @@
 
 .quick-view-spec-card span {
     font-size: 0.75rem;
-    color: #8A735E;
+    color: #64748b;
 }
 
 .quick-view-spec-card strong {
@@ -282,7 +282,7 @@
 .quick-view-desc p {
     font-size: 0.92rem;
     line-height: 1.6;
-    color: #6D5A48;
+    color: #475569;
     margin: 0;
 }
 
@@ -295,7 +295,7 @@
 
 .quick-view-add-btn {
     width: 100%;
-    background: linear-gradient(135deg, #0d63c0 0%, #1591dc 100%);
+    background: linear-gradient(135deg, #6d28d9 0%, #1591dc 100%);
     color: #ffffff;
     border: none;
     padding: 14px 20px;
@@ -318,7 +318,7 @@
 
 .quick-view-add-btn:disabled {
     background: #cbd5e1;
-    color: #8A735E;
+    color: #64748b;
     box-shadow: none;
     cursor: not-allowed;
     transform: none;

@@ -347,7 +347,7 @@ button.admin-nav-link.parent-toggle {
 }
 
 .admin-store-link:hover {
-    background: #FFF8F0;
+    background: #faf9fe;
     border-color: var(--color-primary-600);
     color: var(--color-primary-600);
 }

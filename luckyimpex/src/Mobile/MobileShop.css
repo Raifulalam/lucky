@@ -1398,3 +1398,197 @@
         justify-content: space-between;
     }
 }
+
+
+/* =========================================================
+   UNIFIED SITE-WIDE LIGHT EDITORIAL THEME OVERRIDE
+   ========================================================= */
+.mobile-catalog-root {
+    background-color: #ffffff;
+    color: #0f172a;
+}
+
+.catalog-hero-strip {
+    background: radial-gradient(circle at 80% 20%, #f5f3ff 0%, #ffffff 60%, #faf9fe 100%);
+    border-bottom: 1px solid #ece9f6;
+}
+
+.catalog-hero-strip::after {
+    background: radial-gradient(circle, rgba(109, 40, 217, 0.08), transparent 70%);
+}
+
+.hero-breadcrumbs,
+.catalog-hero-text p,
+.count-label,
+.chips-label,
+.filter-status-bar,
+.pagination-info,
+.pagination-sub,
+.items-per-page-label,
+.spec-badge,
+.card-trust-pill,
+.modal-model-sub,
+.specs-table th,
+.catalog-empty-state p {
+    color: #64748b;
+}
+
+.hero-breadcrumbs a,
+.route-status-pill,
+.all-view-message,
+.specs-table-wrapper h4,
+.specs-table td {
+    color: #334155;
+}
+
+.hero-breadcrumbs a:hover,
+.hero-breadcrumbs .active,
+.count-number,
+.npr-price,
+.price-tag-large,
+.route-dot-catalog,
+.all-view-message strong,
+.emi-tag,
+.emi-tag strong,
+.modal-emi-info {
+    color: #6d28d9;
+}
+
+.catalog-hero-text h1,
+.filter-status-bar strong,
+.pagination-info strong,
+.phone-title,
+.modal-right-specs h2,
+.catalog-empty-state h3 {
+    color: #0f172a;
+}
+
+.kpi-pill {
+    background: #f5f3ff;
+    border: 1px solid #ddd6fe;
+    color: #6d28d9;
+}
+
+.catalog-hero-counter,
+.catalog-controls-container,
+.catalog-pagination-container,
+.catalog-mobile-card,
+.catalog-loading-card,
+.catalog-empty-state,
+.modal-dialog-mobile {
+    background: #ffffff;
+    border: 1px solid #ece9f6;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+}
+
+.catalog-mobile-card:hover {
+    border-color: #c4b5fd;
+    box-shadow: 0 18px 40px rgba(109, 40, 217, 0.12);
+}
+
+.catalog-search-wrap,
+.sort-dropdown-wrap,
+.view-mode-toggle {
+    background: #faf9fe;
+    border: 1px solid #e2dff0;
+}
+
+.catalog-search-wrap:focus-within {
+    background: #ffffff;
+    border-color: #6d28d9;
+    box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.16);
+}
+
+.catalog-search-wrap input,
+.catalog-select {
+    color: #0f172a;
+}
+
+.catalog-select option {
+    background: #ffffff;
+    color: #0f172a;
+}
+
+.brand-chips-row,
+.filter-status-bar {
+    border-color: #ece9f6;
+}
+
+.filter-status-bar,
+.items-per-page-wrap,
+.card-media-box,
+.price-container,
+.modal-price-box {
+    background: #faf9fe;
+    border-color: #ece9f6;
+}
+
+.brand-chip-btn,
+.filter-tag-pill,
+.page-nav-btn,
+.page-num-btn,
+.btn-paginate-toggle,
+.btn-quick-specs,
+.route-status-pill,
+.modal-close-btn {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+}
+
+.brand-chip-btn:hover,
+.filter-tag-pill:hover,
+.page-nav-btn:hover:not(:disabled),
+.page-num-btn:hover:not(.active),
+.btn-quick-specs:hover {
+    background: #f5f3ff;
+    border-color: #c4b5fd;
+    color: #6d28d9;
+}
+
+.mode-btn.active,
+.brand-chip-btn.active,
+.items-limit-btn.active,
+.page-num-btn.active,
+.btn-show-all-toggle:hover,
+.btn-paginate-toggle:hover,
+.btn-add-cart,
+.btn-modal-cart,
+.btn-empty-reset {
+    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+    border-color: #6d28d9;
+    color: #ffffff;
+}
+
+.filter-tag-pill.active,
+.feature-toggle-pill,
+.btn-show-all-toggle {
+    background: #f5f3ff;
+    border-color: #c4b5fd;
+    color: #6d28d9;
+}
+
+.feature-toggle-pill.active {
+    background: #6d28d9;
+    border-color: #6d28d9;
+    color: #ffffff;
+}
+
+.brand-badge {
+    background: #f5f3ff;
+    color: #6d28d9;
+}
+
+.spec-badge {
+    background: #f1f5f9;
+}
+
+.empty-icon-box {
+    background: #f5f3ff;
+    color: #6d28d9;
+}
+
+.spinner-ring {
+    border-color: rgba(109, 40, 217, 0.2);
+    border-top-color: #6d28d9;
+}
