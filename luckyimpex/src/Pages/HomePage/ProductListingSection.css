@@ -125,6 +125,72 @@
     grid-column: 1 / -1;
 }
 
+.promo-banner-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    min-height: 220px;
+    padding: var(--space-6);
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
+    background: linear-gradient(120deg, #e8f5ec, #f7fbf8);
+}
+
+.promo-banner-copy {
+    max-width: 680px;
+}
+
+.promo-banner-badge {
+    color: var(--color-accent);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.08em;
+}
+
+.promo-banner-copy h3 {
+    margin: var(--space-2) 0;
+    color: var(--color-text-primary);
+    font-size: clamp(var(--font-size-xl), 2.5vw, var(--font-size-3xl));
+}
+
+.promo-banner-copy p {
+    margin: 0 0 var(--space-4);
+    color: var(--color-text-secondary);
+}
+
+.promo-banner-offers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+
+.promo-banner-offers span {
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.75);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-xs);
+}
+
+.promo-banner-cta {
+    display: inline-flex;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--color-slate-900);
+    color: var(--color-surface);
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
+}
+
+.promo-banner-image {
+    width: min(32%, 300px);
+    max-height: 190px;
+    object-fit: cover;
+    border-radius: var(--radius-xl);
+}
+
 .hybrid-product-card {
     background: var(--color-surface);
     border: var(--card-border);
@@ -488,5 +554,13 @@
 
     .promo-banner-card {
         margin: var(--space-4) 0;
+    }
+
+    .promo-banner-card {
+        padding: var(--space-4);
+    }
+
+    .promo-banner-image {
+        display: none;
     }
 }

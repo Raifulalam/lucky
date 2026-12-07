@@ -249,10 +249,31 @@ const ProductListingSection = () => {
                 {/* Hybrid Products Grid / Horizontal Scroll Track with Banners */}
                 <div className="products-scroll-track" ref={scrollContainerRef}>
                     {itemsWithBanners.map((item, index) => {
+                        if (item.type === "banner") {
+                            const banner = item.data;
+                            return (
+                                <article key={banner.id} className={`promo-banner-card ${banner.theme}`}>
+                                    <div className="promo-banner-copy">
+                                        <span className="promo-banner-badge">{banner.badge}</span>
+                                        <h3>{banner.title}</h3>
+                                        <p>{banner.description}</p>
+                                        <div className="promo-banner-offers">
+                                            {banner.offers.map((offer) => (
+                                                <span key={offer.text}>{offer.text}</span>
+                                            ))}
+                                        </div>
+                                        <Link className="promo-banner-cta" to={banner.ctaLink}>
+                                            {banner.ctaText}
+                                        </Link>
+                                    </div>
+                                    <img src={banner.image} alt="" className="promo-banner-image" loading="lazy" />
+                                </article>
+                            );
+                        }
 
                         const product = item.data;
                         return (
-                            <article key={product.id} className="hybrid-product-card">
+                            <article key={product.id || index} className="hybrid-product-card">
                                 {/* Card Image Wrap */}
                                 <div className="prod-img-box">
                                     <img
