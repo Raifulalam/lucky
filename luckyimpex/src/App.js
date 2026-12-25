@@ -2,7 +2,6 @@ import React, { useEffect, lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useParams } from "react-router-dom";
 
 /* CONTEXTS & HELPERS (Static Imports) */
-import { legacyAdminRedirects } from "./Pages/Admin/adminRoutes";
 import { CartProvider } from "./Components/CreateReducer";
 import { UserProvider } from "./Components/UserContext";
 import { NotificationProvider } from "./Components/NotificationContext";
@@ -39,24 +38,11 @@ const MobileLanding=lazy(()=> import("./Mobile/MobileLanding"))
 const MobileProducts=lazy(()=> import("./Mobile/Mobileshop"))
 
 /* ADMIN / EMPLOYEE (Lazy Loaded) */
-const Dashboard = lazy(() => import("./Pages/Admin/Dashboard"));
-const AdminDashboard = lazy(() => import("./Pages/Admin/AdminDashboard"));
-const OrderComponent = lazy(() => import("./Pages/Admin/Orders"));
-const ComplaintsComponent = lazy(() => import("./Pages/Admin/Complaints"));
-const FeedbackList = lazy(() => import("./Pages/Admin/FeedbackMessage/Feedback"));
-const InventoryManagement = lazy(() => import("./Pages/Admin/InventoryManagement"));
-const InventoryDashboard = lazy(() => import("./Pages/Admin/InventoryDashboard"));
-const StockIn = lazy(() => import("./Pages/Admin/StockIn"));
-const StockOut = lazy(() => import("./Pages/Admin/StockOut"));
-const StockTransfer = lazy(() => import("./Pages/Admin/StockTransfer"));
-const StockAdjustment = lazy(() => import("./Pages/Admin/StockAdjustment"));
-const SerialNumberManagement = lazy(() => import("./Pages/Admin/SerialNumberManagement"));
-const WarehouseManagement = lazy(() => import("./Pages/Admin/WarehouseManagement"));
-const LowStock = lazy(() => import("./Pages/Admin/LowStock"));
-const MovementLedger = lazy(() => import("./Pages/Admin/MovementLedger"));
-const ReviewPage = lazy(() => import("./Pages/Admin/ReviewComponent"));
 const AdminLayout = lazy(() => import("./Pages/Admin/AdminLayout"));
-const Reviews = lazy(() => import("./Pages/Admin/Reviews/Reviews"));
+const Dashboard = lazy(() => import("./Pages/Admin/Dashboard"));
+const Users = lazy(() => import("./Pages/Admin/Users"));
+const AdminProducts = lazy(() => import("./Pages/Admin/Products"));
+const Orders = lazy(() => import("./Pages/Admin/Orders"));
 
 const LegacyAboutRedirect = () => <Navigate to="/store" replace />;
 
@@ -215,46 +201,12 @@ function App() {
                       }
                     >
                       <Route index element={<Dashboard />} />
-                      <Route path="users" element={<AdminDashboard />} />
-                      <Route path="orders" element={<OrderComponent />} />
-                      <Route path="order" element={<Navigate to="/admin/orders" replace />} />
-                      <Route path="orders/:orderId" element={<ReviewPage />} />
-                      <Route path="order/:orderId" element={<ReviewPage />} />
-                      <Route path="complaints" element={<ComplaintsComponent />} />
-                      <Route path="feedback" element={<FeedbackList />} />
-                      <Route path="inventory" element={<InventoryManagement />} />
-                      <Route path="inventory/dashboard" element={<InventoryDashboard />} />
-                      <Route path="inventory/stock-in" element={<StockIn />} />
-                      <Route path="inventory/stock-out" element={<StockOut />} />
-                      <Route path="inventory/transfer" element={<StockTransfer />} />
-                      <Route path="inventory/adjustment" element={<StockAdjustment />} />
-                      <Route path="inventory/serial-numbers" element={<SerialNumberManagement />} />
-                      <Route path="inventory/warehouses" element={<WarehouseManagement />} />
-                      <Route path="inventory/low-stock" element={<LowStock />} />
-                      <Route path="inventory/movements" element={<MovementLedger />} />
-                      <Route path="reviews" element={<Reviews />} />
+                      <Route path="users" element={<Users />} />
+                      <Route path="products" element={<AdminProducts />} />
+                      <Route path="orders" element={<Orders />} />
                     </Route>
 
-                    {legacyAdminRedirects.map((route) => (
-                      <Route
-                        key={route.from}
-                        path={route.from}
-                        element={
-                          <ProtectedRoute allowedRoles={["admin"]}>
-                            <Navigate to={route.to} replace />
-                          </ProtectedRoute>
-                        }
-                      />
-                    ))}
 
-                    <Route
-                      path="/review/:orderId"
-                      element={
-                        <ProtectedRoute allowedRoles={["admin"]}>
-                          <Navigate to="/admin/orders" replace />
-                        </ProtectedRoute>
-                      }
-                    />
                 </Routes>
               </Suspense>
             </BrowserRouter>
