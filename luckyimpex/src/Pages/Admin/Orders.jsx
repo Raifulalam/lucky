@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { getData, putData } from "../../api/api";
 import "./Orders.css";
 
 const Orders = () => {
@@ -12,14 +13,7 @@ const Orders = () => {
 
   const fetchOrders = async () => {
     try {
-      const token = localStorage.getItem("authToken");
-      const response = await fetch("/api/orders", {
-        headers: {
-          "Content-Type": "application/json",
-          ...(token && { Authorization: `Bearer ${token}` }),
-        },
-      });
-      const data = await response.json();
+      const data = await getData("/orders");
       setOrders(data.orders || []);
     } catch (error) {
       console.error("Error fetching orders:", error);
@@ -30,15 +24,7 @@ const Orders = () => {
 
   const handleUpdateStatus = async (orderId, newStatus) => {
     try {
-      const token = localStorage.getItem("authToken");
-      await fetch(`/api/orders/${orderId}/status`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          ...(token && { Authorization: `Bearer ${token}` }),
-        },
-        body: JSON.stringify({ status: newStatus }),
-      });
+      await putData(`/orders/${orderId}/status`, { status: newStatus });
       setOrders(
         orders.map((order) =>
           order._id === orderId ? { ...order, status: newStatus } : order
@@ -73,6 +59,7 @@ const Orders = () => {
       </div>
 
       <div className="orders-table-container">
+        {/* Desktop/Tablet Table View */}
         <table className="orders-table">
           <thead>
             <tr>
@@ -123,6 +110,56 @@ const Orders = () => {
             )}
           </tbody>
         </table>
+
+        {/* Mobile Card View */}
+        <div className="orders-cards">
+          {filteredOrders.length === 0 ? (
+            <div className="no-data">No orders found</div>
+          ) : (
+            filteredOrders.map((order) => (
+              <div key={order._id} className="order-card">
+                <div className="order-card-header">
+                  <span className="order-card-id">#{order._id?.slice(-8) || "N/A"}</span>
+                  <span className={`status-badge ${order.status || "pending"}`}>
+                    {order.status || "pending"}
+                  </span>
+                </div>
+                <div className="order-card-body">
+                  <div className="order-card-row">
+                    <span className="order-card-label">Customer:</span>
+                    <span className="order-card-value">{order.customerName || "N/A"}</span>
+                  </div>
+                  <div className="order-card-row">
+                    <span className="order-card-label">Total:</span>
+                    <span className="order-card-value">${order.totalAmount || "0.00"}</span>
+                  </div>
+                  <div className="order-card-row">
+                    <span className="order-card-label">Date:</span>
+                    <span className="order-card-value">
+                      {order.createdAt
+                        ? new Date(order.createdAt).toLocaleDateString()
+                        : "N/A"}
+                    </span>
+                  </div>
+                </div>
+                <div className="order-card-status">
+                  <label>Update Status:</label>
+                  <select
+                    className="status-select"
+                    value={order.status || "pending"}
+                    onChange={(e) => handleUpdateStatus(order._id, e.target.value)}
+                  >
+                    <option value="pending">Pending</option>
+                    <option value="processing">Processing</option>
+                    <option value="shipped">Shipped</option>
+                    <option value="delivered">Delivered</option>
+                    <option value="cancelled">Cancelled</option>
+                  </select>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
       </div>
     </div>
   );

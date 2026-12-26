@@ -12,12 +12,12 @@
 
 .orders-header h2 {
   margin: 0;
-  color: #333;
+  color: var(--color-text-primary);
 }
 
 .search-input {
   padding: 10px 15px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--color-primary-200);
   border-radius: 4px;
   font-size: 0.9rem;
   width: 300px;
@@ -25,13 +25,13 @@
 
 .search-input:focus {
   outline: none;
-  border-color: #6c5ce7;
+  border-color: var(--color-primary-400);
 }
 
 .orders-table-container {
   background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(62, 53, 48, 0.1);
   overflow: hidden;
 }
 
@@ -41,24 +41,24 @@
 }
 
 .orders-table thead {
-  background: #f8f9fa;
+  background: var(--color-primary-50);
 }
 
 .orders-table th {
   padding: 15px;
   text-align: left;
   font-weight: 600;
-  color: #333;
-  border-bottom: 2px solid #e9ecef;
+  color: var(--color-text-primary);
+  border-bottom: 2px solid var(--color-primary-200);
 }
 
 .orders-table td {
   padding: 15px;
-  border-bottom: 1px solid #e9ecef;
+  border-bottom: 1px solid var(--color-primary-200);
 }
 
 .orders-table tbody tr:hover {
-  background: #f8f9fa;
+  background: var(--color-primary-50);
 }
 
 .status-badge {
@@ -70,33 +70,33 @@
 }
 
 .status-badge.pending {
-  background: #fdcb6e;
-  color: #333;
+  background: var(--color-amber-400);
+  color: var(--color-text-primary);
 }
 
 .status-badge.processing {
-  background: #0984e3;
+  background: var(--color-primary-500);
   color: white;
 }
 
 .status-badge.shipped {
-  background: #6c5ce7;
+  background: var(--color-primary-600);
   color: white;
 }
 
 .status-badge.delivered {
-  background: #00b894;
+  background: var(--color-emerald-600);
   color: white;
 }
 
 .status-badge.cancelled {
-  background: #e74c3c;
+  background: var(--color-red-600);
   color: white;
 }
 
 .status-select {
   padding: 6px 10px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--color-primary-200);
   border-radius: 4px;
   font-size: 0.85rem;
   cursor: pointer;
@@ -104,12 +104,12 @@
 
 .status-select:focus {
   outline: none;
-  border-color: #6c5ce7;
+  border-color: var(--color-primary-400);
 }
 
 .no-data {
   text-align: center;
-  color: #999;
+  color: var(--color-text-muted);
   font-style: italic;
   padding: 30px;
 }
@@ -117,6 +117,127 @@
 .loading {
   text-align: center;
   padding: 50px;
-  color: #666;
+  color: var(--color-text-secondary);
   font-size: 1.1rem;
+}
+
+/* Tablet Responsive */
+@media (max-width: 1024px) {
+  .orders-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+
+  .orders-table th,
+  .orders-table td {
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+
+  .status-select {
+    font-size: 0.8rem;
+    padding: 5px 8px;
+  }
+}
+
+/* Mobile Responsive - Card Layout */
+@media (max-width: 768px) {
+  .orders-header h2 {
+    font-size: 1.25rem;
+  }
+
+  .orders-table {
+    display: none;
+  }
+
+  .orders-table-container {
+    display: block;
+    overflow: visible;
+  }
+
+  .orders-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .order-card {
+    background: white;
+    border-radius: 6px;
+    padding: 15px;
+    box-shadow: 0 1px 3px rgba(62, 53, 48, 0.1);
+    border: 1px solid var(--color-primary-200);
+  }
+
+  .order-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-primary-200);
+  }
+
+  .order-card-id {
+    font-weight: 600;
+    color: var(--color-text-primary);
+    font-size: 0.9rem;
+  }
+
+  .order-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .order-card-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+  }
+
+  .order-card-label {
+    color: var(--color-text-secondary);
+  }
+
+  .order-card-value {
+    color: var(--color-text-primary);
+    font-weight: 500;
+  }
+
+  .order-card-status {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-primary-200);
+  }
+
+  .order-card-status label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 6px;
+  }
+
+  .status-select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .order-card {
+    padding: 12px;
+  }
+
+  .order-card-header {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+  }
+
+  .order-card-row {
+    font-size: 0.85rem;
+  }
 }

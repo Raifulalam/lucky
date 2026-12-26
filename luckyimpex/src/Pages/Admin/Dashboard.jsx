@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { getData } from "../../api/api";
 import "./Dashboard.css";
 
 const Dashboard = () => {
@@ -15,21 +16,11 @@ const Dashboard = () => {
 
   const fetchDashboardStats = async () => {
     try {
-      const token = localStorage.getItem("authToken");
-      const headers = {
-        "Content-Type": "application/json",
-        ...(token && { Authorization: `Bearer ${token}` }),
-      };
-
-      const [usersRes, productsRes, ordersRes] = await Promise.all([
-        fetch("/api/users/count", { headers }),
-        fetch("/api/products/count", { headers }),
-        fetch("/api/orders/stats", { headers }),
+      const [usersData, productsData, ordersData] = await Promise.all([
+        getData("/users/count"),
+        getData("/products/count"),
+        getData("/orders/stats"),
       ]);
-
-      const usersData = await usersRes.json();
-      const productsData = await productsRes.json();
-      const ordersData = await ordersRes.json();
 
       setStats({
         totalUsers: usersData.count || 0,
@@ -43,10 +34,10 @@ const Dashboard = () => {
   };
 
   const statCards = [
-    { title: "Total Users", value: stats.totalUsers, color: "#6c5ce7" },
-    { title: "Total Products", value: stats.totalProducts, color: "#00b894" },
-    { title: "Total Orders", value: stats.totalOrders, color: "#fdcb6e" },
-    { title: "Total Revenue", value: `$${stats.totalRevenue.toLocaleString()}`, color: "#e17055" },
+    { title: "Total Users", value: stats.totalUsers, color: "#a67c52" },
+    { title: "Total Products", value: stats.totalProducts, color: "#757561" },
+    { title: "Total Orders", value: stats.totalOrders, color: "#df8265" },
+    { title: "Total Revenue", value: `$${stats.totalRevenue.toLocaleString()}`, color: "#d15e5e" },
   ];
 
   return (

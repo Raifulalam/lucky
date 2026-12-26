@@ -1,42 +1,42 @@
 /* =========================================================
    luckyimpex4u - HOME PAGE COMPREHENSIVE STYLING
-   Aesthetic: Warm neutral theme
-   Primary: Charcoal | Background: Off-white
+   Aesthetic: Warm earth tones theme
+   Primary: Warm brown | Background: Cream
    ========================================================= */
 
 .home-page {
-    --color-background: #f7f6f1;
-    --color-light-bg: #f7f6f1;
-    --color-light-surface: #fffefa;
-    --color-light-card: #fffefa;
-    --color-light-border: #deddd5;
-    --color-surface: #fffefa;
-    --color-card: #fffefa;
-    --color-border: #deddd5;
-    --color-primary-50: #f7f6f1;
-    --color-primary-100: #eeede6;
-    --color-primary-200: #deddd5;
-    --color-primary-400: #89877f;
-    --color-primary-500: #5f5e57;
-    --color-primary-600: #34332f;
-    --color-primary-700: #292824;
-    --color-accent: #34332f;
-    --color-accent-hover: #201f1c;
-    --color-text-primary: #272722;
-    --color-text-secondary: #5f5e57;
-    --color-text-muted: #77766f;
-    --color-slate-50: #f7f6f1;
-    --color-slate-100: #eeede6;
-    --color-slate-200: #deddd5;
-    --color-slate-300: #c4c2b9;
-    --color-slate-500: #77766f;
-    --color-slate-600: #5f5e57;
-    --color-slate-700: #46453f;
-    --color-slate-800: #34332f;
-    --color-slate-900: #272722;
+    --color-background: #faf8f5;
+    --color-light-bg: #faf8f5;
+    --color-light-surface: #fffef9;
+    --color-light-card: #fffef9;
+    --color-light-border: #e2d9cd;
+    --color-surface: #fffef9;
+    --color-card: #fffef9;
+    --color-border: #e2d9cd;
+    --color-primary-50: #faf6f0;
+    --color-primary-100: #f5e6d5;
+    --color-primary-200: #ebd4b8;
+    --color-primary-400: #d4a074;
+    --color-primary-500: #c48c5c;
+    --color-primary-600: #a67c52;
+    --color-primary-700: #8b6b45;
+    --color-accent: #a67c52;
+    --color-accent-hover: #8b6b45;
+    --color-text-primary: #3e3530;
+    --color-text-secondary: #63584d;
+    --color-text-muted: #7d6e5f;
+    --color-slate-50: #faf8f5;
+    --color-slate-100: #f0ebe4;
+    --color-slate-200: #e2d9cd;
+    --color-slate-300: #cec2b2;
+    --color-slate-500: #9a8b7a;
+    --color-slate-600: #7d6e5f;
+    --color-slate-700: #63584d;
+    --color-slate-800: #4e423b;
+    --color-slate-900: #3e3530;
     --font-family-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-    background: #f7f6f1;
+    background: #faf8f5;
     color: var(--color-text-primary);
     font-family: var(--font-family-sans);
     min-height: 100vh;
@@ -95,114 +95,13 @@
     margin: var(--space-2) 0 0;
 }
 
-/* FAQ Shell */
-.home-faq-shell {
-    padding: var(--space-10) var(--space-4) var(--space-5);
-}
-
-.home-faq-inner {
-    width: min(1000px, 100%);
-    margin: 0 auto;
-    background: var(--color-surface);
-    border: var(--card-border);
-    border-radius: var(--radius-3xl);
-    padding: var(--space-9) var(--space-8);
-    box-shadow: var(--shadow-lg);
-}
-
-.faq-header-copy {
-    text-align: center;
-    max-width: 680px;
-    margin: 0 auto var(--space-7);
-}
-
-.faq-header-copy h2 {
-    font-size: clamp(var(--font-size-2xl), 3vw, var(--font-size-3xl));
-    font-weight: var(--font-weight-extrabold);
-    color: var(--color-text-primary);
-    margin: 0 0 var(--space-3);
-    letter-spacing: var(--letter-spacing-tight);
-}
-
-.faq-header-copy p {
-    font-size: var(--font-size-base);
-    color: var(--color-text-secondary);
-    margin: 0;
-    line-height: var(--line-height-relaxed);
-}
-
-.home-faq-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-}
-
-.home-faq-item {
-    border: var(--card-border);
-    border-radius: var(--radius-xl);
-    background: var(--color-slate-50);
-    padding: var(--space-4) var(--space-5);
-    transition: var(--transition-base);
-}
-
-.home-faq-item[open] {
-    background: var(--color-surface);
-    border-color: var(--color-accent);
-    box-shadow: 0 4px 16px rgba(39, 39, 34, 0.06);
-}
-
-.home-faq-item summary {
-    cursor: pointer;
-    font-weight: var(--font-weight-bold);
-    color: var(--color-text-primary);
-    font-size: var(--font-size-base);
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.home-faq-item summary::-webkit-details-marker {
-    display: none;
-}
-
-.home-faq-item summary::after {
-    content: "+";
-    font-size: var(--font-size-xl);
-    color: var(--color-accent);
-    font-weight: var(--font-weight-extrabold);
-}
-
-.home-faq-item[open] summary::after {
-    content: "−";
-}
-
-.home-faq-item p {
-    margin: var(--space-3) 0 0;
-    font-size: var(--font-size-sm);
-    color: var(--color-slate-600);
-    line-height: var(--line-height-relaxed);
-}
-
 /* Responsive adjustments */
 @media (max-width: 768px) {
     .home-main {
         padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px));
     }
 
-    .home-faq-inner {
-        padding: var(--space-6) var(--space-5);
-    }
-
     .home-brands-inner {
         padding: var(--space-5) var(--space-4);
-    }
-
-    .home-faq-item {
-        padding: var(--space-4) var(--space-4);
-    }
-
-    .home-faq-item summary {
-        font-size: var(--font-size-sm);
     }
 }

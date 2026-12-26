@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { getData, deleteData } from "../../api/api";
 import "./Products.css";
 
 const Products = () => {
@@ -12,14 +13,7 @@ const Products = () => {
 
   const fetchProducts = async () => {
     try {
-      const token = localStorage.getItem("authToken");
-      const response = await fetch("/api/products", {
-        headers: {
-          "Content-Type": "application/json",
-          ...(token && { Authorization: `Bearer ${token}` }),
-        },
-      });
-      const data = await response.json();
+      const data = await getData("/products");
       setProducts(data.products || []);
     } catch (error) {
       console.error("Error fetching products:", error);
@@ -32,14 +26,7 @@ const Products = () => {
     if (!window.confirm("Are you sure you want to delete this product?")) return;
 
     try {
-      const token = localStorage.getItem("authToken");
-      await fetch(`/api/products/${productId}`, {
-        method: "DELETE",
-        headers: {
-          "Content-Type": "application/json",
-          ...(token && { Authorization: `Bearer ${token}` }),
-        },
-      });
+      await deleteData(`/products/${productId}`);
       setProducts(products.filter((product) => product._id !== productId));
     } catch (error) {
       console.error("Error deleting product:", error);

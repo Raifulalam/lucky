@@ -12,12 +12,12 @@
 
 .users-header h2 {
   margin: 0;
-  color: #333;
+  color: var(--color-text-primary);
 }
 
 .search-input {
   padding: 10px 15px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--color-primary-200);
   border-radius: 4px;
   font-size: 0.9rem;
   width: 300px;
@@ -25,13 +25,13 @@
 
 .search-input:focus {
   outline: none;
-  border-color: #6c5ce7;
+  border-color: var(--color-primary-400);
 }
 
 .users-table-container {
   background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(62, 53, 48, 0.1);
   overflow: hidden;
 }
 
@@ -41,24 +41,24 @@
 }
 
 .users-table thead {
-  background: #f8f9fa;
+  background: var(--color-primary-50);
 }
 
 .users-table th {
   padding: 15px;
   text-align: left;
   font-weight: 600;
-  color: #333;
-  border-bottom: 2px solid #e9ecef;
+  color: var(--color-text-primary);
+  border-bottom: 2px solid var(--color-primary-200);
 }
 
 .users-table td {
   padding: 15px;
-  border-bottom: 1px solid #e9ecef;
+  border-bottom: 1px solid var(--color-primary-200);
 }
 
 .users-table tbody tr:hover {
-  background: #f8f9fa;
+  background: var(--color-primary-50);
 }
 
 .role-badge {
@@ -70,12 +70,12 @@
 }
 
 .role-badge.admin {
-  background: #6c5ce7;
+  background: var(--color-primary-600);
   color: white;
 }
 
 .role-badge.user {
-  background: #00b894;
+  background: var(--color-emerald-600);
   color: white;
 }
 
@@ -88,18 +88,18 @@
 }
 
 .status-badge.active {
-  background: #00b894;
+  background: var(--color-emerald-600);
   color: white;
 }
 
 .status-badge.inactive {
-  background: #636e72;
+  background: var(--color-slate-600);
   color: white;
 }
 
 .delete-btn {
   padding: 6px 12px;
-  background: #e74c3c;
+  background: var(--color-red-600);
   color: white;
   border: none;
   border-radius: 4px;
@@ -109,12 +109,12 @@
 }
 
 .delete-btn:hover {
-  background: #c0392b;
+  background: var(--color-red-700);
 }
 
 .no-data {
   text-align: center;
-  color: #999;
+  color: var(--color-text-muted);
   font-style: italic;
   padding: 30px;
 }
@@ -122,6 +122,115 @@
 .loading {
   text-align: center;
   padding: 50px;
-  color: #666;
+  color: var(--color-text-secondary);
   font-size: 1.1rem;
+}
+
+/* Tablet Responsive */
+@media (max-width: 1024px) {
+  .users-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+
+  .users-table th,
+  .users-table td {
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Mobile Responsive - Card Layout */
+@media (max-width: 768px) {
+  .users-header h2 {
+    font-size: 1.25rem;
+  }
+
+  .users-table {
+    display: none;
+  }
+
+  .users-table-container {
+    display: block;
+    overflow: visible;
+  }
+
+  .users-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .user-card {
+    background: white;
+    border-radius: 6px;
+    padding: 15px;
+    box-shadow: 0 1px 3px rgba(62, 53, 48, 0.1);
+    border: 1px solid var(--color-primary-200);
+  }
+
+  .user-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-primary-200);
+  }
+
+  .user-card-name {
+    font-weight: 600;
+    color: var(--color-text-primary);
+    font-size: 1rem;
+  }
+
+  .user-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .user-card-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+  }
+
+  .user-card-label {
+    color: var(--color-text-secondary);
+  }
+
+  .user-card-value {
+    color: var(--color-text-primary);
+    font-weight: 500;
+  }
+
+  .user-card-actions {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-primary-200);
+  }
+
+  .delete-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-card {
+    padding: 12px;
+  }
+
+  .user-card-header {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+  }
+
+  .user-card-name {
+    font-size: 0.9rem;
+  }
 }
