@@ -53,29 +53,7 @@ const PRODUCT_HERO_SLIDES = [
     },
 ];
 
-const SHOWCASE_TRIO_CATEGORIES = [
-    {
-        slug: "KitchenAppliances",
-        title: "Kitchen Appliances",
-        subtitle: "Mixers, Microwaves & Induction",
-        image: "https://images.unsplash.com/photo-1588854337236-6889d631faa8?auto=format&fit=crop&w=800&q=80",
-        fallback: "/guest1.jpg",
-    },
-    {
-        slug: "AirConditioners",
-        title: "Air Conditioners",
-        subtitle: "Inverter & Split Cooling",
-        image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80",
-        fallback: "/guest2.jpg",
-    },
-    {
-        slug: "Refrigerators",
-        title: "Refrigerators",
-        subtitle: "Single & Double Door Frost-Free",
-        image: "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=800&q=80",
-        fallback: "/guest3.jpg",
-    },
-];
+
 
 const PRODUCT_PAGE_BANNERS = [
     {
@@ -800,7 +778,7 @@ const addProductToQueries = useCallback(
     }, []);
 
     const activeHeroSlide = PRODUCT_HERO_SLIDES[currentSlide % PRODUCT_HERO_SLIDES.length];
-    const showcaseProducts = sortedProducts.slice(0, 3);
+   
 
     // IntersectionObserver scroll setup
     const autoLoadTriggerRef = useCallback(
