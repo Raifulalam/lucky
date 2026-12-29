@@ -6,7 +6,6 @@ import Header from "../../Components/Header";
 import Footer from "../../Components/Footer";
 import { useCartDispatch } from "../../Components/CreateReducer";
 import { useNotification } from "../../Components/NotificationContext";
-import useGoBack from "../../hooks/useGoback";
 import { getData } from "../../api/api";
 import { useQuery } from "@tanstack/react-query";
 import PageSeo from "../../Components/PageSeo";
@@ -84,7 +83,6 @@ const ProductDetails = () => {
     const navigate = useNavigate();
     const dispatch = useCartDispatch();
     const { addNotification } = useNotification();
-    const goBack = useGoBack();
     const [activeTab, setActiveTab] = useState("detail");
     const [selectedSize, setSelectedSize] = useState("");
 
@@ -320,7 +318,7 @@ const ProductDetails = () => {
                                     <option value="XL">XL</option>
                                 </select>
                             </div>
-                            <a href="#" className="size-guide-link">SIZE GUIDE</a>
+                            <button type="button" className="size-guide-link">SIZE GUIDE</button>
                         </div>
 
                         {/* Actions */}
@@ -341,7 +339,7 @@ const ProductDetails = () => {
                         <div className="delivery-estimate">
                             <Package size={18} />
                             <span>Delivery within 3-5 business days</span>
-                            <a href="#" className="terms-link">Read Terms and Conditions</a>
+                            <button type="button" className="terms-link">Read Terms and Conditions</button>
                         </div>
 
                         {/* Features */}
