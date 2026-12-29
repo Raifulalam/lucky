@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, BadgePercent, ShieldCheck, ShoppingCart, Truck } from "lucide-react";
+import { Star, Heart, ChevronRight, Package, Truck, Shield, RotateCcw } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import Header from "../../Components/Header";
 import Footer from "../../Components/Footer";
@@ -16,7 +16,6 @@ import { trackAddToCart, trackViewItem } from "../../Components/GoogleAnalytics"
 import { toTitleCase } from "../../seo/siteConfig";
 import "./Details.css";
 
-// Helper to generate SEO-optimized product title
 const generateProductTitle = (product) => {
     if (!product) return "Product Details | Lucky Impex";
 
@@ -26,7 +25,6 @@ const generateProductTitle = (product) => {
     const model = product.model || "";
     const name = product.name || "";
 
-    // Build title parts in priority order
     const parts = [];
     if (brand) parts.push(brand);
     if (capacity) parts.push(capacity);
@@ -36,13 +34,11 @@ const generateProductTitle = (product) => {
     let base = parts.length > 0 ? parts.join(" ") : name;
     const suffix = " Price in Nepal | Lucky Impex";
 
-    // Trim to ~60 characters, keeping brand and model if possible
     const maxLength = 60 - suffix.length;
     if (base.length <= maxLength) {
         return `${base}${suffix}`;
     }
 
-    // If too long, truncate but keep brand and model
     const brandAndModel = [brand, model].filter(Boolean).join(" ");
     if (brandAndModel && brandAndModel.length <= maxLength) {
         return `${brandAndModel}${suffix}`;
@@ -51,7 +47,6 @@ const generateProductTitle = (product) => {
     return `${base.slice(0, maxLength - 3)}...${suffix}`;
 };
 
-// Helper to generate SEO-optimized product description
 const generateProductDescription = (product) => {
     if (!product) return "Buy from Lucky Impex, Birgunj.";
 
@@ -74,7 +69,6 @@ const generateProductDescription = (product) => {
 
     description += " EMI/0% down payment available.";
 
-    // Trim to ~155 characters
     if (description.length > 155) {
         description = description.slice(0, 152) + "...";
     }
@@ -82,7 +76,7 @@ const generateProductDescription = (product) => {
     return description;
 };
 
-const formatCurrency = (value) => `Rs ${Number(value || 0).toFixed(0)}`;
+const formatCurrency = (value) => `Rs ${Number(value || 0).toLocaleString()}`;
 const getProductImage = (product) => product?.images?.[0] || product?.image || "/lucky-logo.png";
 
 const ProductDetails = () => {
@@ -91,6 +85,8 @@ const ProductDetails = () => {
     const dispatch = useCartDispatch();
     const { addNotification } = useNotification();
     const goBack = useGoBack();
+    const [activeTab, setActiveTab] = useState("detail");
+    const [selectedSize, setSelectedSize] = useState("");
 
     const queryKey = ["product-details", id];
 
@@ -115,7 +111,6 @@ const ProductDetails = () => {
         staleTime: 5 * 60 * 1000,
     });
 
-    // Redirect from MongoDB ID to slug if accessed via ID
     useEffect(() => {
         if (productData?.slug && /^[0-9a-fA-F]{24}$/.test(id)) {
             navigate(`/product/${productData.slug}`, { replace: true });
@@ -193,7 +188,6 @@ const ProductDetails = () => {
         { label: productData?.name || "Product" },
     ];
 
-    // Ensure canonical always uses slug, never ID
     const canonicalSlug = productData?.slug || id;
 
     return (
@@ -212,15 +206,12 @@ const ProductDetails = () => {
             <Breadcrumbs items={breadcrumbs} />
 
             <main className="product-detail-container">
-                <button className="details-back-btn" onClick={goBack}>
-                    <ArrowLeft size={18} /> Back
-                </button>
-
-                <section className="product-details-content">
-                    <div className="product-visual-card">
-                        <div className="product-image-frame">
+                <div className="product-detail-wrapper">
+                    {/* Left Side - Product Images */}
+                    <div className="product-visual-section">
+                        <div className="main-image-container">
                             <img
-                                className="details-product-image"
+                                className="main-product-image"
                                 src={imageUrl}
                                 alt={productData?.name || "Product image"}
                                 loading="eager"
@@ -232,87 +223,238 @@ const ProductDetails = () => {
                                 }}
                             />
                             {savings && (
-                                <span className="details-savings-badge">
-                                    Save {formatCurrency(savings.amount)}
-                                </span>
-                            )}
-                        </div>
-                        <div className="details-support-strip">
-                            <div><Truck size={18} /> Free delivery in Birgunj</div>
-                            <div><ShieldCheck size={18} /> 1 year manufacturer warranty</div>
-                        </div>
-                    </div>
-
-                    <div className="details-product-info-container">
-                        <span className="details-kicker">{productData.brand || "Lucky Impex"}</span>
-                        <h1>{productData.brand && productData.model ? `${productData.brand} ${productData.model}` : productData.name}</h1>
-                        <p className="details-subcopy">
-                            {productData.description || "Product information available from Lucky Impex."}
-                        </p>
-
-                        <div className="details-price-panel">
-                            <div className="details-current-price">{formatCurrency(productData.price)}</div>
-                            <div className="details-mrp">MRP {formatCurrency(productData.mrp)}</div>
-                            {savings && (
-                                <div className="details-discount-note">
-                                    <BadgePercent size={16} /> {savings.percent}% off on listed MRP
+                                <div className="discount-badge">
+                                    {savings.percent}% OFF
                                 </div>
                             )}
                         </div>
-
-                        <div className="details-status-row">
-                            <span className={`stock-pill ${isOutOfStock ? "out" : "in"}`}>
-                                {isOutOfStock ? "Out of stock" : `In stock${productData.stock ? ` (${productData.stock})` : ""}`}
-                            </span>
-                            <span className="category-pill">{productData.category || "General"}</span>
-                        </div>
-
-                        <div className="details-spec-grid">
-                            <div className="detail-spec-card">
-                                <span>Model</span>
-                                <strong>{productData.model || "N/A"}</strong>
-                            </div>
-                            <div className="detail-spec-card">
-                                <span>Brand</span>
-                                <strong>{productData.brand || "N/A"}</strong>
-                            </div>
-                            <div className="detail-spec-card">
-                                <span>Capacity / Size</span>
-                                <strong>{productData.capacity || "N/A"}</strong>
-                            </div>
-                            <div className="detail-spec-card">
-                                <span>Category</span>
-                                <strong>{productData.category || "N/A"}</strong>
+                        <div className="product-variations">
+                            <span className="variations-label">OTHER VARIATIONS</span>
+                            <div className="variation-thumbnails">
+                                <div className="variation-thumb active">
+                                    <img src={imageUrl} alt="Variation 1" />
+                                </div>
+                                <div className="variation-thumb">
+                                    <img src={imageUrl} alt="Variation 2" />
+                                </div>
+                                <div className="variation-thumb">
+                                    <img src={imageUrl} alt="Variation 3" />
+                                </div>
                             </div>
                         </div>
-
-                        <div className="details-actions">
-                            <button className="details-primary-btn" onClick={handleAddToCart} disabled={isOutOfStock}>
-                                <ShoppingCart size={18} />
-                                {isOutOfStock ? "Unavailable" : "Add to Cart"}
-                            </button>
-                            <a
-                                href={`https://wa.me/9779802594022?text=${encodeURIComponent(
-                                    `Namaste Lucky Impex! 🙏 I have an inquiry about ${productData.name} (Brand: ${productData.brand || "Lucky Impex"}, Model: ${productData.model || "N/A"}, Price: ${formatCurrency(productData.price)}). Is this available?`
-                                )}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="details-whatsapp-btn"
-                            >
-                                <FaWhatsapp size={19} />
-                                Inquire on WhatsApp
-                            </a>
-                            <button className="details-secondary-btn" onClick={() => navigate("/products")}>
-                                Explore More Products
-                            </button>
-                        </div>
-
-                        <section className="details-description-card">
-                            <h2>Product overview</h2>
-                            <p>{productData.description || "Detailed description not available."}</p>
-                        </section>
                     </div>
-                </section>
+
+                    {/* Right Side - Product Info */}
+                    <div className="product-info-section">
+                        {/* Breadcrumbs */}
+                        <div className="product-breadcrumbs">
+                            <span>{productData?.brand?.toUpperCase() || "BRAND"}</span>
+                            <ChevronRight size={14} />
+                            <span>{productData?.category?.toUpperCase() || "CATEGORY"}</span>
+                            <ChevronRight size={14} />
+                            <span>{productData?.model?.toUpperCase() || "MODEL"}</span>
+                        </div>
+
+                        {/* Product Code */}
+                        <div className="product-code">
+                            CODE: {productData?._id?.slice(-8).toUpperCase() || "N/A"}
+                        </div>
+
+                        {/* Product Name */}
+                        <h1 className="product-title">
+                            {productData?.name || "Product Name"}
+                        </h1>
+
+                        {/* Price */}
+                        <div className="price-section">
+                            <span className="current-price">{formatCurrency(productData.price)}</span>
+                            {productData.mrp && (
+                                <span className="original-price">{formatCurrency(productData.mrp)}</span>
+                            )}
+                        </div>
+
+                        {/* Rating */}
+                        <div className="rating-section">
+                            <div className="stars">
+                                {[1, 2, 3, 4, 5].map((star) => (
+                                    <Star
+                                        key={star}
+                                        size={18}
+                                        className="star filled"
+                                        fill="currentColor"
+                                    />
+                                ))}
+                            </div>
+                            <span className="review-count">17 reviews</span>
+                        </div>
+
+                        {/* Description */}
+                        <p className="product-description">
+                            {productData.description || "Product description not available."}
+                        </p>
+
+                        {/* Size Selection */}
+                        <div className="size-selection">
+                            <div className="size-row">
+                                <label>UK</label>
+                                <select className="size-select">
+                                    <option>Select</option>
+                                    <option>6</option>
+                                    <option>7</option>
+                                    <option>8</option>
+                                    <option>9</option>
+                                    <option>10</option>
+                                </select>
+                            </div>
+                            <div className="size-row">
+                                <label>SIZE</label>
+                                <select 
+                                    className="size-select"
+                                    value={selectedSize}
+                                    onChange={(e) => setSelectedSize(e.target.value)}
+                                >
+                                    <option value="">Select Size</option>
+                                    <option value="S">S</option>
+                                    <option value="M">M</option>
+                                    <option value="L">L</option>
+                                    <option value="XL">XL</option>
+                                </select>
+                            </div>
+                            <a href="#" className="size-guide-link">SIZE GUIDE</a>
+                        </div>
+
+                        {/* Actions */}
+                        <div className="product-actions">
+                            <button 
+                                className="add-to-cart-btn" 
+                                onClick={handleAddToCart}
+                                disabled={isOutOfStock}
+                            >
+                                ADD TO CART
+                            </button>
+                            <button className="wishlist-btn">
+                                <Heart size={20} />
+                            </button>
+                        </div>
+
+                        {/* Delivery Estimate */}
+                        <div className="delivery-estimate">
+                            <Package size={18} />
+                            <span>Delivery within 3-5 business days</span>
+                            <a href="#" className="terms-link">Read Terms and Conditions</a>
+                        </div>
+
+                        {/* Features */}
+                        <div className="product-features">
+                            <div className="feature-item">
+                                <Truck size={20} />
+                                <span>Free Delivery in Birgunj</span>
+                            </div>
+                            <div className="feature-item">
+                                <Shield size={20} />
+                                <span>1 Year Warranty</span>
+                            </div>
+                            <div className="feature-item">
+                                <RotateCcw size={20} />
+                                <span>7 Days Return Policy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Tabs Section */}
+                <div className="product-tabs-section">
+                    <div className="tabs-header">
+                        <button 
+                            className={`tab-btn ${activeTab === "detail" ? "active" : ""}`}
+                            onClick={() => setActiveTab("detail")}
+                        >
+                            DETAIL
+                        </button>
+                        <button 
+                            className={`tab-btn ${activeTab === "size" ? "active" : ""}`}
+                            onClick={() => setActiveTab("size")}
+                        >
+                            SIZE DETAIL
+                        </button>
+                        <button 
+                            className={`tab-btn ${activeTab === "return" ? "active" : ""}`}
+                            onClick={() => setActiveTab("return")}
+                        >
+                            RETURN POLICY
+                        </button>
+                        <button 
+                            className={`tab-btn ${activeTab === "delivery" ? "active" : ""}`}
+                            onClick={() => setActiveTab("delivery")}
+                        >
+                            DELIVERY INFO
+                        </button>
+                    </div>
+
+                    <div className="tab-content">
+                        {activeTab === "detail" && (
+                            <div className="spec-table">
+                                <div className="spec-row">
+                                    <span className="spec-label">SKU</span>
+                                    <span className="spec-value">{productData?._id?.slice(-8).toUpperCase() || "N/A"}</span>
+                                </div>
+                                <div className="spec-row">
+                                    <span className="spec-label">Brand</span>
+                                    <span className="spec-value">{productData?.brand || "N/A"}</span>
+                                </div>
+                                <div className="spec-row">
+                                    <span className="spec-label">Model</span>
+                                    <span className="spec-value">{productData?.model || "N/A"}</span>
+                                </div>
+                                <div className="spec-row">
+                                    <span className="spec-label">Category</span>
+                                    <span className="spec-value">{productData?.category || "N/A"}</span>
+                                </div>
+                                <div className="spec-row">
+                                    <span className="spec-label">Capacity</span>
+                                    <span className="spec-value">{productData?.capacity || "N/A"}</span>
+                                </div>
+                                <div className="spec-row">
+                                    <span className="spec-label">Stock</span>
+                                    <span className="spec-value">{productData?.stock || "0"}</span>
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === "size" && (
+                            <div className="tab-text">
+                                <p>Size guide information will be displayed here.</p>
+                            </div>
+                        )}
+
+                        {activeTab === "return" && (
+                            <div className="tab-text">
+                                <p>Return policy information will be displayed here.</p>
+                            </div>
+                        )}
+
+                        {activeTab === "delivery" && (
+                            <div className="tab-text">
+                                <p>Delivery information will be displayed here.</p>
+                            </div>
+                        )}
+                    </div>
+                </div>
+
+                {/* WhatsApp Inquiry */}
+                <div className="whatsapp-section">
+                    <a
+                        href={`https://wa.me/9779802594022?text=${encodeURIComponent(
+                            `Namaste Lucky Impex! 🙏 I have an inquiry about ${productData.name} (Brand: ${productData.brand || "Lucky Impex"}, Model: ${productData.model || "N/A"}, Price: ${formatCurrency(productData.price)}). Is this available?`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="whatsapp-btn"
+                    >
+                        <FaWhatsapp size={24} />
+                        <span>Inquire on WhatsApp</span>
+                    </a>
+                </div>
             </main>
 
             <Footer />
