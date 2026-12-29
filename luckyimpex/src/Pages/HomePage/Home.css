@@ -1,44 +1,12 @@
 /* =========================================================
-   luckyimpex4u - HOME PAGE COMPREHENSIVE STYLING
-   Aesthetic: Warm earth tones theme
-   Primary: Warm brown | Background: Cream
+   luckyimpex4u - CLEAN MODERN HOME PAGE
+   Minimal, Professional & Natural
    ========================================================= */
 
 .home-page {
-    --color-background: #faf8f5;
-    --color-light-bg: #faf8f5;
-    --color-light-surface: #fffef9;
-    --color-light-card: #fffef9;
-    --color-light-border: #e2d9cd;
-    --color-surface: #fffef9;
-    --color-card: #fffef9;
-    --color-border: #e2d9cd;
-    --color-primary-50: #faf6f0;
-    --color-primary-100: #f5e6d5;
-    --color-primary-200: #ebd4b8;
-    --color-primary-400: #d4a074;
-    --color-primary-500: #c48c5c;
-    --color-primary-600: #a67c52;
-    --color-primary-700: #8b6b45;
-    --color-accent: #a67c52;
-    --color-accent-hover: #8b6b45;
-    --color-text-primary: #3e3530;
-    --color-text-secondary: #63584d;
-    --color-text-muted: #7d6e5f;
-    --color-slate-50: #faf8f5;
-    --color-slate-100: #f0ebe4;
-    --color-slate-200: #e2d9cd;
-    --color-slate-300: #cec2b2;
-    --color-slate-500: #9a8b7a;
-    --color-slate-600: #7d6e5f;
-    --color-slate-700: #63584d;
-    --color-slate-800: #4e423b;
-    --color-slate-900: #3e3530;
-    --font-family-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-
-    background: #faf8f5;
-    color: var(--color-text-primary);
-    font-family: var(--font-family-sans);
+    background: #ffffff;
+    color: #1a1a1a;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -47,61 +15,288 @@
 .home-main {
     display: flex;
     flex-direction: column;
-    gap: var(--space-5);
-    padding-bottom: var(--space-8);
+    gap: 0;
 }
 
-/* Section Pill Utility */
-.section-pill {
-    display: inline-flex;
+/* Hero Section */
+.home-hero-section {
+    padding: 80px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #faf9f6 0%, #f5f3ef 100%);
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero-title {
+    font-size: 48px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 16px 0;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 18px;
+    color: #666;
+    margin: 0 0 32px 0;
+    line-height: 1.6;
+}
+
+.hero-cta {
+    display: inline-block;
+    padding: 14px 32px;
+    background: #171717;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.hero-cta:hover {
+    background: #000;
+}
+
+/* Categories Section */
+.home-categories-shell {
+    padding: 80px 20px;
+    background: white;
+    position: relative;
+    z-index: 1;
+}
+
+.home-categories-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.categories-header {
+    text-align: center;
+    margin-bottom: 48px;
+    position: relative;
+    z-index: 10;
+}
+
+.categories-header h2 {
+    font-size: 32px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 12px 0;
+    letter-spacing: -0.5px;
+    position: relative;
+    z-index: 10;
+}
+
+.categories-header p {
+    font-size: 16px;
+    color: #666;
+    margin: 0;
+    position: relative;
+    z-index: 10;
+}
+
+/* Trust Badges */
+.trust-badges-wrapper {
+    padding: 60px 20px;
+    background: #faf9f6;
+    border-top: 1px solid #e5e5e5;
+    border-bottom: 1px solid #e5e5e5;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.trust-badges-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+}
+
+.trust-item {
+    display: flex;
     align-items: center;
-    gap: var(--space-2);
-    background: var(--color-primary-50);
-    color: var(--color-primary-600);
-    border: 1px solid var(--color-primary-200);
-    padding: var(--space-1) var(--space-3);
-    border-radius: var(--radius-full);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-bold);
-    text-transform: uppercase;
-    letter-spacing: var(--letter-spacing-wider);
-    margin-bottom: var(--space-3);
+    gap: 12px;
 }
 
-/* Brands Shell */
+.trust-icon {
+    width: 32px;
+    height: 32px;
+    color: #1a1a1a;
+}
+
+.trust-text h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 4px 0;
+}
+
+.trust-text p {
+    font-size: 13px;
+    color: #666;
+    margin: 0;
+}
+
+/* Products Section */
+.home-products-shell {
+    padding: 80px 20px;
+    background: white;
+}
+
+.home-products-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.products-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.products-header h2 {
+    font-size: 32px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 12px 0;
+    letter-spacing: -0.5px;
+}
+
+.products-header p {
+    font-size: 16px;
+    color: #666;
+    margin: 0;
+}
+
+/* Brands Section */
 .home-brands-shell {
-    padding: var(--space-8) var(--space-4) var(--space-3);
+    padding: 80px 20px;
+    background: #1a1a1a;
+    color: white;
 }
 
 .home-brands-inner {
-    width: min(var(--container-2xl), 100%);
+    max-width: 1200px;
     margin: 0 auto;
-    background: var(--color-surface);
-    border: var(--card-border);
-    border-radius: var(--radius-3xl);
-    padding: var(--space-8) var(--space-6);
-    box-shadow: var(--card-shadow);
-}
-
-.brands-title-row {
     text-align: center;
-    margin-bottom: var(--space-6);
 }
 
-.brands-title-row h3 {
-    font-size: var(--font-size-xl);
-    font-weight: var(--font-weight-extrabold);
-    color: var(--color-text-primary);
-    margin: var(--space-2) 0 0;
+.brands-header h3 {
+    font-size: 24px;
+    font-weight: 600;
+    color: white;
+    margin: 0 0 32px 0;
 }
 
-/* Responsive adjustments */
+/* Contact Section */
+.home-contact-shell {
+    padding: 80px 20px;
+    background: #faf9f6;
+}
+
+.home-contact-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.contact-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.contact-header h2 {
+    font-size: 32px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 12px 0;
+    letter-spacing: -0.5px;
+}
+
+.contact-header p {
+    font-size: 16px;
+    color: #666;
+    margin: 0;
+}
+
+.contact-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+}
+
+.contact-info-card {
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.contact-info-card:hover {
+    border-color: #1a1a1a;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.contact-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+}
+
+.contact-info-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 8px 0;
+}
+
+.contact-info-card p {
+    font-size: 14px;
+    color: #666;
+    margin: 0 0 4px 0;
+    line-height: 1.5;
+}
+
+/* Responsive */
 @media (max-width: 768px) {
-    .home-main {
-        padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+    .home-hero-section {
+        padding: 60px 20px;
     }
 
-    .home-brands-inner {
-        padding: var(--space-5) var(--space-4);
+    .hero-title {
+        font-size: 32px;
+    }
+
+    .hero-subtitle {
+        font-size: 16px;
+    }
+
+    .home-categories-shell,
+    .home-products-shell,
+    .home-brands-shell,
+    .home-contact-shell {
+        padding: 60px 20px;
+    }
+
+    .categories-header h2,
+    .products-header h2,
+    .contact-header h2 {
+        font-size: 24px;
+    }
+
+    .trust-badges-inner {
+        gap: 24px;
+    }
+
+    .contact-info-grid {
+        grid-template-columns: 1fr;
     }
 }

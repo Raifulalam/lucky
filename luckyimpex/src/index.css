@@ -34,8 +34,28 @@ textarea {
   font: inherit;
 }
 
+/* Global button styles */
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Global link styles */
 a {
-  color: inherit;
+  color: #171717;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: #000;
 }
 
 #root {

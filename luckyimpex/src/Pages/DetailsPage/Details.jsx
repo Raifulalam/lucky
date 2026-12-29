@@ -238,9 +238,8 @@ const ProductDetails = () => {
                             )}
                         </div>
                         <div className="details-support-strip">
-                            <div><Truck size={18} /> Delivery support available</div>
-                            <div><ShieldCheck size={18} /> Store-backed product guidance</div>
-                            <div><PackageCheck size={18} /> Category-ready buying help</div>
+                            <div><Truck size={18} /> Free delivery in Birgunj</div>
+                            <div><ShieldCheck size={18} /> 1 year manufacturer warranty</div>
                         </div>
                     </div>
 

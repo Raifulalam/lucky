@@ -1,21 +1,9 @@
-import React, { useState, useRef, useEffect } from "react";
-
-import {
-
-    Building2,
-    CheckCircle,
-    ChevronLeft,
-    ChevronRight,
-    FileText,
-
-    ShoppingCart,
-    Zap
-} from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { Building2, CheckCircle, FileText, ShoppingCart } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useWholesale } from "../../Components/WholesaleContext";
 import { useCartDispatch } from "../../Components/CreateReducer";
 import { getData } from "../../api/api";
-
 import "./ProductListingSection.css";
 
 const PROMOTIONAL_BANNERS = [
@@ -41,13 +29,11 @@ const ProductListingSection = () => {
     const { isWholesale, openRfqModal, currency } = useWholesale();
     const cartDispatch = useCartDispatch();
     const [addedId, setAddedId] = useState(null);
-    const scrollContainerRef = useRef(null);
     const [products, setProducts] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState(null);
     const [attempt, setAttempt] = useState(0);
 
-    // Fetch featured products from backend
     useEffect(() => {
         const fetchFeaturedProducts = async () => {
             try {
@@ -58,7 +44,6 @@ const ProductListingSection = () => {
                     throw new Error("Product response did not contain a products array.");
                 }
 
-                // Transform backend data to match component format.
                 const transformedProducts = data.products
                     .filter((product) => product && typeof product === "object")
                     .map((product, index) => ({
@@ -71,7 +56,6 @@ const ProductListingSection = () => {
                         image: product.images?.[0] || product.image || '',
                         fallback: '/lucky-logo.png',
                         retail: {
-                            // Only real MRP and a real saving are shown; nothing is estimated.
                             mrp: Number(product.mrp) > Number(product.price) ? Number(product.mrp) : 0,
                             price: Number(product.price) || 0,
                             discount: Number(product.mrp) > Number(product.price) && Number(product.price) > 0
@@ -82,7 +66,6 @@ const ProductListingSection = () => {
                 setProducts(transformedProducts);
             } catch (err) {
                 console.error('Failed to fetch featured products:', err);
-                // Technical details stay in the console; customers get a friendly message.
                 setError('unavailable');
             } finally {
                 setIsLoading(false);
@@ -94,16 +77,14 @@ const ProductListingSection = () => {
 
     const filteredProducts = products;
 
-    // Function to intersperse banners between products (like Flipkart)
     const getProductsWithBanners = () => {
         const items = [];
-        const bannerInterval = 6; // Insert banner after every 6 products
+        const bannerInterval = 6;
         let bannerIndex = 0;
 
         filteredProducts.forEach((product, index) => {
             items.push({ type: 'product', data: product });
 
-            // Insert banner after every bannerInterval products
             if ((index + 1) % bannerInterval === 0 && bannerIndex < PROMOTIONAL_BANNERS.length) {
                 items.push({ type: 'banner', data: PROMOTIONAL_BANNERS[bannerIndex] });
                 bannerIndex++;
@@ -114,18 +95,6 @@ const ProductListingSection = () => {
     };
 
     const itemsWithBanners = getProductsWithBanners();
-
-    const scrollLeft = () => {
-        if (scrollContainerRef.current) {
-            scrollContainerRef.current.scrollBy({ left: -320, behavior: "smooth" });
-        }
-    };
-
-    const scrollRight = () => {
-        if (scrollContainerRef.current) {
-            scrollContainerRef.current.scrollBy({ left: 320, behavior: "smooth" });
-        }
-    };
 
     const formatPrice = (amount) => {
         if (currency === "USD") {
@@ -155,17 +124,6 @@ const ProductListingSection = () => {
         return (
             <section className="product-listing-section" aria-label="Featured appliances and electronics">
                 <div className="product-listing-inner">
-                    <div className="product-section-top">
-                        <div className="product-title-group">
-                            <div className="mode-indicator-pill">
-                                {isWholesale ? <Building2 size={13} /> : <Zap size={13} />}
-                                <span>{isWholesale ? "Wholesale Dealer Rates Active" : "Retail & In-Store Prices"}</span>
-                            </div>
-                            <h2 className="section-title">
-                                {isWholesale ? "Bulk Electronics & Container Specials" : "Featured Appliances & Electronics"}
-                            </h2>
-                        </div>
-                    </div>
                     <div className="loading-state">
                         <div className="loading-spinner"></div>
                         <p>Loading featured products...</p>
@@ -179,17 +137,6 @@ const ProductListingSection = () => {
         return (
             <section className="product-listing-section" aria-label="Featured appliances and electronics">
                 <div className="product-listing-inner">
-                    <div className="product-section-top">
-                        <div className="product-title-group">
-                            <div className="mode-indicator-pill">
-                                {isWholesale ? <Building2 size={13} /> : <Zap size={13} />}
-                                <span>{isWholesale ? "Wholesale Dealer Rates Active" : "Retail & In-Store Prices"}</span>
-                            </div>
-                            <h2 className="section-title">
-                                {isWholesale ? "Bulk Electronics & Container Specials" : "Featured Appliances & Electronics"}
-                            </h2>
-                        </div>
-                    </div>
                     <div className="error-state">
                         <p>We could not load our products right now. Please try again, or contact us and we will help you directly.</p>
                         <button type="button" onClick={() => setAttempt((n) => n + 1)}>Try again</button>
@@ -206,52 +153,7 @@ const ProductListingSection = () => {
     return (
         <section className="product-listing-section" aria-label="Featured appliances and electronics">
             <div className="product-listing-inner">
-                {/* Header with Tabs & Mode Indicator */}
-                <div className="product-section-top">
-                    <div className="product-title-group">
-                        <div className="mode-indicator-pill">
-                            {isWholesale ? <Building2 size={13} /> : <Zap size={13} />}
-                            <span>{isWholesale ? "Wholesale Dealer Rates Active" : "Retail & In-Store Prices"}</span>
-                        </div>
-                        <h2 className="section-title">
-                            {isWholesale ? "Bulk Electronics & Container Specials" : "Featured Appliances & Electronics"}
-                        </h2>
-                        <p className="section-desc">
-                            {isWholesale
-                                ? "Wholesale pricing is quoted per order. Send us a quote request with the models and quantities you need."
-                                : "Current prices and availability from the Lucky Impex showroom in Birgunj. Authorized dealer for LG, Samsung, Whirlpool, Haier, CG, Bajaj, Yasuda & more."}
-                        </p>
-                    </div>
-
-                    {/* Filter Tabs & Scroll Controls */}
-                    <div className="tabs-and-controls">
-                        <div className="filter-tabs-pills">
-                            <span className="filter-tab active">Latest Products</span>
-                        </div>
-
-                        <div className="scroll-arrows-desktop">
-                            <button
-                                type="button"
-                                onClick={scrollLeft}
-                                className="arrow-btn"
-                                aria-label="Scroll left"
-                            >
-                                <ChevronLeft size={20} />
-                            </button>
-                            <button
-                                type="button"
-                                onClick={scrollRight}
-                                className="arrow-btn"
-                                aria-label="Scroll right"
-                            >
-                                <ChevronRight size={20} />
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Hybrid Products Grid / Horizontal Scroll Track with Banners */}
-                <div className="products-scroll-track" ref={scrollContainerRef}>
+                <div className="products-scroll-track">
                     {itemsWithBanners.map((item, index) => {
                         if (item.type === "banner") {
                             const banner = item.data;
@@ -278,7 +180,6 @@ const ProductListingSection = () => {
                         const product = item.data;
                         return (
                             <article key={product.id || index} className="hybrid-product-card">
-                                {/* Card Image Wrap */}
                                 <div className="prod-img-box">
                                     <img
                                         src={product.image}
@@ -291,7 +192,6 @@ const ProductListingSection = () => {
                                         className="prod-img"
                                     />
 
-                                    {/* Stock & Mode Badges */}
                                     <div className="prod-badges-row">
                                         {product.inStock && (
                                             <span className="stock-badge">
@@ -306,7 +206,6 @@ const ProductListingSection = () => {
                                     </div>
                                 </div>
 
-                                {/* Card Content */}
                                 <div className="prod-card-body">
                                     <div className="prod-meta-row">
                                         <span className="prod-brand">{product.brand}</span>
@@ -318,29 +217,25 @@ const ProductListingSection = () => {
                                         </Link>
                                     </h3>
 
-                                    {/* PRICE (real catalogue price; wholesale is quoted, never estimated) */}
                                     <div className="prod-pricing-block">
-                                        <div className="retail-price-wrap">
-                                            <div className="price-main-row">
-                                                <span className="price-current">
-                                                    {product.retail.price > 0 ? formatPrice(product.retail.price) : "Ask for price"}
+                                        <div className="price-main-row">
+                                            <span className="price-current">
+                                                {product.retail.price > 0 ? formatPrice(product.retail.price) : "Ask for price"}
+                                            </span>
+                                            {product.retail.mrp > 0 && (
+                                                <span className="price-mrp">
+                                                    {formatPrice(product.retail.mrp)}
                                                 </span>
-                                                {product.retail.mrp > 0 && (
-                                                    <span className="price-mrp">
-                                                        {formatPrice(product.retail.mrp)}
-                                                    </span>
-                                                )}
-                                            </div>
-                                            {isWholesale && (
-                                                <div className="bulk-tiered-info">
-                                                    <Building2 size={12} />
-                                                    <span>Wholesale rate on request</span>
-                                                </div>
                                             )}
                                         </div>
+                                        {isWholesale && (
+                                            <div className="bulk-tiered-info">
+                                                <Building2 size={12} />
+                                                <span>Wholesale rate on request</span>
+                                            </div>
+                                        )}
                                     </div>
 
-                                    {/* ACTION BUTTONS */}
                                     <div className="prod-card-actions">
                                         <button
                                             type="button"
@@ -365,11 +260,6 @@ const ProductListingSection = () => {
                             </article>
                         );
                     })}
-                </div>
-
-                {/* Mobile Swipe Hint */}
-                <div className="mobile-scroll-hint">
-                    <span>← Swipe to explore more models →</span>
                 </div>
             </div>
         </section>

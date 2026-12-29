@@ -2,12 +2,9 @@ import React, { useContext, useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
     ArrowRight,
-    BadgePercent,
     Search,
     ShieldCheck,
     ShoppingBag,
-    Sparkles,
-    Store,
     Truck,
 } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -183,7 +180,6 @@ const BrandSearch = () => {
 
     const availableCount = filteredProducts.filter((product) => Number(product.stock) > 0).length;
     const unavailableCount = Math.max(filteredProducts.length - availableCount, 0);
-    const savingsCount = filteredProducts.filter((product) => getSavings(product.mrp, product.price)).length;
     const relatedBrands = brandCatalog.filter(
         (item) => item.toLowerCase() !== normalizedBrand.toLowerCase()
     );
@@ -373,30 +369,6 @@ const BrandSearch = () => {
                     </div>
                 </section>
 
-                <section className="brand-summary-grid">
-                    <article className="brand-summary-card">
-                        <Sparkles size={18} />
-                        <div>
-                            <strong>{normalizedBrand} focus</strong>
-                            <span>Only products from this brand are shown on this page.</span>
-                        </div>
-                    </article>
-                    <article className="brand-summary-card">
-                        <BadgePercent size={18} />
-                        <div>
-                            <strong>{savingsCount} discounted items</strong>
-                            <span>Cards surface savings and price positioning immediately.</span>
-                        </div>
-                    </article>
-                    <article className="brand-summary-card">
-                        <Store size={18} />
-                        <div>
-                            <strong>Source: Cached & synced</strong>
-                            <span>IndexedDB and TanStack Query keep this collection usable during slow responses.</span>
-                        </div>
-                    </article>
-                </section>
-
                 <section className="brand-toolbar">
                     <div className="brand-toolbar-copy">
                         <span className="brand-kicker muted">Shop by Brand</span>
@@ -424,30 +396,6 @@ const BrandSearch = () => {
                             <option value="nameAToZ">Name: A to Z</option>
                         </select>
                     </div>
-                </section>
-
-                <section className="brand-proof-strip">
-                    <article className="brand-proof-card">
-                        <Sparkles size={20} />
-                        <div>
-                            <strong>Brand-focused catalog</strong>
-                            <span>Faster comparison because this page removes cross-brand clutter.</span>
-                        </div>
-                    </article>
-                    <article className="brand-proof-card">
-                        <BadgePercent size={20} />
-                        <div>
-                            <strong>Visible price savings</strong>
-                            <span>MRP comparisons and discount cues are surfaced on each card.</span>
-                        </div>
-                    </article>
-                    <article className="brand-proof-card">
-                        <ShieldCheck size={20} />
-                        <div>
-                            <strong>Store-backed shopping</strong>
-                            <span>Browse online while keeping access to Lucky Impex support.</span>
-                        </div>
-                    </article>
                 </section>
 
                 <section className="brand-results-meta">
@@ -545,26 +493,16 @@ const BrandSearch = () => {
                                                 {isOutOfStock ? "Out of stock" : `In stock${product.stock ? ` (${product.stock})` : ""}`}
                                             </p>
 
-                                            <div className="product-spec-list">
-                                                <div className="product-size">Capacity: {product.capacity || "N/A"}</div>
-                                                <div className="product-model">Model: {product.model || "N/A"}</div>
-                                            </div>
-
                                             <div className="price-block">
-                                                <div className="product-mrp">MRP: {formatCurrency(product.mrp)}</div>
                                                 <div className="product-price">
-                                                    <p>Best Buy: {formatCurrency(product.price)}</p>
+                                                    {formatCurrency(product.price)}
                                                 </div>
                                                 {savings && (
                                                     <div className="discount-note">
-                                                        {savings.percentage}% off against MRP
+                                                        {savings.percentage}% OFF
                                                     </div>
                                                 )}
                                             </div>
-
-                                            <p className="product-description-preview">
-                                                {product.description || "More product information is available on the details page."}
-                                            </p>
 
                                             {userRole === "admin" ? (
                                                 <div className="product-actions">
@@ -577,15 +515,12 @@ const BrandSearch = () => {
                                                 </div>
                                             ) : (
                                                 <div className="product-actions customer-actions">
-                                                    <button className="details-btn" onClick={() => handleDetails(product.slug)}>
-                                                        View Details
-                                                    </button>
                                                     <button
                                                         className="add-to-cart-button button-primary"
                                                         onClick={() => handleAddToCart(product)}
                                                         disabled={isOutOfStock}
                                                     >
-                                                        {isOutOfStock ? "Unavailable" : "Add to Cart"}
+                                                        {isOutOfStock ? "Out of Stock" : "Add to Cart"}
                                                     </button>
                                                 </div>
                                             )}

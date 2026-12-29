@@ -1,5 +1,6 @@
 .details-page {
-    background: #f7f6f1;
+    background: #f5f5f5;
+    min-height: 100vh;
 }
 
 .product-detail-container {
@@ -13,12 +14,19 @@
     align-items: center;
     gap: 8px;
     margin-bottom: 18px;
-    padding: 0;
-    border: none;
-    background: transparent;
-    color: #34332f;
+    padding: 10px 16px;
+    border: 1px solid #e5e5e5;
+    background: #fff;
+    color: #171717;
+    border-radius: 6px;
     cursor: pointer;
-    font-weight: 700;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.details-back-btn:hover {
+    background: #f5f5f5;
+    border-color: #171717;
 }
 
 .product-details-content {
@@ -32,13 +40,13 @@
 .details-product-info-container,
 .details-description-card {
     background: #fff;
-    border: 1px solid rgba(217, 225, 232, 0.9);
-    box-shadow: 0 18px 36px rgba(16, 33, 58, 0.08);
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 .product-visual-card {
     padding: 22px;
-    border-radius: 30px;
+    border-radius: 8px;
 }
 
 .product-image-frame {
@@ -47,8 +55,8 @@
     align-items: center;
     justify-content: center;
     min-height: 440px;
-    border-radius: 24px;
-    background: linear-gradient(180deg, #ffffff 0%, #f3f7fa 100%);
+    border-radius: 6px;
+    background: #fafafa;
 }
 
 .details-product-image {
@@ -65,11 +73,11 @@
     align-items: center;
     min-height: 38px;
     padding: 0 14px;
-    border-radius: 999px;
-    background: #17803e;
+    border-radius: 6px;
+    background: #10b981;
     color: #fff;
     font-size: 0.9rem;
-    font-weight: 700;
+    font-weight: 500;
 }
 
 .details-support-strip {
@@ -84,44 +92,48 @@
     gap: 10px;
     min-height: 46px;
     padding: 0 14px;
-    border-radius: 14px;
-    background: #f8fbfd;
-    color: #4f6175;
+    border-radius: 6px;
+    background: #f5f5f5;
+    color: #737373;
+    font-size: 0.9rem;
 }
 
 .details-support-strip svg {
-    color: #34332f;
+    color: #171717;
 }
 
 .details-product-info-container {
     display: grid;
     gap: 18px;
     padding: 30px;
-    border-radius: 30px;
+    border-radius: 8px;
 }
 
 .details-kicker {
     display: inline-flex;
     width: fit-content;
-    padding: 7px 12px;
-    border-radius: 999px;
-    color: #34332f;
-    background: #eeede6;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: #171717;
+    background: #f5f5f5;
     font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    font-weight: 500;
     text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
 .details-product-info-container h1 {
-    color: #162535;
-    font-size: clamp(2rem, 4vw, 3.3rem);
-    line-height: 1.02;
+    color: #171717;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    line-height: 1.1;
+    font-weight: 600;
+    margin: 0;
 }
 
 .details-subcopy {
-    color: #617182;
-    line-height: 1.75;
+    color: #737373;
+    line-height: 1.6;
+    font-size: 0.95rem;
 }
 
 .details-price-panel {
@@ -130,14 +142,15 @@
 }
 
 .details-current-price {
-    color: #102c4a;
+    color: #171717;
     font-size: 2rem;
-    font-weight: 800;
+    font-weight: 600;
 }
 
 .details-mrp {
-    color: #7a899a;
+    color: #737373;
     text-decoration: line-through;
+    font-size: 1rem;
 }
 
 .details-discount-note {
@@ -147,10 +160,10 @@
     width: fit-content;
     min-height: 36px;
     padding: 0 12px;
-    border-radius: 999px;
-    background: #eef8f1;
-    color: #17803e;
-    font-weight: 700;
+    border-radius: 6px;
+    background: #ecfdf3;
+    color: #10b981;
+    font-weight: 500;
     font-size: 0.92rem;
 }
 
@@ -166,24 +179,24 @@
     align-items: center;
     min-height: 38px;
     padding: 0 14px;
-    border-radius: 999px;
-    font-weight: 700;
+    border-radius: 6px;
+    font-weight: 500;
     font-size: 0.9rem;
 }
 
 .stock-pill.in {
-    background: #eef8f1;
-    color: #17803e;
+    background: #ecfdf3;
+    color: #10b981;
 }
 
 .stock-pill.out {
-    background: #fff1f1;
-    color: #b43636;
+    background: #fef2f2;
+    color: #ef4444;
 }
 
 .category-pill {
-    background: #f4f7fb;
-    color: #4d6072;
+    background: #f5f5f5;
+    color: #737373;
 }
 
 .details-spec-grid {
@@ -193,21 +206,22 @@
 }
 
 .detail-spec-card {
-    padding: 18px;
-    border-radius: 18px;
-    background: #f8fbfd;
-    border: 1px solid rgba(222, 230, 237, 0.9);
+    padding: 16px;
+    border-radius: 6px;
+    background: #f5f5f5;
+    border: 1px solid #e5e5e5;
 }
 
 .detail-spec-card span {
     display: block;
     margin-bottom: 6px;
-    color: #708092;
-    font-size: 0.88rem;
+    color: #737373;
+    font-size: 0.85rem;
 }
 
 .detail-spec-card strong {
-    color: #182838;
+    color: #171717;
+    font-weight: 500;
 }
 
 .details-actions {
@@ -223,57 +237,41 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    min-height: 52px;
+    min-height: 48px;
     padding: 0 22px;
-    border-radius: 16px;
+    border-radius: 6px;
     cursor: pointer;
-    font-weight: 700;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
 }
 
 .details-primary-btn {
     border: none;
-    background: #34332f;
+    background: #171717;
     color: #fff;
-    box-shadow: 0 4px 10px rgba(39, 39, 34, 0.12);
+}
+
+.details-primary-btn:hover {
+    background: #000;
 }
 
 .details-primary-btn:disabled {
-    opacity: 0.65;
+    background: #d1d5db;
     cursor: not-allowed;
 }
 
 .details-secondary-btn,
 .details-error button {
-    border: 1px solid rgba(217, 225, 232, 0.95);
+    border: 1px solid #e5e5e5;
     background: #fff;
-    color: #203244;
+    color: #171717;
 }
 
-.details-description-card {
-    padding: 24px;
-    border-radius: 24px;
-}
-
-.details-description-card h2 {
-    margin-bottom: 10px;
-    color: #162535;
-}
-
-.details-description-card p {
-    color: #617182;
-    line-height: 1.75;
-}
-
-.details-loading,
-.details-error {
-    width: min(720px, calc(100% - 40px));
-    margin: 40px auto 56px;
-    padding: 32px 24px;
-    border-radius: 24px;
-    background: #fff;
-    border: 1px solid rgba(217, 225, 232, 0.9);
-    box-shadow: 0 18px 36px rgba(16, 33, 58, 0.08);
-    text-align: center;
+.details-secondary-btn:hover,
+.details-error button:hover {
+    background: #f5f5f5;
+    border-color: #171717;
 }
 
 .details-whatsapp-btn {
@@ -281,24 +279,54 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    min-height: 52px;
+    min-height: 48px;
     padding: 0 22px;
-    border-radius: 16px;
+    border-radius: 6px;
     cursor: pointer;
-    font-weight: 700;
+    font-weight: 500;
+    font-size: 0.95rem;
     text-decoration: none;
     border: none;
     background: #25d366;
     color: #ffffff;
-    box-shadow: 0 10px 24px rgba(37, 211, 102, 0.25);
     transition: all 0.2s ease;
 }
 
 .details-whatsapp-btn:hover {
     background: #20ba5a;
-    color: #ffffff;
-    transform: translateY(-2px);
-    box-shadow: 0 14px 28px rgba(37, 211, 102, 0.35);
+}
+
+.details-description-card {
+    padding: 24px;
+    border-radius: 8px;
+}
+
+.details-description-card h2 {
+    margin: 0 0 12px;
+    color: #171717;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.details-description-card p {
+    color: #737373;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.details-loading,
+.details-error {
+    width: min(720px, calc(100% - 40px));
+    margin: 40px auto 56px;
+    padding: 32px 24px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    text-align: center;
+}
+
+.details-error button {
+    width: auto;
 }
 
 @media (max-width: 980px) {
@@ -309,7 +337,7 @@
 
 @media (max-width: 768px) {
     .product-detail-container {
-        width: min(100% - 24px, 1220px);
+        width: calc(100% - 24px);
         padding-top: 20px;
         padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px));
     }
@@ -317,7 +345,7 @@
     .details-product-info-container,
     .product-visual-card {
         padding: 22px 18px;
-        border-radius: 24px;
+        border-radius: 8px;
     }
 
     .product-image-frame {
@@ -330,5 +358,11 @@
 
     .details-actions {
         flex-direction: column;
+    }
+
+    .details-primary-btn,
+    .details-secondary-btn,
+    .details-whatsapp-btn {
+        width: 100%;
     }
 }

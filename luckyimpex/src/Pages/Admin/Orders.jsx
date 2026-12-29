@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { getData, putData } from "../../api/api";
+import { Package, User, Calendar, DollarSign, CheckCircle, XCircle, Clock, Truck, Ban } from "lucide-react";
 import "./Orders.css";
 
 const Orders = () => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
 
   useEffect(() => {
     fetchOrders();
@@ -35,11 +37,42 @@ const Orders = () => {
     }
   };
 
-  const filteredOrders = orders.filter(
-    (order) =>
+  const getStatusIcon = (status) => {
+    switch (status) {
+      case "pending":
+        return <Clock size={16} />;
+      case "processing":
+        return <Package size={16} />;
+      case "shipped":
+        return <Truck size={16} />;
+      case "delivered":
+        return <CheckCircle size={16} />;
+      case "cancelled":
+        return <XCircle size={16} />;
+      default:
+        return <Clock size={16} />;
+    }
+  };
+
+  const filteredOrders = orders.filter((order) => {
+    const matchesSearch =
       order._id?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      order.customerName?.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+      order.customerName?.toLowerCase().includes(searchTerm.toLowerCase());
+
+    const matchesStatus =
+      statusFilter === "all" || order.status === statusFilter;
+
+    return matchesSearch && matchesStatus;
+  });
+
+  const statusCounts = {
+    all: orders.length,
+    pending: orders.filter((o) => o.status === "pending").length,
+    processing: orders.filter((o) => o.status === "processing").length,
+    shipped: orders.filter((o) => o.status === "shipped").length,
+    delivered: orders.filter((o) => o.status === "delivered").length,
+    cancelled: orders.filter((o) => o.status === "cancelled").length,
+  };
 
   if (loading) {
     return <div className="loading">Loading orders...</div>;
@@ -49,13 +82,54 @@ const Orders = () => {
     <div className="orders-page">
       <div className="orders-header">
         <h2>Order Management</h2>
-        <input
-          type="text"
-          placeholder="Search orders..."
-          className="search-input"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-        />
+        <div className="header-actions">
+          <input
+            type="text"
+            placeholder="Search orders..."
+            className="search-input"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+        </div>
+      </div>
+
+      <div className="status-tabs">
+        <button
+          className={`status-tab ${statusFilter === "all" ? "active" : ""}`}
+          onClick={() => setStatusFilter("all")}
+        >
+          All ({statusCounts.all})
+        </button>
+        <button
+          className={`status-tab ${statusFilter === "pending" ? "active" : ""}`}
+          onClick={() => setStatusFilter("pending")}
+        >
+          Pending ({statusCounts.pending})
+        </button>
+        <button
+          className={`status-tab ${statusFilter === "processing" ? "active" : ""}`}
+          onClick={() => setStatusFilter("processing")}
+        >
+          Processing ({statusCounts.processing})
+        </button>
+        <button
+          className={`status-tab ${statusFilter === "shipped" ? "active" : ""}`}
+          onClick={() => setStatusFilter("shipped")}
+        >
+          Shipped ({statusCounts.shipped})
+        </button>
+        <button
+          className={`status-tab ${statusFilter === "delivered" ? "active" : ""}`}
+          onClick={() => setStatusFilter("delivered")}
+        >
+          Delivered ({statusCounts.delivered})
+        </button>
+        <button
+          className={`status-tab ${statusFilter === "cancelled" ? "active" : ""}`}
+          onClick={() => setStatusFilter("cancelled")}
+        >
+          Cancelled ({statusCounts.cancelled})
+        </button>
       </div>
 
       <div className="orders-table-container">
@@ -79,15 +153,27 @@ const Orders = () => {
             ) : (
               filteredOrders.map((order) => (
                 <tr key={order._id}>
-                  <td>{order._id?.slice(-8) || "N/A"}</td>
-                  <td>{order.customerName || "N/A"}</td>
-                  <td>${order.totalAmount || "0.00"}</td>
+                  <td className="order-id-cell">
+                    <code>#{order._id?.slice(-8) || "N/A"}</code>
+                  </td>
+                  <td>
+                    <div className="customer-cell">
+                      <User size={16} />
+                      {order.customerName || "N/A"}
+                    </div>
+                  </td>
+                  <td className="price-cell">
+                    <DollarSign size={16} />
+                    Rs {order.totalAmount || "0.00"}
+                  </td>
                   <td>
                     <span className={`status-badge ${order.status || "pending"}`}>
+                      {getStatusIcon(order.status)}
                       {order.status || "pending"}
                     </span>
                   </td>
-                  <td>
+                  <td className="date-cell">
+                    <Calendar size={16} />
                     {order.createdAt
                       ? new Date(order.createdAt).toLocaleDateString()
                       : "N/A"}
@@ -119,22 +205,31 @@ const Orders = () => {
             filteredOrders.map((order) => (
               <div key={order._id} className="order-card">
                 <div className="order-card-header">
-                  <span className="order-card-id">#{order._id?.slice(-8) || "N/A"}</span>
+                  <span className="order-card-id">
+                    <code>#{order._id?.slice(-8) || "N/A"}</code>
+                  </span>
                   <span className={`status-badge ${order.status || "pending"}`}>
+                    {getStatusIcon(order.status)}
                     {order.status || "pending"}
                   </span>
                 </div>
                 <div className="order-card-body">
                   <div className="order-card-row">
-                    <span className="order-card-label">Customer:</span>
+                    <span className="order-card-label">
+                      <User size={16} /> Customer:
+                    </span>
                     <span className="order-card-value">{order.customerName || "N/A"}</span>
                   </div>
                   <div className="order-card-row">
-                    <span className="order-card-label">Total:</span>
-                    <span className="order-card-value">${order.totalAmount || "0.00"}</span>
+                    <span className="order-card-label">
+                      <DollarSign size={16} /> Total:
+                    </span>
+                    <span className="order-card-value">Rs {order.totalAmount || "0.00"}</span>
                   </div>
                   <div className="order-card-row">
-                    <span className="order-card-label">Date:</span>
+                    <span className="order-card-label">
+                      <Calendar size={16} /> Date:
+                    </span>
                     <span className="order-card-value">
                       {order.createdAt
                         ? new Date(order.createdAt).toLocaleDateString()

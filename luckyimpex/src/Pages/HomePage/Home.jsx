@@ -1,4 +1,4 @@
-// import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Header from "../../Components/Header";
 import Footer from "../../Components/Footer";
 import PageSeo from "../../Components/PageSeo";
@@ -7,20 +7,17 @@ import { WholesaleProvider } from "../../Components/WholesaleContext";
 import { SITE_CONFIG } from "../../seo/siteConfig";
 import { buildAggregateRatingSchema } from "../../seo/schemas";
 import { BASE_URL } from "../../api/api";
-import { useEffect, useState } from "react";
 
-import HeroSlider from "./HeroSlider";
+import CategoryGrid from "./CategoryGrid";
 import ProductListingSection from "./ProductListingSection";
 import BrandsCarousel from "./BrandsCarousel";
-
-// import PromoModal from "./PromoModal";
+import TrustBadgesStrip from "./TrustBadgesStrip";
 
 import "./Home.css";
 
 const HomeContent = () => {
     const [reviews, setReviews] = useState([]);
 
-    // Fetch reviews for aggregate rating schema
     useEffect(() => {
         const fetchReviews = async () => {
             try {
@@ -36,50 +33,106 @@ const HomeContent = () => {
         fetchReviews();
     }, []);
 
-    // Generate aggregate rating schema
     const aggregateRatingSchema = reviews.length > 0 ? buildAggregateRatingSchema(reviews) : null;
 
     return (
         <div className="home-page">
-            {/* SEO Metadata */}
             <PageSeo
                 title="Lucky Impex | Authorized Dealer Birgunj | LG, Samsung, Whirlpool, Haier, CG, Bajaj, Yasuda"
-                description="Shop 100% genuine electronics & home appliances at Lucky Impex, Birgunj. Authorized dealer for LG, Samsung, Whirlpool, Haier, CG, Bajaj, Yasuda in Parsa & Madhesh Province. AC, fridge, washing machine, microwave, chimney, air fryer, purifier, mixer, vacuum, deep freezer, showcase & more. Official warranty, EMI & store pickup."
+                description="Shop 100% genuine electronics & home appliances at Lucky Impex, Birgunj. Authorized dealer for LG, Samsung, Whirlpool, Haier, CG, Bajaj, Yasuda in Parsa & Madhesh Province."
                 canonicalPath="/"
                 localBusiness
                 faq={SITE_CONFIG.faqs}
                 schemas={aggregateRatingSchema ? [aggregateRatingSchema] : []}
             />
 
-            {/* Promotional Ad Modal */}
-            {/* <PromoModal
-                open={showPromo}
-                onClose={() => setShowPromo(false)}
-            /> */}
-
-            {/* 1. TOP UTILITY & MAIN STICKY NAVIGATION */}
             <Header />
 
             <main className="home-main">
-                {/* 2. DYNAMIC DUAL-TRACK HERO SECTION */}
-                <HeroSlider reviews={reviews} />
+                {/* Hero Section */}
+                <section className="home-hero-section">
+                    <div className="hero-content">
+                        <h1 className="hero-title">Quality Electronics for Your Home</h1>
+                        <p className="hero-subtitle">Authorized dealer for LG, Samsung, Whirlpool, Haier, CG, Bajaj, Yasuda & more in Birgunj, Nepal</p>
+                        <a href="/products" className="hero-cta">Shop Now</a>
+                    </div>
+                </section>
 
-                {/* 3. HYBRID PRODUCT LISTING CARDS (Dynamic Retail / Wholesale Pricing) */}
-                <ProductListingSection />
+                {/* Trust Badges */}
+                <div className="trust-badges-wrapper">
+                    <div className="trust-badges-inner">
+                        <TrustBadgesStrip />
+                    </div>
+                </div>
 
-                {/* 4. PARTNER BRANDS CAROUSEL */}
+                {/* Categories */}
+                <section className="home-categories-shell">
+                    <div className="home-categories-inner">
+                        <div className="categories-header">
+                            <h2>Shop by Category</h2>
+                            <p>Find the perfect appliance for your home</p>
+                        </div>
+                        <CategoryGrid />
+                    </div>
+                </section>
+
+                {/* Products */}
+                <section className="home-products-shell">
+                    <div className="home-products-inner">
+                        <div className="products-header">
+                            <h2>Featured Products</h2>
+                            <p>Latest arrivals and best sellers</p>
+                        </div>
+                        <ProductListingSection />
+                    </div>
+                </section>
+
+                {/* Brands */}
                 <section className="home-brands-shell">
                     <div className="home-brands-inner">
-                        <div className="brands-title-row">
-                            <span className="section-pill">Authorized Brand Partners</span>
-                            <h3>Official Brand Dealerships & Certified Distribution</h3>
+                        <div className="brands-header">
+                            <h3>Our Brand Partners</h3>
                         </div>
                         <BrandsCarousel />
                     </div>
                 </section>
+
+                {/* Contact */}
+                <section className="home-contact-shell">
+                    <div className="home-contact-inner">
+                        <div className="contact-header">
+                            <h2>Visit Our Showroom</h2>
+                            <p>Experience products in person at our Birgunj store</p>
+                        </div>
+                        <div className="contact-info-grid">
+                            <div className="contact-info-card">
+                                <div className="contact-icon">📍</div>
+                                <h3>Address</h3>
+                                <p>{SITE_CONFIG.address.streetAddress}</p>
+                                <p>{SITE_CONFIG.address.addressLocality}, {SITE_CONFIG.address.addressRegion}</p>
+                            </div>
+                            <div className="contact-info-card">
+                                <div className="contact-icon">📞</div>
+                                <h3>Phone</h3>
+                                <p>{SITE_CONFIG.phone}</p>
+                                <p>WhatsApp: {SITE_CONFIG.whatsappDisplay}</p>
+                            </div>
+                            <div className="contact-info-card">
+                                <div className="contact-icon">🕐</div>
+                                <h3>Store Hours</h3>
+                                <p>Sun-Fri: 10:00 AM - 8:00 PM</p>
+                                <p>Saturday: 10:00 AM - 3:00 PM</p>
+                            </div>
+                            <div className="contact-info-card">
+                                <div className="contact-icon">✉️</div>
+                                <h3>Email</h3>
+                                <p>{SITE_CONFIG.supportEmail}</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
             </main>
 
-            {/* 5. FOOTER & FIXED MOBILE ACTION BAR */}
             <Footer />
             <MobileActionBar />
         </div>

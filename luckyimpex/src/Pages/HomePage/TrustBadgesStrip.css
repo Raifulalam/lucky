@@ -1,122 +1,67 @@
 /* =========================================================
-   luckyimpex4u - TRUST BADGES STRIP
-========================================================= */
+   TRUST BADGES - CLEAN & MINIMAL
+   ========================================================= */
 
-.trust-strip-section {
-    position: relative;
-    z-index: 10;
-    margin-top: 8px;
-    padding: 0 16px;
+.trust-badges-track {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
-.trust-strip-inner {
-    width: min(1380px, 100%);
-    margin: 0 auto;
-}
-
-.trust-strip-scrollable {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 16px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 20px;
-    padding: 20px 24px;
-    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
-}
-
-.trust-card-item {
+.trust-badge-item {
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 10px;
+    gap: 12px;
 }
 
-.trust-icon-box {
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    background: #eeede6;
-    border: 1px solid #deddd5;
+.trust-badge-icon {
+    width: 40px;
+    height: 40px;
+    background: #1a1a1a;
+    color: white;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
 }
 
-.trust-icon.text-amber {
-    color: #34332f;
+.trust-badge-content h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 4px 0;
 }
 
-.trust-text-box {
-    display: flex;
-    flex-direction: column;
-}
-
-.trust-title {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: #0f172a;
-    margin: 0 0 3px 0;
-    line-height: 1.25;
-}
-
-.trust-desc {
-    font-size: 0.78rem;
-    color: #64748b;
+.trust-badge-content p {
+    font-size: 13px;
+    color: #666;
     margin: 0;
-    line-height: 1.4;
 }
 
-/* ================= MOBILE RESPONSIVENESS ================= */
-@media (max-width: 1080px) {
-    .trust-strip-scrollable {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 14px;
+/* Responsive */
+@media (max-width: 768px) {
+    .trust-badges-track {
+        gap: 24px;
     }
 
-    .trust-card-item:nth-child(3) {
-        border-right: none;
-    }
-}
-
-@media (max-width: 900px) {
-    .trust-strip-scrollable {
-        grid-template-columns: repeat(2, 1fr);
+    .trust-badge-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
     }
 
-    .trust-card-item:nth-child(2),
-    .trust-card-item:nth-child(4) {
-        border-right: none;
-    }
-}
-
-@media (max-width: 720px) {
-    .trust-strip-section {
-        margin-top: 14px;
-        padding: 0 12px;
+    .trust-badge-icon {
+        width: 36px;
+        height: 36px;
     }
 
-    .trust-strip-scrollable {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        gap: 12px;
-        padding: 14px;
-        scrollbar-width: none;
+    .trust-badge-content h4 {
+        font-size: 13px;
     }
 
-    .trust-strip-scrollable::-webkit-scrollbar {
-        display: none;
-    }
-
-    .trust-card-item {
-        flex: 0 0 260px;
-        scroll-snap-align: start;
-        border-right: none;
-        background: #FFF8F0;
-        border-radius: 14px;
-        padding: 12px 14px;
+    .trust-badge-content p {
+        font-size: 12px;
     }
 }
