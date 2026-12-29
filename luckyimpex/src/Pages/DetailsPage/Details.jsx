@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, BadgePercent, PackageCheck, ShieldCheck, ShoppingCart, Truck } from "lucide-react";
+import { ArrowLeft, BadgePercent, ShieldCheck, ShoppingCart, Truck } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import Header from "../../Components/Header";
 import Footer from "../../Components/Footer";

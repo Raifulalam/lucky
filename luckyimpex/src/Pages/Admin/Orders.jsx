@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { getData, putData } from "../../api/api";
-import { Package, User, Calendar, DollarSign, CheckCircle, XCircle, Clock, Truck, Ban } from "lucide-react";
+import { Package, User, Calendar, DollarSign, CheckCircle, XCircle, Clock, Truck} from "lucide-react";
 import "./Orders.css";
 
 const Orders = () => {

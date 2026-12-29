@@ -43,6 +43,7 @@ const Dashboard = lazy(() => import("./Pages/Admin/Dashboard"));
 const Users = lazy(() => import("./Pages/Admin/Users"));
 const AdminProducts = lazy(() => import("./Pages/Admin/Products"));
 const Orders = lazy(() => import("./Pages/Admin/Orders"));
+const AdminReviews = lazy(() => import("./Pages/Admin/Reviews"));
 
 const LegacyAboutRedirect = () => <Navigate to="/store" replace />;
 
@@ -204,6 +205,7 @@ function App() {
                       <Route path="users" element={<Users />} />
                       <Route path="products" element={<AdminProducts />} />
                       <Route path="orders" element={<Orders />} />
+                      <Route path="reviews" element={<AdminReviews />} />
                     </Route>
 
 

@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Outlet, Link, NavLink, useLocation } from "react-router-dom";
-import { FaHome, FaUsers, FaBox, FaShoppingCart, FaBars, FaSignOutAlt, FaTimes } from "react-icons/fa";
+import { FaHome, FaUsers, FaBox, FaShoppingCart, FaStar, FaBars, FaSignOutAlt, FaTimes } from "react-icons/fa";
 import "./AdminLayout.css";
-
 const AdminLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -12,7 +11,6 @@ const AdminLayout = () => {
     // Close mobile menu when route changes
     setMobileMenuOpen(false);
   }, [location.pathname]);
-
   useEffect(() => {
     // Handle responsive sidebar state
     const handleResize = () => {
@@ -33,6 +31,7 @@ const AdminLayout = () => {
     { path: "/admin/users", label: "Users", icon: FaUsers },
     { path: "/admin/products", label: "Products", icon: FaBox },
     { path: "/admin/orders", label: "Orders", icon: FaShoppingCart },
+    { path: "/admin/reviews", label: "Reviews", icon: FaStar },
   ];
 
   const toggleMobileMenu = () => {
