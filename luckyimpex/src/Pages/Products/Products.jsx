@@ -1144,60 +1144,6 @@ if (isError) {
                         {selectedCategory ? formatCategoryLabel(selectedCategory) : "Appliances & Electronics"}
                     </h2>
 
-                    <div className="products-showcase-trio">
-                        {selectedCategory && showcaseProducts.length > 0
-                            ? showcaseProducts.map((item) => (
-                                  <button
-                                      key={item._id}
-                                      type="button"
-                                      className="showcase-trio-card"
-                                      onClick={() => handleDetails(item.slug || item._id)}
-                                  >
-                                      <div className="showcase-trio-img-wrap">
-                                          <img
-                                              src={getImageSrc(getProductImage(item), placeholderImage)}
-                                              alt={item.name}
-                                              loading="lazy"
-                                              onError={(e) => {
-                                                  e.currentTarget.onerror = null;
-                                                  e.currentTarget.src = placeholderImage;
-                                              }}
-                                          />
-                                      </div>
-                                      <div className="showcase-trio-caption">
-                                          <strong>{item.name}</strong>
-                                          <span>{formatCurrency(item.price)}</span>
-                                      </div>
-                                  </button>
-                              ))
-                            : SHOWCASE_TRIO_CATEGORIES.map((cat) => (
-                                  <button
-                                      key={cat.slug}
-                                      type="button"
-                                      className="showcase-trio-card"
-                                      onClick={() => {
-                                          setSelectedCategory(cat.slug);
-                                          navigate(`/products/${cat.slug}`);
-                                      }}
-                                  >
-                                      <div className="showcase-trio-img-wrap">
-                                          <img
-                                              src={cat.image}
-                                              alt={cat.title}
-                                              loading="lazy"
-                                              onError={(e) => {
-                                                  e.currentTarget.onerror = null;
-                                                  e.currentTarget.src = cat.fallback;
-                                              }}
-                                          />
-                                      </div>
-                                      <div className="showcase-trio-caption">
-                                          <strong>{cat.title}</strong>
-                                          <span>{cat.subtitle}</span>
-                                      </div>
-                                  </button>
-                              ))}
-                    </div>
                 </section>
 
                 <div className="filter-section">
